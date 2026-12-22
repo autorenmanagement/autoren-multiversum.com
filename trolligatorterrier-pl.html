@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trolligatorterrier – Cyfrowe Akta Bagienne | Edition KMB</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { background-color: #050505; background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); background-attachment: fixed; color: #fff; font-family: 'Georgia', serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 30px 20px 60px 20px; box-sizing: border-box; position: relative; overflow-x: hidden; }
+    @keyframes moveLight { 0% { transform: translateX(-15%) translateY(-15%) rotate(0deg); } 50% { transform: translateX(15%) translateY(15%) rotate(5deg); } 100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); } }
+    body::after { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 42%, rgba(227, 192, 125, 0.12) 50%, transparent 58%); pointer-events: none; z-index: 1; animation: moveLight 15s infinite ease-in-out; }
+    .lang-bar { display: flex; gap: 10px; margin-bottom: 15px; z-index: 10; }
+    .lang-bar a { color: #e5c158; text-decoration: none; border: 1px solid rgba(197, 160, 89, 0.5); padding: 5px 12px; border-radius: 3px; font-size: 12px; background: rgba(0,0,0,0.6); }
+    .lang-bar a:hover, .lang-bar a.active { background: #c5a059; color: #111; font-weight: bold; }
+    h1 { font-family: 'UnifrakturMaguntia', serif; font-size: 3.1em; margin: 15px 0 10px 0; background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; z-index: 2; }
+    .untertitel { color: #b38b4d; font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 35px; z-index: 2; text-align: center; }
+    .akte-wrapper { width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 32px; z-index: 2; }
+    .kapitel-karte { display: grid; grid-template-columns: 1.15fr 1fr; gap: 25px; align-items: center; background: rgba(10, 10, 10, 0.88); border: 1px solid rgba(179, 139, 77, 0.6); padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .kapitel-bild img { width: 100%; height: auto; display: block; border: 1px solid #b38b4d; }
+    .kapitel-nummer { font-family: 'Cinzel', serif; color: #cd7f32; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .kapitel-titel { font-family: 'Cinzel', serif; color: #e3c07d; font-size: 1.3rem; margin: 0 0 12px 0; border-bottom: 1px solid rgba(227, 192, 125, 0.25); padding-bottom: 8px; }
+    .kapitel-text { color: #d8c8b0; line-height: 1.75; font-size: 0.96rem; margin: 0; }
+    .footer-note { margin-top: 45px; color: #8c7853; font-size: 0.82rem; text-align: center; z-index: 2; }
+    @media (max-width: 780px) { .kapitel-karte { grid-template-columns: 1fr; } h1 { font-size: 2.3em; } }
+  </style>
+</head>
+<body>
+  <div class="lang-bar">
+    <a href="trolligatorterrier.html">DE</a>
+    <a href="trolligatorterrier-pl.html" class="active">PL</a>
+    <a href="trolligatorterrier-en.html">EN</a>
+  </div>
+
+  <h1>Trolligatorterrier</h1>
+  <div class="untertitel">Cyfrowe Akta Bagienne &amp; Poradnik Przetrwania wśród Internetowych Rekinów</div>
+
+  <main class="akte-wrapper">
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel1-pl.jpg" alt="Rozdział I: Dylemat Nogawki"></div>
+      <div>
+        <div class="kapitel-nummer">Rozdział I • Anatomia Hałasu</div>
+        <h2 class="kapitel-titel">Dylemat Nogawki</h2>
+        <p class="kapitel-text">Cyfrowy terier miniaturowy wgryza się z pełnym poświęceniem w cudzą nogawkę, święcie przekonany, że właśnie trzęsie posadami świata. Kto zaczyna nerwowo podskakiwać, dostarcza mu dokładnie tej zabawy, której szuka. Kto zaś spokojnie czyta dalej gazetę, odbiera mu całą scenę.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel3-pl.jpg" alt="Rozdział III: Król Kałuży"></div>
+      <div>
+        <div class="kapitel-nummer">Rozdział III • Megalomania na Płyciźnie</div>
+        <h2 class="kapitel-titel">Król Kałuży</h2>
+        <p class="kapitel-text">Niektóre internetowe rekiny kreują się na postrach oceanów – jednak z bliska widać, że kręcą się jedynie z papierową koroną w poidełku dla ptaków. Im głośniejsze chlapanie, tym płytsza woda.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel4-pl.jpg" alt="Rozdział IV: Bagienna Dyplomacja"></div>
+      <div>
+        <div class="kapitel-nummer">Rozdział IV • Aligator w Ogrodowym Stawie</div>
+        <h2 class="kapitel-titel">Bagienna Dyplomacja</h2>
+        <p class="kapitel-text">Sfrustrowany aligator zakopuje się po uszy w błocie i z lupą w łapie ogłasza wszystko, co świeże i twórcze, „wytworem AI” lub plagiatem – nie zauważając, że sam dawno utonął we własnym bagnie.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="notbremse-pl.jpg" alt="Czerwony Hamulec Awaryjny"></div>
+      <div>
+        <div class="kapitel-nummer">Protokół Bezpieczeństwa • Koniec Dyskusji</div>
+        <h2 class="kapitel-titel">Czerwony Hamulec Awaryjny</h2>
+        <p class="kapitel-text">Gdy ujadanie zmienia się w nękanie, groźby lub podejrzane linki, kończy się satyra, a zaczyna rzemiosło: nie dyskutować, lecz <strong>zabezpieczyć dowody</strong> (zrzuty ekranu z datą i adresem URL) i bez wahania pociągnąć za czerwony hamulec awaryjny.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="epilog-pl.jpg" alt="Epilog: Uciszenie Bestii"></div>
+      <div>
+        <div class="kapitel-nummer">Epilog • Ostatnie Słowo</div>
+        <h2 class="kapitel-titel">Uciszenie Bestii</h2>
+        <p class="kapitel-text">Najskuteczniejsza broń przeciwko Trolligatorterierowi mieści się na jednym zielonym spinaczu: <strong>Bez komentarza.</strong> Zablokować, usunąć, nie karmić – i wrócić do pisania prawdziwych historii.</p>
+      </div>
+    </article>
+  </main>
+
+  <fo<footer style="width: 100%; max-width: 960px; border-top: 1px solid rgba(197, 160, 89, 0.35); margin-top: 45px; padding-top: 20px; text-align: center; font-size: 0.85rem; color: #a89878; z-index: 2;">
+  <div>© 2026 Joanna Elisabeth Beck • Edition ✦ KMB • Autoren-Multiversum</div>
+  <div style="margin-top: 10px;">
+    <span onclick="toggleRecht('pl-imp')" style="color: #c5a059; cursor: pointer; text-decoration: underline; margin: 0 10px;">Nota prawna / Impressum</span> |
+    <span onclick="toggleRecht('pl-dat')" style="color: #c5a059; cursor: pointer; text-decoration: underline; margin: 0 10px;">Polityka prywatności</span>
+  </div>
+
+  <div id="pl-imp" style="display: none; text-align: left; background: #121212; border: 1px solid #c5a059; padding: 20px; margin-top: 15px; color: #d8c8b0; line-height: 1.6;">
+    <strong style="color: #f3e5ab;">Nota prawna / Impressum (zgodnie z § 5 DDG)</strong><br><br>
+    <strong>Joanna Elisabeth Beck</strong><br>
+    Edition ✦ KMB • Autoren-Multiversum<br>
+    Weltzienstr. 9, 76135 Karlsruhe, Niemcy (Deutschland)<br>
+    E-Mail: post@autorenmultiversum.com<br><br>
+    Osoba odpowiedzialna za treść (§ 18 ust. 2 MStV): Joanna Elisabeth Beck (adres jak wyżej).
+  </div>
+
+  <div id="pl-dat" style="display: none; text-align: left; background: #121212; border: 1px solid #c5a059; padding: 20px; margin-top: 15px; color: #d8c8b0; line-height: 1.6;">
+    <strong style="color: #f3e5ab;">Polityka prywatności (RODO / DSGVO)</strong><br><br>
+    <strong>1. Administrator danych:</strong> Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe, Niemcy, E-Mail: post@autorenmultiversum.com.<br>
+    <strong>2. Gromadzenie danych:</strong> Niniejsza strona ma charakter wyłącznie informacyjny i satyryczny. Nie stosujemy plików cookie śledzących, narzędzi analitycznych ani formularzy kontaktowych. Podczas otwierania strony serwer dostawcy hostingu zapisuje jedynie technicznie niezbędne dane połączenia (logi serwera).<br>
+    <strong>3. Czcionki zewnętrzne (Google Fonts):</strong> W celu jednolitego wyświetlania czcionek strona ładuje kroje pisma z serwerów Google, co wiąże się z technicznym przekazaniem adresu IP.<br>
+    <strong>4. Twoje prawa:</strong> Przysługuje Ci prawo do bezpłatnego dostępu do swoich danych, ich sprostowania oraz usunięcia zgodnie z RODO.
+  </div>
+</footer>
+
+<script>
+  function toggleRecht(id) {
+    const el = document.getElementById(id);
+    const offen = el.style.display === 'block';
+    document.getElementById('pl-imp').style.display = 'none';
+    document.getElementById('pl-dat').style.display = 'none';
+    if (!offen) { el.style.display = 'block'; }
+  }
+</script>
+
+</body>
+</html>

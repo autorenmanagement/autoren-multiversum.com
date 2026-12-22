@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Der Trolligatorterrier – Die Digitale Sumpf-Akte | Edition KMB</title>
+  <meta name="description" content="Eine satirische Überlebensfibel gegen Internet-Haie, Zwergterrier im Kommentarbereich und digitale Sumpf-Phänomene.">
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #050505;
+      background-image:
+        radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%),
+        linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0 20px 60px 20px;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes moveLight {
+      0% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+      50% { transform: translateX(15%) translateY(15%) rotate(5deg); }
+      100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 42%, rgba(227, 192, 125, 0.12) 50%, transparent 58%);
+      pointer-events: none;
+      z-index: 1;
+      animation: moveLight 15s infinite ease-in-out;
+    }
+
+    /* NAVIGATION */
+    .kmb-nav {
+      background-color: #111111;
+      border-bottom: 1px solid #c5a059;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      width: 100vw;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .kmb-btn {
+      color: #e5c158;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 7px 14px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .kmb-btn:hover, .kmb-btn.kmb-highlight {
+      background-color: rgba(197, 160, 89, 0.18);
+      border-color: #e5c158;
+      color: #fff;
+    }
+
+    /* TITEL */
+    h1 {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: 3.2em;
+      margin: 45px 0 10px 0;
+      background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.8));
+      letter-spacing: 2px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 2px;
+      margin: 18px auto 0;
+      background: linear-gradient(to right, transparent, #e3c07d, #f9f295, #e3c07d, transparent);
+    }
+
+    .untertitel {
+      color: #b38b4d;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    /* AKTUELLER WARNHINWEIS */
+    .warn-banner {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(20, 12, 12, 0.85);
+      border: 1px solid #c5a059;
+      border-left: 4px solid #b83232;
+      padding: 20px 25px;
+      margin-bottom: 40px;
+      box-sizing: border-box;
+      z-index: 2;
+      color: #e6d5b8;
+      line-height: 1.7;
+    }
+
+    .warn-banner strong {
+      color: #f9f295;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    /* KAPITEL-KARTEN */
+    .akte-wrapper {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+      z-index: 2;
+    }
+
+    .kapitel-karte {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      background: rgba(10, 10, 10, 0.85);
+      border: 1px solid rgba(179, 139, 77, 0.6);
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.3s ease;
+    }
+
+    .kapitel-karte:hover {
+      border-color: #f9f295;
+    }
+
+    .kapitel-karte.umgekehrt {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .kapitel-karte.umgekehrt .kapitel-bild {
+      order: 2;
+    }
+
+    .kapitel-bild img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #b38b4d;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.9);
+    }
+
+    .kapitel-nummer {
+      font-family: 'Cinzel', serif;
+      color: #cd7f32;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .kapitel-titel {
+      font-family: 'Cinzel', serif;
+      color: #e3c07d;
+      font-size: 1.35rem;
+      margin: 0 0 14px 0;
+      border-bottom: 1px solid rgba(227, 192, 125, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .kapitel-text {
+      color: #d8c8b0;
+      line-height: 1.75;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    /* NOTFALL-CHECKLISTE */
+    .notfall-box {
+      width: 100%;
+      max-width: 960px;
+      margin-top: 40px;
+      background: rgba(15, 15, 15, 0.92);
+      border: 1px solid #e3c07d;
+      padding: 28px 30px;
+      box-sizing: border-box;
+      z-index: 2;
+    }
+
+    .notfall-box h3 {
+      font-family: 'Cinzel', serif;
+      color: #f9f295;
+      margin-top: 0;
+      letter-spacing: 1.5px;
+    }
+
+    .notfall-liste {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px 0;
+      color: #d8c8b0;
+      line-height: 1.8;
+    }
+
+    .notfall-liste li::before {
+      content: "✦ ";
+      color: #c5a059;
+    }
+
+    .zurueck-btn {
+      display: inline-block;
+      color: #e3c07d;
+      text-decoration: none;
+      font-variant: small-caps;
+      letter-spacing: 2px;
+      border: 1px solid #b38b4d;
+      padding: 10px 24px;
+      background: rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .zurueck-btn:hover {
+      background: #e3c07d;
+      color: #111;
+      border-color: #f9f295;
+    }
+
+    @media (max-width: 780px) {
+      h1 { font-size: 2.3em; }
+      .kapitel-karte, .kapitel-karte.umgekehrt {
+        grid-template-columns: 1fr;
+      }
+      .kapitel-karte.umgekehrt .kapitel-bild {
+        order: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="kmb-nav">
+    <a href="index.html" class="kmb-btn">← Zurück zum Kompass</a>
+    <a href="https://autorenmultiversum.com" class="kmb-btn" target="_blank">Verlag &amp; Autoren</a>
+    <a href="https://autoren-multiversum.de" class="kmb-btn" target="_blank">Software-Suite</a>
+    <a href="https://autorenmultiversum.de" class="kmb-btn" target="_blank">Community</a>
+  </nav>
+
+  <!-- Kopfbereich -->
+  <h1>Der Trolligatorterrier</h1>
+  <div class="untertitel">Die digitale Sumpf-Akte &amp; Überlebensfibel gegen Internet-Haie</div>
+
+  <!-- Satirischer Warnhinweis -->
+  <div class="warn-banner">
+    <strong>Feldhandbuch für ruhige Nerven im Netz:</strong> Nicht jedes Gebell im Kommentarbereich ist ein Weltuntergang – und nicht jede Rückenflosse gehört zum Weißen Hai. Im digitalen Sumpf begegnen Autorinnen und Lesern vor allem drei Spezies: dem hysterischen Wadenbeißer, dem Pfützen-Monarchen und dem getarnten Daten-Köder.
+  </div>
+
+  <!-- Die 4 Kapitel mit deinen Bildern -->
+  <main class="akte-wrapper">
+
+    <!-- KAPITEL I -->
+    <article class="kapitel-karte">
+      <div class="kapitel-bild">
+        <img src="hosenbein-dilemma.jpg" alt="Kapitel I: Das Hosenbein-Dilemma oder Die Neurose des Zwergterriers">
+      </div>
+      <div>
+        <div class="kapitel-nummer">Kapitel I • Die Anatomie des Lärms</div>
+        <h2 class="kapitel-titel">Das Hosenbein-Dilemma</h2>
+        <p class="kapitel-text">
+          Der digitale Zwergterrier verbeißt sich mit voller Inbrunst in fremde Hosenbeine, in der festen Überzeugung, gerade das Weltgeschehen zu erschüttern. Wer jetzt hektisch zappelt, liefert ihm genau das Zerrspiel, das er sucht. Wer hingegen ruhig die Zeitung weiterblättert, entzieht dem Theater jede Bühne.
+        </p>
+      </div>
+    </article>
+
+    <!-- KAPITEL II -->
+    <article class="kapitel-karte umgekehrt">
+      <div class="kapitel-bild">
+        <img src="koenig-der-pfuetze.jpg" alt="Kapitel II: Das Flachwasser-Syndrom oder Der König der Pfütze">
+      </div>
+      <div>
+        <div class="kapitel-nummer">Kapitel II • Größenwahn im Flachwasser</div>
+        <h2 class="kapitel-titel">Der König der Pfütze</h2>
+        <p class="kapitel-text">
+          Manche Internet-Haie inszenieren sich als Schrecken der Weltmeere – doch bei näherem Hinsehen drehen sie sich lediglich mit schiefer Pappkrone in einer Vogeltränke im Kreis. Je lauter das Planschen, desto flacher das Gewässer.
+        </p>
+      </div>
+    </article>
+
+    <!-- KAPITEL III -->
+    <article class="kapitel-karte">
+      <div class="kapitel-bild">
+        <img src="rote-notbremse.jpg" alt="Kapitel III: Die Rote Notbremse">
+      </div>
+      <div>
+        <div class="kapitel-nummer">Kapitel III • Wenn aus Gebell Cyberstalking wird</div>
+        <h2 class="kapitel-titel">Die Rote Notbremse</h2>
+        <p class="kapitel-text">
+          Verlässt ein Troll die Pfütze und wird übergriffig – etwa durch Nachstellen, Drohungen oder getarnte Schad-Links –, endet die Satire und beginnt das Handwerk: Nicht diskutieren, sondern <strong>Beweise sichern</strong> (Screenshots mit Zeitstempel &amp; URL), Zugänge schützen und konsequent die rote Notbremse ziehen.
+        </p>
+      </div>
+    </article>
+
+    <!-- EPILOG -->
+    <article class="kapitel-karte umgekehrt">
+      <div class="kapitel-bild">
+        <img src="stummlegen-bestie.jpg" alt="Epilog: Das Stummlegen der Bestie">
+      </div>
+      <div>
+        <div class="kapitel-nummer">Epilog • Das letzte Wort</div>
+        <h2 class="kapitel-titel">Das Stummlegen der Bestie</h2>
+        <p class="kapitel-text">
+          Die wirksamste Waffe gegen den Trolligatorterrier passt auf eine einzige grüne Wäscheklammer: <strong>Kommentarlos.</strong> Blockieren, löschen, nicht füttern – und zurück an den Schreibtisch gehen, wo echte Geschichten entstehen.
+        </p>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Praktische Kurz-Checkliste -->
+  <section class="notfall-box">
+    <h3>Drei goldene Regeln für den Ernstfall</h3>
+    <ul class="notfall-liste">
+      <li><strong>Keine Stöckchen werfen:</strong> Öffentliche Rechtfertigungen sind Sauerstoff für Internet-Haie.</li>
+      <li><strong>Erst dokumentieren, dann löschen:</strong> Bei Beleidigungen oder Stalking erst Beweise sichern, dann blockieren.</li>
+      <li><strong>Vorsicht vor „Gratis-Ködern“ im Netz:</strong> Unbekannte PDF-Tools oder Downloader aus Werbeanzeigen meiden – Software nur direkt beim Hersteller laden.</li>
+    </ul>
+    <a href="index.html" class="zurueck-btn">← Zurück zu den vier Portalen</a>
+  </section>
+
+</body>
+</html>

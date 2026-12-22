@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Trolligatorterrier – Digital Swamp File | Edition KMB</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { background-color: #050505; background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%); background-attachment: fixed; color: #fff; font-family: 'Georgia', serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 30px 20px 60px 20px; box-sizing: border-box; position: relative; overflow-x: hidden; }
+    @keyframes moveLight { 0% { transform: translateX(-15%) translateY(-15%) rotate(0deg); } 50% { transform: translateX(15%) translateY(15%) rotate(5deg); } 100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); } }
+    body::after { content: ""; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: linear-gradient(45deg, transparent 42%, rgba(227, 192, 125, 0.12) 50%, transparent 58%); pointer-events: none; z-index: 1; animation: moveLight 15s infinite ease-in-out; }
+    .lang-bar { display: flex; gap: 10px; margin-bottom: 15px; z-index: 10; }
+    .lang-bar a { color: #e5c158; text-decoration: none; border: 1px solid rgba(197, 160, 89, 0.5); padding: 5px 12px; border-radius: 3px; font-size: 12px; background: rgba(0,0,0,0.6); }
+    .lang-bar a:hover, .lang-bar a.active { background: #c5a059; color: #111; font-weight: bold; }
+    h1 { font-family: 'UnifrakturMaguntia', serif; font-size: 3.1em; margin: 15px 0 10px 0; background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-align: center; z-index: 2; }
+    .untertitel { color: #b38b4d; font-family: 'Cinzel', serif; font-size: 0.95rem; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 35px; z-index: 2; text-align: center; }
+    .akte-wrapper { width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 32px; z-index: 2; }
+    .kapitel-karte { display: grid; grid-template-columns: 1.15fr 1fr; gap: 25px; align-items: center; background: rgba(10, 10, 10, 0.88); border: 1px solid rgba(179, 139, 77, 0.6); padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+    .kapitel-bild img { width: 100%; height: auto; display: block; border: 1px solid #b38b4d; }
+    .kapitel-nummer { font-family: 'Cinzel', serif; color: #cd7f32; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .kapitel-titel { font-family: 'Cinzel', serif; color: #e3c07d; font-size: 1.3rem; margin: 0 0 12px 0; border-bottom: 1px solid rgba(227, 192, 125, 0.25); padding-bottom: 8px; }
+    .kapitel-text { color: #d8c8b0; line-height: 1.75; font-size: 0.96rem; margin: 0; }
+    .footer-note { margin-top: 45px; color: #8c7853; font-size: 0.82rem; text-align: center; z-index: 2; }
+    @media (max-width: 780px) { .kapitel-karte { grid-template-columns: 1fr; } h1 { font-size: 2.3em; } }
+  </style>
+</head>
+<body>
+  <div class="lang-bar">
+    <a href="trolligatorterrier.html">DE</a>
+    <a href="trolligatorterrier-pl.html">PL</a>
+    <a href="trolligatorterrier-en.html" class="active">EN</a>
+  </div>
+
+  <h1>The Trolligatorterrier</h1>
+  <div class="untertitel">Digital Swamp File &amp; Field Guide to Internet Sharks</div>
+
+  <main class="akte-wrapper">
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel1-en.jpg" alt="Chapter I: The Trouser-Leg Dilemma"></div>
+      <div>
+        <div class="kapitel-nummer">Chapter I • The Anatomy of Noise</div>
+        <h2 class="kapitel-titel">The Trouser-Leg Dilemma</h2>
+        <p class="kapitel-text">The digital toy terrier clamps furiously onto a stranger's trouser leg, convinced it is shaking the foundations of the world. Flailing around only gives it the tug-of-war it craves; calmly reading the paper takes away its entire stage.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel3-en.jpg" alt="Chapter III: King of the Puddle"></div>
+      <div>
+        <div class="kapitel-nummer">Chapter III • Shallow-Water Megalomania</div>
+        <h2 class="kapitel-titel">The King of the Puddle</h2>
+        <p class="kapitel-text">Some internet sharks stage themselves as terrors of the deep ocean—yet up close, they are merely spinning in a birdbath wearing a crooked paper crown. The louder the splashing, the shallower the water.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="kapitel4-en.jpg" alt="Chapter IV: Swamp Diplomacy"></div>
+      <div>
+        <div class="kapitel-nummer">Chapter IV • The Alligator in the Pond</div>
+        <h2 class="kapitel-titel">Swamp Diplomacy</h2>
+        <p class="kapitel-text">Buried up to its snout in mud, the frustrated alligator waves a magnifying glass and smears everything new and creative as "AI-generated" or plagiarized—never noticing it has long since sunk into its own swamp.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="notbremse-en.jpg" alt="The Red Emergency Brake"></div>
+      <div>
+        <div class="kapitel-nummer">Safety Protocol • End of Debate</div>
+        <h2 class="kapitel-titel">The Red Emergency Brake</h2>
+        <p class="kapitel-text">When barking turns into stalking, threats, or suspicious links, satire ends and craft begins: do not argue—<strong>preserve evidence</strong> (screenshots with timestamps and URLs) and pull the red emergency brake without hesitation.</p>
+      </div>
+    </article>
+
+    <article class="kapitel-karte">
+      <div class="kapitel-bild"><img src="epilog-en.jpg" alt="Epilogue: Silencing the Beast"></div>
+      <div>
+        <div class="kapitel-nummer">Epilogue • The Final Word</div>
+        <h2 class="kapitel-titel">Silencing the Beast</h2>
+        <p class="kapitel-text">The sharpest weapon against the Trolligatorterrier fits on a single green clothespin: <strong>No comment.</strong> Block, delete, do not feed—and return to the desk where real stories are born.</p>
+      </div>
+    </article>
+  </main>
+
+  <f<footer style="width: 100%; max-width: 960px; border-top: 1px solid rgba(197, 160, 89, 0.35); margin-top: 45px; padding-top: 20px; text-align: center; font-size: 0.85rem; color: #a89878; z-index: 2;">
+  <div>© 2026 Joanna Elisabeth Beck • Edition ✦ KMB • Autoren-Multiversum</div>
+  <div style="margin-top: 10px;">
+    <span onclick="toggleRecht('en-imp')" style="color: #c5a059; cursor: pointer; text-decoration: underline; margin: 0 10px;">Legal Notice / Imprint</span> |
+    <span onclick="toggleRecht('en-dat')" style="color: #c5a059; cursor: pointer; text-decoration: underline; margin: 0 10px;">Privacy Policy</span>
+  </div>
+
+  <div id="en-imp" style="display: none; text-align: left; background: #121212; border: 1px solid #c5a059; padding: 20px; margin-top: 15px; color: #d8c8b0; line-height: 1.6;">
+    <strong style="color: #f3e5ab;">Legal Notice / Imprint (Information pursuant to § 5 DDG)</strong><br><br>
+    <strong>Joanna Elisabeth Beck</strong><br>
+    Edition ✦ KMB • Autoren-Multiversum<br>
+    Weltzienstr. 9, 76135 Karlsruhe, Germany<br>
+    Email: post@autorenmultiversum.com<br><br>
+    Responsible for content (§ 18 (2) MStV): Joanna Elisabeth Beck (address as above).
+  </div>
+
+  <div id="en-dat" style="display: none; text-align: left; background: #121212; border: 1px solid #c5a059; padding: 20px; margin-top: 15px; color: #d8c8b0; line-height: 1.6;">
+    <strong style="color: #f3e5ab;">Privacy Policy (GDPR)</strong><br><br>
+    <strong>1. Controller:</strong> Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe, Germany, Email: post@autorenmultiversum.com.<br>
+    <strong>2. Data Collection:</strong> This page serves purely informational and satirical purposes. We do not use tracking cookies, analytics tools, or contact forms. When you visit this page, your browser only transmits technically necessary connection data (server log files) to our hosting provider.<br>
+    <strong>3. External Fonts (Google Fonts):</strong> To ensure consistent typography, external fonts (Google Fonts) are loaded, which involves a technical transmission of your IP address.<br>
+    <strong>4. Your Rights (GDPR):</strong> You have the right to request free information about, correction of, or deletion of your personal data at any time.
+  </div>
+</footer>
+
+<script>
+  function toggleRecht(id) {
+    const el = document.getElementById(id);
+    const offen = el.style.display === 'block';
+    document.getElementById('en-imp').style.display = 'none';
+    document.getElementById('en-dat').style.display = 'none';
+    if (!offen) { el.style.display = 'block'; }
+  }
+</script>
+
+</body>
+</html>
