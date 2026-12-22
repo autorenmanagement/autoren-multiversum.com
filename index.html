@@ -48,41 +48,12 @@
       animation: moveLight 15s infinite ease-in-out;
     }
 
-    /* NAVIGATION */
-    .kmb-nav {
-      background-color: #111111;
-      border-bottom: 1px solid #c5a059;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      font-family: Georgia, serif;
-      font-size: 12px;
-      letter-spacing: 0.8px;
-      width: 100vw;
-      box-sizing: border-box;
-      z-index: 10;
-    }
-    .kmb-nav a {
-      color: #e5c158 !important;
-      text-decoration: none !important;
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      background-color: rgba(255, 255, 255, 0.02);
-      padding: 6px 11px;
-      border-radius: 3px;
-      transition: all 0.25s ease;
-    }
-    .kmb-nav a:hover {
-      background-color: #c5a059;
-      color: #111111 !important;
-      border-color: #e5c158;
-    }
-    .kmb-nav a.kmb-highlight {
-      border-color: #e5c158;
-      font-weight: bold;
-    }
+   .kmb-nav { background:#111; border-bottom:1px solid #c5a059; padding:12px 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100vw; box-sizing:border-box; position:relative; z-index:1000; }
+.kmb-dropdown { position:relative; display:inline-block; }
+.kmb-btn { color:#e5c158; background:rgba(255,255,255,.02); border:1px solid rgba(197,160,89,.45); padding:7px 14px; border-radius:3px; font-family:Georgia,serif; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block; }
+.kmb-menu { display:none; position:absolute; top:100%; left:0; background:#141414; border:1px solid #c5a059; min-width:210px; z-index:1001; }
+.kmb-menu a { color:#e6d5b8; padding:9px 15px; text-decoration:none; display:block; font-size:12.5px; }
+.kmb-dropdown:hover .kmb-menu { display:block; }
 
     /* TITEL */
     h1 {
@@ -140,11 +111,13 @@
       z-index: 2;
     }
 
-    .buch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 25px;
-      width: 100%;
+   .buch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
     }
 
     /* DIE BUCH-BOX (UMSCHLAG + TITEL + UNTERTITEL) */
@@ -518,6 +491,14 @@
         <p class="buch-untertitel">Bücher &amp; Neuerscheinungen</p>
       </div>
 
+<!-- KACHEL 4: TROLLIGATORTERRIER / INTERNET-HAIE -->
+<div class="buch-box" id="kachel-b4" onclick="oeffneBuch('b4')">
+  <div class="buch-umschlag">Sumpf-Akte</div>
+  <h3 class="buch-titel">Der Trolligatorterrier</h3>
+  <p class="buch-untertitel">Internet-Haie &amp; Notbremse</p>
+</div>
+
+
       <!-- AUFKLAPPBARE BESCHREIBUNG 1 -->
       <div id="text-b1" class="beschreibung-box">
         <h4 class="beschreibung-titel">Offline-Software-Suite für Autorinnen &amp; Selfpublisher</h4>
@@ -550,11 +531,26 @@
           Zu den Autoren &amp; Büchern →
         </a>
       </div>
+      
+      <!-- AUFKLAPPBARE BESCHREIBUNG 4 -->
+<div id="text-b4" class="beschreibung-box">
+  <h4 class="beschreibung-titel">Der Trolligatorterrier – Wenn der König der Pfütze zubeißt</h4>
+  <p class="beschreibung-text">
+    Im digitalen Sumpf halten sich manche für weiße Haie, dabei drehen sie sich nur mit Pappkrone in einer Pfütze oder verbeißen sich hysterisch in fremde Hosenbeine. Wer den Stöckchen-Köder schluckt, füttert nur den Lärm – wer die rote Notbremse zieht, Beweise sichert und die grüne Klammer des Schweigens anlegt, legt die Bestie trocken.
+  </p>
+   <a href="trolligatorterrier.html">Sumpf-Akte (Notbremse)</a>
+    Zur Sumpf-Akte &amp; Notbremse →
+  </a>
+  
+  <a href="trolligatorterrier.html">Sumpf-Akte (Notbremse)</a>.
+  
+</div>
+
 
     </div> <!-- Ende .buch-grid -->
   </div> <!-- Ende .katalog-wrapper -->
 
-  <!-- EINHEITLICHE FUSSZEILE (FOOTER) -->
+ 
    <!-- EINHEITLICHE FUSSZEILE MIT AUFKLAPPBAREN TABS -->
   <footer style="width: 100vw; box-sizing: border-box; background: #0a0a0a; border-top: 1px solid #c5a059; padding: 30px 20px; margin-top: 70px; font-family: Georgia, serif; text-align: center; color: #d0d0d0; font-size: 0.88rem; z-index: 10;">
     
