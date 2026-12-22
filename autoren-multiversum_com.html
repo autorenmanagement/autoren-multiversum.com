@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Systematicum Multiversi – Drei Portale, Eine Welt | Edition ✦ KMB</title>
+  <meta name="description" content="Systematicum Multiversi: Dein Kompass durch die drei Welten von Edition ✦ KMB – Offline-Software für Autoren, Literatur-Netzwerk & exklusive Bücher.">
+
+  <!-- Korrekte Google-Schriftarten für deine goldene Fraktur- & Zierschrift -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <style>
+    /* IHR ORIGINALES DESIGN (Marmor-Hintergrund & Lichtstrahl) */
+    body {
+      background-color: #050505;
+      background-image:
+        radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%),
+        linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+      background-attachment: fixed;
+      color: #fff;
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0 20px 60px 20px;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes moveLight {
+      0% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+      50% { transform: translateX(15%) translateY(15%) rotate(5deg); }
+      100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 42%, rgba(227, 192, 125, 0.12) 50%, transparent 58%);
+      pointer-events: none;
+      z-index: 1;
+      animation: moveLight 15s infinite ease-in-out;
+    }
+
+    /* NAVIGATION */
+    .kmb-nav {
+      background-color: #111111;
+      border-bottom: 1px solid #c5a059;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      width: 100vw;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+    .kmb-nav a {
+      color: #e5c158 !important;
+      text-decoration: none !important;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      background-color: rgba(255, 255, 255, 0.02);
+      padding: 6px 11px;
+      border-radius: 3px;
+      transition: all 0.25s ease;
+    }
+    .kmb-nav a:hover {
+      background-color: #c5a059;
+      color: #111111 !important;
+      border-color: #e5c158;
+    }
+    .kmb-nav a.kmb-highlight {
+      border-color: #e5c158;
+      font-weight: bold;
+    }
+
+    /* TITEL */
+    h1 {
+      font-family: 'UnifrakturMaguntia', serif;
+      font-size: 3.5em;
+      margin: 45px 0 10px 0;
+      background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(4px 4px 5px rgba(0,0,0,0.8));
+      letter-spacing: 3px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 2px;
+      margin: 20px auto 0;
+      background: linear-gradient(to right, transparent, #e3c07d, #f9f295, #e3c07d, transparent);
+    }
+
+    .untertitel {
+      color: #b38b4d;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .sektion-titel {
+      color: #cd7f32;
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      width: 100%;
+      max-width: 1100px;
+      border-bottom: 1px solid rgba(227, 192, 125, 0.2);
+      padding-bottom: 8px;
+      margin-top: 20px;
+      margin-bottom: 25px;
+      z-index: 2;
+    }
+
+    /* KATALOG GRID */
+    .katalog-wrapper {
+      width: 100%;
+      max-width: 1100px;
+      z-index: 2;
+    }
+
+    .buch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      width: 100%;
+    }
+
+    /* DIE BUCH-BOX (UMSCHLAG + TITEL + UNTERTITEL) */
+    .buch-box {
+      cursor: pointer;
+      padding: 20px 15px;
+      border: 1px solid #b38b4d;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .buch-umschlag {
+      width: 85%;
+      aspect-ratio: 2 / 3;
+      background: rgba(15, 15, 15, 0.8);
+      border: 1px solid rgba(179, 139, 77, 0.3);
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+      box-sizing: border-box;
+      color: #8c7853;
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: all 0.4s ease;
+    }
+
+    .buch-titel {
+      color: #e3c07d;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      font-size: 1.15rem;
+      margin: 0 0 6px 0;
+    }
+
+    .buch-untertitel {
+      color: #888;
+      font-size: 0.75em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* Hover-Effekt */
+    .buch-box:hover {
+      background: rgba(227, 192, 125, 0.1);
+      box-shadow: 0 0 25px rgba(227, 192, 125, 0.3);
+      border-color: #e3c07d;
+      transform: translateY(-4px);
+    }
+
+    .buch-box:hover .buch-titel, .buch-box:hover .buch-untertitel {
+      color: #fff;
+    }
+
+    .buch-box:hover .buch-umschlag {
+      border-color: #e3c07d;
+      color: #e3c07d;
+    }
+
+    /* Leuchten der Kachel, wenn sie angeklickt und offen ist */
+    .buch-box.aktiv-kachel {
+      background: rgba(227, 192, 125, 0.15);
+      border-color: #f9f295;
+      box-shadow: 0 0 20px rgba(227, 192, 125, 0.25);
+    }
+
+    /* DIE AUFKLAPPBARE BESCHREIBUNGS-BOX */
+    .beschreibung-box {
+      display: none;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.92);
+      border: 1px solid #e3c07d;
+      box-shadow: inset 0 0 15px rgba(227, 192, 125, 0.1), 0 10px 30px rgba(0,0,0,0.8);
+      padding: 30px;
+      box-sizing: border-box;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(8px);
+      grid-column: 1 / -1; /* Füllt die komplette Zeile aus */
+      animation: barockFadeIn 0.4s ease-out;
+    }
+
+    .beschreibung-box.sichtbar {
+      display: block;
+    }
+
+    .beschreibung-titel {
+      font-family: 'Cinzel', serif;
+      color: #e3c07d;
+      font-size: 1.3rem;
+      margin: 0 0 12px 0;
+      border-bottom: 1px solid rgba(227, 192, 125, 0.2);
+      padding-bottom: 8px;
+    }
+
+    .beschreibung-text {
+      color: #d8c8b0;
+      line-height: 1.75;
+      font-size: 1rem;
+      margin: 0 0 25px 0;
+    }
+
+    /* DER BUTTON IN DER BOX */
+    .kontakt-btn {
+      display: inline-block;
+      color: #e3c07d;
+      text-decoration: none;
+      font-family: 'Georgia', serif;
+      font-variant: small-caps;
+      letter-spacing: 2px;
+      border: 1px solid #b38b4d;
+      padding: 10px 25px;
+      background: rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .kontakt-btn:hover {
+      color: #111;
+      border-color: #f9f295;
+      background: #e3c07d;
+      box-shadow: 0 0 15px rgba(227, 192, 125, 0.3);
+    }
+
+    @keyframes barockFadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+	
+	    /* SCHLANKES AUFKLAPP-MENÜ (DROPDOWN) */
+    .kmb-nav {
+      background-color: #111111;
+      border-bottom: 1px solid #c5a059;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      width: 100vw;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 1000;
+    }
+    .kmb-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .kmb-btn {
+      color: #e5c158;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 7px 14px;
+      border-radius: 3px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s ease;
+    }
+    .kmb-btn:hover, .kmb-btn.kmb-highlight {
+      background-color: rgba(197, 160, 89, 0.18);
+      border-color: #e5c158;
+      color: #fff;
+    }
+    .kmb-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #141414;
+      border: 1px solid #c5a059;
+      min-width: 210px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+      border-radius: 4px;
+      padding: 5px 0;
+      margin-top: 4px;
+      z-index: 1001;
+      text-align: left;
+    }
+    .kmb-menu a {
+      color: #e6d5b8;
+      padding: 9px 15px;
+      text-decoration: none;
+      display: block;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+      transition: background 0.2s ease;
+    }
+    .kmb-menu a:last-child {
+      border-bottom: none;
+    }
+    .kmb-menu a:hover {
+      background-color: #c5a059;
+      color: #111111;
+    }
+    .kmb-dropdown:hover .kmb-menu {
+      display: block;
+    }
+    /* SCHLANKES AUFKLAPP-MENÜ (DROPDOWN) */
+    .kmb-nav {
+      background-color: #111111;
+      border-bottom: 1px solid #c5a059;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      width: 100vw;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 1000;
+    }
+    .kmb-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .kmb-btn {
+      color: #e5c158;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      padding: 7px 14px;
+      border-radius: 3px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s ease;
+    }
+    .kmb-btn:hover, .kmb-btn.kmb-highlight {
+      background-color: rgba(197, 160, 89, 0.18);
+      border-color: #e5c158;
+      color: #fff;
+    }
+    .kmb-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #141414;
+      border: 1px solid #c5a059;
+      min-width: 210px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.9);
+      border-radius: 4px;
+      padding: 5px 0;
+      margin-top: 4px;
+      z-index: 1001;
+      text-align: left;
+    }
+    .kmb-menu a {
+      color: #e6d5b8;
+      padding: 9px 15px;
+      text-decoration: none;
+      display: block;
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+      transition: background 0.2s ease;
+    }
+    .kmb-menu a:last-child {
+      border-bottom: none;
+    }
+    .kmb-menu a:hover {
+      background-color: #c5a059;
+      color: #111111;
+    }
+    .kmb-dropdown:hover .kmb-menu {
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Einheitliche Portal-Dachleiste für alle 3 Domains -->
+  <div style="width: 100vw; box-sizing: border-box; background: #0a0a0a; border-bottom: 1px solid #c5a059; padding: 8px 15px; font-family: Georgia, serif; font-size: 0.85rem; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; color: #e6d5b8; z-index: 10;">
+    <span style="color: #c5a059; letter-spacing: 1px; text-transform: uppercase; font-size: 0.75rem;">✦ Autoren-Multiversum:</span>
+    <a href="https://autorenmultiversum.com" style="color: #f3e5ab; text-decoration: none; padding: 3px 10px; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px;">🖋️ Verlag & Autoren (.com)</a>
+    <a href="https://autoren-multiversum.de" style="color: #f3e5ab; text-decoration: none; padding: 3px 10px; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px;">⚙️ Software-Suite & Shop (-de)</a>
+    <a href="https://autorenmultiversum.de" style="color: #f3e5ab; text-decoration: none; padding: 3px 10px; border: 1px solid rgba(197, 160, 89, 0.4); border-radius: 3px;">🤝 Community & Schreibwerkstatt (.de)</a>
+  </div>
+
+  <!-- Hauptnavigation -->
+    <!-- Schlankes Hauptmenü mit Aufklapp-Funktion -->
+   <!-- Schlankes Hauptmenü mit Aufklapp-Funktion (verlinkt direkt auf autorenmultiversum.com) -->
+  <nav class="kmb-nav">
+    <a href="https://autoren-multiversum.com" class="kmb-btn kmb-highlight">✦ Start</a>
+
+    <div class="kmb-dropdown">
+      <button class="kmb-btn">Autoren ▾</button>
+      <div class="kmb-menu">
+        <a href="https://autorenmultiversum.com" target="_blank">Anna Mitrowska-Varsovia</a>
+        <a href="https://autorenmultiversum.com" target="_blank">Danielle Krachtpantherbarre</a>
+        <a href="https://autorenmultiversum.com" target="_blank">Hellmuth R. Becker</a>
+      </div>
+    </div>
+
+    <div class="kmb-dropdown">
+      <button class="kmb-btn">Kinderwelten ▾</button>
+      <div class="kmb-menu">
+        <a href="https://autorenmultiversum.com" target="_blank">Kinderbuch-Übersicht</a>
+        <a href="https://autorenmultiversum.com" target="_blank">Der Funkelfloh</a>
+        <a href="https://autorenmultiversum.com" target="_blank">Der Albkönig</a>
+      </div>
+    </div>
+
+    <div class="kmb-dropdown">
+      <button class="kmb-btn">Bücher &amp; Archiv ▾</button>
+      <div class="kmb-menu">
+        <a href="https://autorenmultiversum.com" target="_blank">Gesamtkatalog</a>
+        <a href="https://autorenmultiversum.com" target="_blank">Verlagsarchiv</a>
+        <a href="https://autorenmultiversum.com" target="_blank">VNL</a>
+      </div>
+    </div>
+
+    <div class="kmb-dropdown">
+      <button class="kmb-btn">Projekte ▾</button>
+      <div class="kmb-menu">
+        <a href="https://autorenmultiversum.com" target="_blank">Fahrrad-Werkstatt</a>
+      </div>
+    </div>
+
+    <a href="https://autorenmultiversum.com" target="_blank" class="kmb-btn">International ↗</a>
+  </nav>
+
+
+  <!-- Kopfbereich -->
+  <h1>Systematicum Multiversi</h1>
+  <div class="untertitel">Drei Portale • Eine literarische Welt</div>
+
+  <div class="sektion-titel">Drei Orte – Wählen Sie Ihr Portal</div>
+
+  <div class="katalog-wrapper">
+    <div class="buch-grid">
+
+      <!-- KACHEL 1: SOFTWARE -->
+      <div class="buch-box" id="kachel-b1" onclick="oeffneBuch('b1')">
+        <div class="buch-umschlag">Autorenservice</div>
+        <h3 class="buch-titel">Software &amp; Tools</h3>
+        <p class="buch-untertitel">Werkstatt &amp; Webdesign</p>
+      </div>
+
+      <!-- KACHEL 2: COMMUNITY -->
+      <div class="buch-box" id="kachel-b2" onclick="oeffneBuch('b2')">
+        <div class="buch-umschlag">Community</div>
+        <h3 class="buch-titel">Autorennetzwerk</h3>
+        <p class="buch-untertitel">Rezensionen &amp; Services</p>
+      </div>
+
+      <!-- KACHEL 3: SCHRIFTSTELLER -->
+      <div class="buch-box" id="kachel-b3" onclick="oeffneBuch('b3')">
+        <div class="buch-umschlag">Edition ✦ KMB</div>
+        <h3 class="buch-titel">Schriftsteller</h3>
+        <p class="buch-untertitel">Bücher &amp; Neuerscheinungen</p>
+      </div>
+
+      <!-- AUFKLAPPBARE BESCHREIBUNG 1 -->
+      <div id="text-b1" class="beschreibung-box">
+        <h4 class="beschreibung-titel">Offline-Software-Suite für Autorinnen &amp; Selfpublisher</h4>
+        <p class="beschreibung-text">
+          45 spezialisierte Offline-Werkzeuge begleiten Sie vom ersten Roman-Einfall über das Selbstlektorat und den Buchsatz bis hin zur eigenen Autoren-Webseite – 100 % lokal im Browser, ohne Cloud-Zwang und ohne teure Monats-Abos.
+        </p>
+        <a href="https://autoren-multiversum.de" target="_blank" class="kontakt-btn">
+          Software-Pakete entdecken →
+        </a>
+      </div>
+
+      <!-- AUFKLAPPBARE BESCHREIBUNG 2 -->
+      <div id="text-b2" class="beschreibung-box">
+        <h4 class="beschreibung-titel">Das literarische Netzwerk &amp; Rezensenten-Portal</h4>
+        <p class="beschreibung-text">
+          Ein generationenübergreifendes Zuhause für Bücher und ihre Macher: Fundierte Buchanalysen mit unserem 7-W-Fokus, Testleser-Vermittlung, Schreibwettbewerbe, Literatur-Quiz und echter Austausch auf Augenhöhe.
+        </p>
+        <a href="https://autorenmultiversum.de" target="_blank" class="kontakt-btn">
+          Zur Community &amp; Schreibwerkstatt →
+        </a>
+      </div>
+
+      <!-- AUFKLAPPBARE BESCHREIBUNG 3 -->
+      <div id="text-b3" class="beschreibung-box">
+        <h4 class="beschreibung-titel">Edition ✦ KMB – Autoren, Satire &amp; Kinderwelten</h4>
+        <p class="beschreibung-text">
+          Drei unverwechselbare literarische Stimmen unter einem Dach: Historische Novellen voller Barock-Sarkasmus, messerscharfe Gegenwartskritik und fantasievolle Kinderbücher von Anna Mitrowska-Varsovia, Danielle Krachtpantherbarre und Hellmuth R. Becker.
+        </p>
+        <a href="https://autorenmultiversum.com" target="_blank" class="kontakt-btn">
+          Zu den Autoren &amp; Büchern →
+        </a>
+      </div>
+
+    </div> <!-- Ende .buch-grid -->
+  </div> <!-- Ende .katalog-wrapper -->
+
+  <!-- EINHEITLICHE FUSSZEILE (FOOTER) -->
+   <!-- EINHEITLICHE FUSSZEILE MIT AUFKLAPPBAREN TABS -->
+  <footer style="width: 100vw; box-sizing: border-box; background: #0a0a0a; border-top: 1px solid #c5a059; padding: 30px 20px; margin-top: 70px; font-family: Georgia, serif; text-align: center; color: #d0d0d0; font-size: 0.88rem; z-index: 10;">
+    
+    <!-- Portal-Links unten -->
+    <div style="margin-bottom: 18px; display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;">
+      <a href="https://autorenmultiversum.com" style="color: #e6d5b8; text-decoration: none;">🖋️ Verlag &amp; Autoren (.com)</a>
+      <span style="color: #c5a059;">•</span>
+      <a href="https://autoren-multiversum.de" style="color: #e6d5b8; text-decoration: none;">⚙️ Software-Suite &amp; Shop (-de)</a>
+      <span style="color: #c5a059;">•</span>
+      <a href="https://autorenmultiversum.de" style="color: #e6d5b8; text-decoration: none;">🤝 Community &amp; Netzwerk (.de)</a>
+    </div>
+
+    <!-- Verlags- & Leitungsangabe -->
+    <div style="color: #f3e5ab; margin-bottom: 8px; letter-spacing: 0.5px;">
+      © 2026 ═⊱ Edition ✦ KMB ⊰═ Autoren-Multiversum · D · A · CH · International
+    </div>
+    
+    <div style="color: #a89878; font-size: 0.82rem; margin-bottom: 18px;">
+      Verlagsleitung &amp; Software-Entwicklung: Joanna Elisabeth Beck ✦ Webdesign &amp; Digital-Manufaktur: ARTBECKO
+    </div>
+
+    <!-- Rechtliche Pflichtlinks als klickbare Tabs -->
+    <div style="border-top: 1px solid rgba(197, 160, 89, 0.25); padding-top: 15px; font-size: 0.85rem;">
+      <span onclick="oeffneRecht('impressum')" style="color: #c5a059; cursor: pointer; margin: 0 12px; text-decoration: underline;">Impressum ▾</span> |
+      <span onclick="oeffneRecht('datenschutz')" style="color: #c5a059; cursor: pointer; margin: 0 12px; text-decoration: underline;">Datenschutzerklärung ▾</span>
+    </div>
+
+    <!-- TAB 1: IMPRESSUM -->
+    <div id="recht-impressum" style="display: none; max-width: 800px; margin: 25px auto 0; background: #121212; border: 1px solid #c5a059; border-radius: 6px; padding: 25px; text-align: left; color: #d8c8b0; line-height: 1.65;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(197,160,89,0.3); padding-bottom: 10px; margin-bottom: 15px;">
+        <strong style="color: #f3e5ab; font-size: 1.1rem;">Impressum (Angaben gemäß § 5 DDG)</strong>
+        <span onclick="oeffneRecht('impressum')" style="color: #c5a059; cursor: pointer; font-size: 1.2rem;">✕</span>
+      </div>
+      <p style="font-style: italic; color: #b38b4d; margin-bottom: 15px;">
+        „Für normale Leser eine Orientierungshilfe – für neugierige Trolligatorterrier die offizielle Visitenkarte unseres Hauses:“
+      </p>
+      <p>
+        <strong>Joanna Elisabeth Beck</strong><br>
+        Edition ✦ KMB • Autoren-Multiversum<br>
+        Weltzienstr. 9<br>
+        76135 Karlsruhe<br>
+        Deutschland
+      </p>
+      <p>
+        <strong>Kontakt:</strong><br>
+        E-Mail: post@autorenmultiversum.com
+      </p>
+      <p>
+        <strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
+        Joanna Elisabeth Beck (Anschrift wie oben)
+      </p>
+    </div>
+
+    <!-- TAB 2: DATENSCHUTZ -->
+    <div id="recht-datenschutz" style="display: none; max-width: 800px; margin: 25px auto 0; background: #121212; border: 1px solid #c5a059; border-radius: 6px; padding: 25px; text-align: left; color: #d8c8b0; line-height: 1.65;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(197,160,89,0.3); padding-bottom: 10px; margin-bottom: 15px;">
+        <strong style="color: #f3e5ab; font-size: 1.1rem;">Datenschutzerklärung</strong>
+        <span onclick="oeffneRecht('datenschutz')" style="color: #c5a059; cursor: pointer; font-size: 1.2rem;">✕</span>
+      </div>
+      <p style="font-style: italic; color: #b38b4d; margin-bottom: 15px;">
+        „Wir lieben gute Geschichten, aber wir sammeln keine fremden Geheimnisse – und Trolligatorterrier werden hier ohnehin nicht gefüttert:“
+      </p>
+      <p>
+        <strong>1. Verantwortliche Stelle:</strong><br>
+        Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe, E-Mail: post@autorenmultiversum.com
+      </p>
+      <p>
+        <strong>2. Datenerfassung auf dieser Übersichtsseite:</strong><br>
+        Diese Seite dient als reines Informations- und Weiterleitungsportal zu unseren drei Hauptprojekten. Wir setzen hier keine Werbe-Tracker, keine Analyse-Cookies und keine Kontaktformulare ein. Beim Aufruf der Seite verarbeitet Ihr Browser lediglich die technisch notwendigen Verbindungsdaten (Server-Logfiles des Hosters), um die Seite sicher anzuzeigen.
+      </p>
+      <p>
+        <strong>3. Externe Verlinkungen &amp; Google Fonts:</strong><br>
+        Beim Klick auf eines der drei Portale wechseln Sie auf die jeweilige Ziel-Domain, wo die dortige Datenschutzerklärung gilt. Zudem werden zur einheitlichen Darstellung Schriften (Google Fonts) geladen.
+      </p>
+      <p>
+        <strong>4. Ihre Rechte (DSGVO):</strong><br>
+        Sie haben jederzeit das Recht auf unentgeltliche Auskunft, Berichtigung oder Löschung Ihrer gespeicherten personenbezogenen Daten.
+      </p>
+    </div>
+
+  </footer>
+
+
+  <!-- STEUERUNG (JavaScript für das Aufklappen der Kacheln) -->
+  <script>
+    function oeffneBuch(id) {
+      const ausgewaehlterText = document.getElementById('text-' + id);
+      const ausgewaehlteKachel = document.getElementById('kachel-' + id);
+      const warSchonOffen = ausgewaehlterText.classList.contains('sichtbar');
+
+      // Alle Beschreibungen schließen & Leuchten entfernen
+      document.querySelectorAll('.beschreibung-box').forEach(function(box) {
+        box.classList.remove('sichtbar');
+      });
+      document.querySelectorAll('.buch-box').forEach(function(kachel) {
+        kachel.classList.remove('aktiv-kachel');
+      });
+
+      // Wenn die geklickte Kachel noch geschlossen war, jetzt öffnen
+      if (!warSchonOffen) {
+        ausgewaehlterText.classList.add('sichtbar');
+        ausgewaehlteKachel.classList.add('aktiv-kachel');
+      }
+    }
+	
+	    function oeffneRecht(bereich) {
+      const box = document.getElementById('recht-' + bereich);
+      const istOffen = box.style.display === 'block';
+      document.getElementById('recht-impressum').style.display = 'none';
+      document.getElementById('recht-datenschutz').style.display = 'none';
+      if (!istOffen) {
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+  </script>
+
+</body>
+</html>
