@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedeck – Eleonore, Fritzi &amp; das digitale Kaffeekränzchen | Edition KMB</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { background-color:#050505; background-image:radial-gradient(circle at 50% 50%,#1a1a1a 0%,#050505 100%),linear-gradient(135deg,rgba(255,255,255,.02) 0%,transparent 50%,rgba(255,255,255,.02) 100%); background-attachment:fixed; color:#fff; font-family:'Georgia',serif; display:flex; flex-direction:column; align-items:center; min-height:100vh; margin:0; padding:0 20px 60px; box-sizing:border-box; position:relative; overflow-x:hidden; }
+    @keyframes moveLight { 0%{transform:translateX(-15%) translateY(-15%) rotate(0deg);} 50%{transform:translateX(15%) translateY(15%) rotate(5deg);} 100%{transform:translateX(-15%) translateY(-15%) rotate(0deg);} }
+    body::after { content:""; position:fixed; top:-50%; left:-50%; width:200%; height:200%; background:linear-gradient(45deg,transparent 42%,rgba(227,192,125,.12) 50%,transparent 58%); pointer-events:none; z-index:1; animation:moveLight 15s infinite ease-in-out; }
+
+    .top-bar { background:#111; border-bottom:1px solid #c5a059; padding:12px 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100vw; box-sizing:border-box; position:relative; z-index:1000; }
+    .nav-btn { color:#e5c158; background:rgba(255,255,255,.02); border:1px solid rgba(197,160,89,.45); padding:7px 15px; border-radius:3px; font-family:Georgia,serif; font-size:13px; text-decoration:none; transition:all .25s ease; }
+    .nav-btn:hover { background:rgba(197,160,89,.2); border-color:#e5c158; color:#fff; }
+
+    h1 { font-family:'UnifrakturMaguntia',serif; font-size:3.2em; margin:40px 0 10px; background:linear-gradient(to bottom,#f9f295 0%,#e3c07d 50%,#b38b4d 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(4px 4px 5px rgba(0,0,0,.85)); letter-spacing:2px; text-align:center; z-index:2; }
+    h1::after { content:""; display:block; width:55%; height:2px; margin:16px auto 0; background:linear-gradient(to right,transparent,#e3c07d,#f9f295,#e3c07d,transparent); }
+    .untertitel { color:#b38b4d; font-family:'Cinzel',serif; font-size:.95rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:35px; z-index:2; text-align:center; }
+
+    .wrapper { width:100%; max-width:1020px; display:flex; flex-direction:column; gap:34px; z-index:2; }
+
+    /* HERO-BEREICH */
+    .hero-box { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:center; background:rgba(12,12,12,.9); border:1px solid #c5a059; border-radius:6px; padding:28px; box-shadow:0 10px 30px rgba(0,0,0,.85); }
+    .hero-box img { width:100%; height:auto; display:block; border:1px solid #b38b4d; border-radius:4px; }
+    .kicker { font-family:'Cinzel',serif; color:#cd7f32; font-size:.8rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+    h2 { font-family:'Cinzel',serif; color:#f3e5ab; font-size:1.45rem; margin:0 0 14px; border-bottom:1px solid rgba(227,192,125,.3); padding-bottom:8px; }
+    p { color:#d8c8b0; line-height:1.75; font-size:.98rem; margin:0 0 14px; }
+    ul.gold-liste { list-style:none; padding:0; margin:0; color:#e6d5b8; font-size:.94rem; line-height:1.75; }
+    ul.gold-liste li::before { content:"✦ "; color:#c5a059; }
+
+    /* SZENEN-KARTEN */
+    .szene-karte { display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:center; background:rgba(10,10,10,.88); border:1px solid rgba(179,139,77,.55); border-radius:6px; padding:24px; box-shadow:0 8px 25px rgba(0,0,0,.8); }
+    .szene-karte.rechts { grid-template-columns:1.15fr 1fr; }
+    .szene-karte.rechts .szene-bild { order:2; }
+    .szene-bild img { width:100%; height:auto; display:block; border:1px solid #b38b4d; border-radius:4px; }
+
+    /* GALERIE-ZEILE */
+    .galerie-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+    .galerie-card { background:rgba(12,12,12,.9); border:1px solid rgba(197,160,89,.5); border-radius:6px; padding:14px; }
+    .galerie-card img { width:100%; height:240px; object-fit:cover; border:1px solid #b38b4d; border-radius:4px; display:block; margin-bottom:10px; }
+    .galerie-card h3 { font-family:'Cinzel',serif; color:#e3c07d; font-size:1.05rem; margin:0 0 6px; }
+    .galerie-card p { font-size:.9rem; margin:0; }
+
+    .zurueck-btn { display:inline-block; color:#e3c07d; text-decoration:none; font-variant:small-caps; letter-spacing:2px; border:1px solid #b38b4d; padding:11px 26px; background:rgba(0,0,0,.6); transition:all .3s ease; margin-top:10px; }
+    .zurueck-btn:hover { background:#e3c07d; color:#111; border-color:#f9f295; }
+
+    footer { width:100%; max-width:1020px; border-top:1px solid rgba(197,160,89,.35); margin-top:50px; padding-top:20px; text-align:center; font-size:.85rem; color:#a89878; z-index:2; }
+
+    @media (max-width:780px) {
+      h1 { font-size:2.3em; }
+      .hero-box, .szene-karte, .szene-karte.rechts { grid-template-columns:1fr; }
+      .szene-karte.rechts .szene-bild { order:0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <a href="index.html" class="nav-btn">← Zurück zum Kompass</a>
+    <a href="trolligatorterrier.html" class="nav-btn">Sumpf-Akte (Notbremse)</a>
+  </nav>
+
+  <h1>Dedeck</h1>
+  <div class="untertitel">Das digitale Echo der Kreativität • Großbild statt Mikrowelt</div>
+
+  <main class="wrapper">
+
+    <!-- HERO-BEREICH: KAFFEEKRÄNZCHEN -->
+    <section class="hero-box">
+      <div>
+        <div class="kicker">☕ Begegnung auf Augenhöhe</div>
+        <h2>Kaffeekränzchen ohne Reisebus-Stress</h2>
+        <p>
+          Warum sich in enge Reisebusse zwängen oder auf winzigen Smartphone-Displays die Augen verderben, wenn man in aller Ruhe am heimischen Esstisch zusammenkommen kann? Mit <strong>Dedeck</strong> holen wir Freundinnen, Familie und kreative Gesprächspartner in Lebensgröße direkt an die Kaffeetafel.
+        </p>
+        <ul class="gold-liste">
+          <li><strong>Großbild statt Mikrowelt:</strong> Entspannt plaudern, lachen und gemeinsam Kaffee trinken – ganz ohne hektisches Tippen.</li>
+          <li><strong>Nähe über jede Entfernung:</strong> Mit Kindern, Enkeln und Freundinnen verbunden bleiben, als säße man am selben Tisch.</li>
+          <li><strong>Echo der Kreativität:</strong> Ein geschützter Raum für Geschichten, Erinnerungen und lebendigen Austausch.</li>
+        </ul>
+      </div>
+      <div>
+        <img src="kaffe_mit_dedek.jpg" alt="Dedeck – Digitales Kaffeekränzchen am großen Bildschirm">
+      </div>
+    </section>
+
+    <!-- KAPITEL 1: ELEONORES ART-DÉCO-STUDIO -->
+    <article class="szene-karte">
+      <div class="szene-bild">
+        <img src="eleonore_mit_ehemannschrauber.jpg" alt="Eleonore im Studio On Air mit Ehemann und Schraubenzieher">
+      </div>
+      <div>
+        <div class="kicker">🎙️ Hinter den Kulissen • Studio On Air</div>
+        <h2>Eleonores Hauptquartier &amp; der Schraubenzieher-Besuch</h2>
+        <p>
+          Wenn bei Eleonore das rote <em>„STUDIO ON AIR“</em>-Schild leuchtet, laufen Quanten-Simulationen, Mischpulte und Kaffeemaschinen auf Hochtouren. Während sie im besten 1920er-Glamour ihre Hörspiele einspricht, steht der Ehemann schon skeptisch mit dem Schraubenzieher im Türrahmen – bereit, notfalls den Stecker zu ziehen.
+        </p>
+      </div>
+    </article>
+
+    <!-- KAPITEL 2: DAS GIESSKANNEN-ATTENTAT -->
+    <article class="szene-karte rechts">
+      <div class="szene-bild">
+        <img src="wasser_dedeks_vernischtung.jpg" alt="Das nächtliche Gießkannen-Attentat auf Dedek">
+      </div>
+      <div>
+        <div class="kicker">🚿 Aus der Chronik • Höchste Alarmstufe</div>
+        <h2>Das nächtliche Gießkannen-Attentat auf Dedek</h2>
+        <p>
+          Nicht jeder im Haushalt begegnet moderner Technik mit derselben Gelassenheit: Als Dedek nachts verdächtig leuchtete, rückte der Hausherr mit Stirnlampe, Anglerweste und voller Gießkanne zur sofortigen „Löschaktion“ an. Fazit: Kurzschluss auf dem Wohnzimmertisch, blaue Rauchwolke – und eine Anekdote für die Ewigkeit.
+        </p>
+      </div>
+    </article>
+
+    <!-- 3ER-GALERIE: FRITZI, STUDIO & FAMILIE -->
+    <section class="galerie-grid">
+      <div class="galerie-card">
+        <img src="fritzi.jpg" alt="Saugroboter Fritzi mit bunten Federn">
+        <h3>Fritzi: „Ich bin stolz!“</h3>
+        <p>Selbst der Saugroboter hat im Hause Eleonore Haltung: Mit Zylinder und buntem Federkleid fegt er Krümel und Kaffeepulver mit barocker Würde beiseite.</p>
+      </div>
+
+      <div class="galerie-card">
+        <img src="cover.png" alt="Eleonore am Mischpult – Kaffeemaschine überlastet">
+        <h3>Senioren-Rüstung: Stabil</h3>
+        <p>Auch wenn die Kaffeemaschine mal überlastet meldet – im Kommandozentrum bleibt alles unter Kontrolle, während Fritzi bereits wieder klarschiff macht.</p>
+      </div>
+
+      <div class="galerie-card">
+        <img src="kaffe_mit_Sohn.jpg" alt="Kaffeetrinken mit dem Sohn am großen Bildschirm">
+        <h3>Familientisch ohne Grenzen</h3>
+        <p>Ob mit dem Sohn oder mit lieben Freundinnen im Studio (<em>kaffe_mit_jedem</em>): Eine gute Tasse Kaffee schmeckt auf dem großen Bildschirm doppelt so gut.</p>
+      </div>
+    </section>
+
+    <div style="text-align:center;">
+      <a href="index.html" class="zurueck-btn">← Zurück zu den vier Portalen</a>
+    </div>
+
+  </main>
+
+  <!-- RECHTLICHES FOOTER -->
+  <footer>
+    <div>© 2026 Joanna Elisabeth Beck • Edition ✦ KMB • Autoren-Multiversum</div>
+    <div style="margin-top:10px;">
+      <span onclick="toggleRecht('imp')" style="color:#c5a059;cursor:pointer;text-decoration:underline;margin:0 10px;">Impressum</span> |
+      <span onclick="toggleRecht('dat')" style="color:#c5a059;cursor:pointer;text-decoration:underline;margin:0 10px;">Datenschutz</span>
+    </div>
+    <div id="imp" style="display:none;text-align:left;background:#121212;border:1px solid #c5a059;padding:20px;margin-top:15px;color:#d8c8b0;line-height:1.6;">
+      <strong style="color:#f3e5ab;">Impressum (Angaben gemäß § 5 DDG)</strong><br><br>
+      Joanna Elisabeth Beck • Edition ✦ KMB • Autoren-Multiversum<br>
+      Weltzienstr. 9, 76135 Karlsruhe • E-Mail: post@autorenmultiversum.com<br>
+      Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Joanna Elisabeth Beck (Anschrift wie oben).
+    </div>
+    <div id="dat" style="display:none;text-align:left;background:#121212;border:1px solid #c5a059;padding:20px;margin-top:15px;color:#d8c8b0;line-height:1.6;">
+      <strong style="color:#f3e5ab;">Datenschutzerklärung (DSGVO)</strong><br><br>
+      Verantwortlich: Joanna Elisabeth Beck, Weltzienstr. 9, 76135 Karlsruhe (post@autorenmultiversum.com). Diese Seite dient der Präsentation kreativer Projekte. Es werden keine Tracking-Cookies, Analyse-Tools oder Kontaktformulare eingesetzt; es fallen lediglich technisch notwendige Server-Logfiles beim Hosting-Anbieter sowie die technische IP-Übertragung beim Laden der Google Fonts an.
+    </div>
+  </footer>
+
+  <script>
+    function toggleRecht(id) {
+      const el = document.getElementById(id);
+      const offen = el.style.display === 'block';
+      document.getElementById('imp').style.display = 'none';
+      document.getElementById('dat').style.display = 'none';
+      if (!offen) { el.style.display = 'block'; }
+    }
+  </script>
+
+</body>
+</html>
