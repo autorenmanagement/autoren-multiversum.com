@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Der Trolligatorterrier &amp; die Digitale Sumpf-Akte</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+   :root {
+  color-scheme: dark;
+
+  /* Hintergrund & Karten in Edition-KMB Schwarz/Anthrazit */
+  --background: #050505;
+  --surface-container-low: #111111;
+  --surface-container: #161616;
+  --surface-container-high: #1f1e1b;
+
+  /* Textfarben in Pergament-Weiß & Warmgrau */
+  --on-surface: #f3e5ab;
+  --on-surface-variant: #d8c8b0;
+
+  /* Goldene Rahmen & Linien */
+  --outline: #e3c07d;
+  --outline-variant: rgba(197, 160, 89, 0.35);
+  --border-muted: rgba(179, 139, 77, 0.55);
+
+  /* Gold- & Bronze-Akzente */
+  --primary: #c5a059;
+  --on-primary: #111111;
+  --primary-container: #e3c07d;
+  --on-primary-container: #111111;
+  --secondary: #e3c07d;
+  --tertiary: #cd7f32;
+  --error: #e05252;
+  --on-error: #ffffff;
+
+  /* Semantische Töne (dunkel abgestimmt) */
+  --positive: #3fa378;
+  --warning: #e5c158;
+  --focus: #f9f295;
+  --tag-warm-bg: rgba(205, 127, 50, 0.18);
+  --surface-pine-tint: rgba(63, 163, 120, 0.14);
+  --surface-slate-tint: rgba(227, 192, 125, 0.12);
+  --surface-error-tint: rgba(224, 82, 82, 0.15);
+  --surface-gold-tint: rgba(249, 242, 149, 0.14);
+
+  /* Diagramm- & SVG-Farben */
+  --data-1: #3b7a94;
+  --data-2: #e3c07d;
+  --data-3: #3fa378;
+  --data-4: #d96b59;
+  --data-context: #5c5649;
+
+  /* Schriften */
+  --font-headline: 'Cinzel', 'Source Serif 4', serif;
+  --font-body: 'Georgia', 'Plus Jakarta Sans', serif;
+  --font-label: 'Geist Mono', monospace;
+
+  /* Formen & Abstände (unverändert) */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --section-rule: 1px solid #c5a059;
+  --card-border: 1px solid rgba(197, 160, 89, 0.4);
+  --badge-radius: 3px;
+  --heading-tracking: 0.02em;
+  --label-tracking: 0.08em;
+  --display-size: clamp(2.1rem, 1.3rem + 3vw, 3.3rem);
+  --headline-size: clamp(1.55rem, 1.15rem + 1.6vw, 2.2rem);
+  --subhead-size: clamp(1.15rem, 1rem + 0.5vw, 1.38rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset + Original Edition-KMB Hintergrund & Lichtstrahl */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  background-image:
+    radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%),
+    linear-gradient(135deg, rgba(255,255,255,0.02) 0%, transparent 50%, rgba(255,255,255,0.02) 100%);
+  background-attachment: fixed;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes moveLight {
+  0% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+  50% { transform: translateX(15%) translateY(15%) rotate(5deg); }
+  100% { transform: translateX(-15%) translateY(-15%) rotate(0deg); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(45deg, transparent 42%, rgba(227, 192, 125, 0.12) 50%, transparent 58%);
+  pointer-events: none;
+  z-index: 1;
+  animation: moveLight 15s infinite ease-in-out;
+}
+
+.page-grid { position: relative; z-index: 2; }
+
+/* Haupttitel in goldener Frakturschrift */
+.title {
+  font-family: 'UnifrakturMaguntia', serif !important;
+  font-weight: 400 !important;
+  background: linear-gradient(to bottom, #f9f295 0%, #e3c07d 50%, #b38b4d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.85));
+}
+ !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Bars & Pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.3;
+    }
+    .dossier-pill--pine {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .dossier-pill--alert {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 62ch;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 64ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .prose:last-child {
+      margin-bottom: 0;
+    }
+    .quote-pull {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+      line-height: 1.45;
+      color: var(--on-surface);
+      border-left: 3px solid var(--primary-container);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 58ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Jump navigation strip */
+    .dossier-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Key Figures Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card--highlight {
+      border-top: 3px solid var(--primary-container);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.15rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-caption {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section pacing & layout */
+    .dossier-section {
+      padding-top: var(--space-lg);
+    }
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .two-col-wide-right {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Aside Callout Box */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0.04em;
+    }
+    .tag--slate {
+      background: var(--surface-slate-tint);
+      color: var(--secondary);
+    }
+    .tag--pine {
+      background: var(--surface-pine-tint);
+      color: var(--positive);
+    }
+    .tag--error {
+      background: var(--surface-error-tint);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-muted);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-clip {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .btn-clip:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-clip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Segmented Selector Pills */
+    .seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Chimera / Bestiary Module */
+    .chimera-stage {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chimera-svg-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chimera-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .anatomy-zone {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .anatomy-zone:hover {
+      opacity: 0.92;
+    }
+    .anatomy-zone-dim {
+      opacity: 0.45;
+    }
+    .clothespin-group {
+      transform-origin: 155px 108px;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .clothespin-open {
+      opacity: 0.28;
+      transform: translate(0, -24px) rotate(-14deg);
+    }
+    .clothespin-clamped {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    .soundwave-group {
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .soundwave-muted {
+      opacity: 0;
+    }
+
+    .status-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .status-readout--muted {
+      background: var(--surface-pine-tint);
+      border-left-color: var(--positive);
+    }
+
+    .spec-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .spec-item {
+      border-top: var(--card-border);
+      padding-top: var(--space-sm);
+    }
+    .spec-term {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Reaction Simulator (Grüne Wäscheklammer) */
+    .sim-comment-box {
+      background: var(--surface-container);
+      border-left: 3px solid var(--error);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin-bottom: var(--space-md);
+    }
+    .sim-author {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .sim-quote {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .meter-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .meter-fill {
+      height: 100%;
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill--danger { background: var(--error); }
+    .meter-fill--gold { background: var(--data-2); }
+    .meter-fill--pine { background: var(--positive); }
+
+    /* Golden Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* Data Viz & Table */
+    .chart-box {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    .dossier-table thead th.num,
+    .dossier-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .dossier-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .delta-drop {
+      color: var(--error);
+      font-weight: 600;
+    }
+    .delta-good {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Preprocessing Token Inspector */
+    .token-stream {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      margin: var(--space-md) 0;
+    }
+    .tok {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      transition: opacity var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .tok--signal {
+      background: var(--surface-gold-tint);
+      border-color: var(--data-2);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .tok--stripped {
+      background: var(--surface-error-tint);
+      border-color: var(--error);
+      color: var(--error);
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    /* Federalism Chain */
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chain-step-btn {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chain-step-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .chain-step-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .chain-step-btn[aria-pressed="true"] .index-num {
+      color: var(--primary-container);
+    }
+    .chain-step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+
+    /* Checklist & Crisis Reflection */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-row:hover {
+      border-color: var(--outline);
+    }
+    .check-row--done {
+      background: var(--surface-pine-tint);
+      border-color: var(--positive);
+    }
+    .check-input {
+      width: 22px;
+      height: 22px;
+      margin-top: var(--space-xs);
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .check-desc {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .reflection-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .reflection-btn:hover {
+      background: var(--surface-container);
+    }
+    .reflection-btn[aria-expanded="true"] {
+      background: var(--surface-slate-tint);
+      border-color: var(--secondary);
+    }
+    .reflection-q {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .reflection-a {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      display: none;
+    }
+    .reflection-btn[aria-expanded="true"] .reflection-a {
+      display: block;
+    }
+
+    /* Collapsible secondary methodology */
+    details.dossier-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 860px) {
+      .two-col-asymmetric,
+      .two-col-wide-right {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .chain-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .chain-steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING HEADER / BRIEFING MASTHEAD -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sumpf-Akte</span>
+          <span class="dossier-meta">Feldhandbuch · Satire, KI-Forschung &amp; Rechtsstaat</span>
+        </div>
+        <span class="dossier-meta">Lese- &amp; Aktionsdossier</span>
+      </div>
+      <h1 class="title">Der Trolligatorterrier: Vom digitalen Sumpf zur Roten Notbremse</h1>
+      <p class="standfirst">
+        Warum der verbissene Foren-Terrier, der lauernde Vorstands-Alligator und der selbsternannte König der Pfütze denselben Körper teilen – warum klassische KI-Filter an Ironie scheitern – und wie Betroffene mit der „grünen Wäscheklammer“ sowie rechtssicherer Gegenwehr ihre Handlungsfähigkeit behalten.
+      </p>
+<div class="kmb-nav">
+    <a href="trolligatorterrier.html"class="kmb-btn">DE</a>
+    <a href="trolligatorterrier-pl.html" class="kmb-btn">PL</a>
+    <a href="trolligatorterrier-en.html"class="kmb-btn">EN</a>
+  </div>
+  <!-- Navigation -->
+  <nav class="kmb-nav">
+    <a href="index.html" class="kmb-btn">← Zurück zum Kompass</a>
+    <a href="https://autorenmultiversum.com" class="kmb-btn" target="_blank">Verlag &amp; Autoren</a>
+    <a href="https://autoren-multiversum.de" class="kmb-btn" target="_blank">Software-Suite</a>
+    <a href="https://autorenmultiversum.de" class="kmb-btn" target="_blank">Community</a>
+      <a href="https://autorenmultiversum.com" class="kmb-btn"target="_blank" class="nav-btn">Funkelfloh-Welt ↗</a>
+         <a href="Dedek.html" class="kmb-btn"n">Dedek &amp; Eleonore</a>
+    <a href="trolligatorterrier.html" class="kmb-btn">Sumpf-Akte</a>
+  </nav>
+
+      <nav class="dossier-nav" aria-label="Kapitelnavigation">
+        <a class="nav-jump" href="#kapitel-1"><span class="index-num">01</span> Sumpf-Taxonomie</a>
+        <a class="nav-jump" href="#kapitel-2"><span class="index-num">02</span> Grüne Wäscheklammer</a>
+        <a class="nav-jump" href="#kapitel-3"><span class="index-num">03</span> KI-Moderation &amp; Daten</a>
+        <a class="nav-jump" href="#kapitel-4"><span class="index-num">04</span> BKA, ZMI &amp; Rechtsweg</a>
+        <a class="nav-jump" href="#kapitel-5"><span class="index-num">05</span> Rote Notbremse</a>
+      </nav>
+    </header>
+
+    <!-- KEY METRICS OVERVIEW -->
+    <section aria-label="Zentrale Erkenntnisse im Überblick">
+      <div class="card-grid">
+        <article class="figure-card figure-card--highlight">
+          <div class="figure-label">01 · Die Sumpf-Chimäre</div>
+          <div class="value">3 in 1</div>
+          <p class="figure-caption">Foren-Terrier, Alligator und Pfützen-Hai verschmelzen durch das Dekret der Tier-Majestäten zum Trolligatorterrier.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">02 · KI-Paradoxon</div>
+          <div class="value">−5,43 Pkt.</div>
+          <p class="figure-caption">RoBERTa verliert auf Großdatensätzen durch Standard-Textbereinigung (91,89 % roh vs. 86,46 % vorverarbeitet).</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">03 · BKA-Zuständigkeit</div>
+          <div class="value">§ 2 BKAG</div>
+          <p class="figure-caption">Die ZMI beim BKA koordiniert Hinweise – Ermittlung und Anklage liegen bei Landespolizei und Staatsanwaltschaft.</p>
+        </article>
+        <article class="figure-card">
+          <div class="figure-label">04 · Sofort-Schutz</div>
+          <div class="value">Klack.</div>
+          <p class="figure-caption">Kommentarlos dokumentieren, blockieren und bei Stalking die rechtssichere Beweissicherung aktivieren.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KAPITEL 01: SUMPF-TAXONOMIE & ANATOMIE -->
+    <section id="kapitel-1" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kapitel 01</span>
+          <span class="dossier-meta">Die Anatomie des Lärms · Geranien-Mentalität &amp; Gipfel der Majestäten</span>
+        </div>
+        <span class="dossier-meta">Satirische Diagnostik</span>
+      </div>
+
+      <h2>Wenn die „Geranien-Mentalität“ im Netz das Jagdgewehr lädt</h2>
+      <p class="section-deck">
+        Wer sichtbar etwas Neues erschafft, aktiviert im digitalen Vorstadt-Biotop oft das Immunsystem gepflegter Langeweile – getarnt als „Verbraucherschutz“.
+      </p>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <p class="prose">
+            In lokalen Online-Portalen und Kommentarspalten schlägt kreativer Arbeit häufig ein eigentümlicher Reflex entgegen: Sobald jemand den Kopf aus der Masse streckt, Bücher schreibt oder Ideen teilt, verwandelt sich die vermeintliche Idylle in einen virtuellen Schützengraben. Hinter der Hecke der Anonymität wird aus chronischem Neid und akutem Talentmangel ein Volkssport. Das bevorzugte Schlagwort dieser Abwehrhaltung lautet heute <strong>„KI-generiert!“</strong> oder <strong>„Plagiat!“</strong> – ein bequemer Vorwurf, der das Lesen spart und das eigene Denken ersetzt.
+          </p>
+          <p class="prose">
+            In der Fabel versammelten sich die großen Herrscher der Tierwelt – die <strong>Hunde-Majestät</strong>, die <strong>Fisch-Majestät</strong> mit Korallenkrone, der heilige <strong>Ibis-König</strong>, die weise Katzen-Göttin <strong>Bastet</strong> und der gefiederte <strong>Garuda-König</strong> – zum Rat auf dem Gipfel der Majestäten. Ihr Befund: Foren-Terrier, Vorstands-Alligator und Internet-Hai entspringen demselben moralischen Vakuum. Mit einem lauten Knall wurden die drei „Giftmischer“ in einen einzigen Körper verschmolzen: den <strong>Trolligatorterrier</strong> (oder in der sieben Silben sparenden Kurzform für eilige Feeds: den <strong>Trolligator</strong>).
+          </p>
+          <blockquote class="quote-pull">
+            „Da ihr ohnehin aus demselben moralischen Vakuum entspringt, sollt ihr fortan auch denselben Körper teilen!“
+          </blockquote>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">Psychologie der Abwertung</div>
+          <h3>Verlierer oder Versager?</h3>
+          <p class="prose">
+            Aus Sicht der Autorin und Illustratorin Joanna Elisabeth Beck verraten giftige Kommentare keine Macht, sondern die Enge eines dunklen Kellers. Entscheidend ist die Trennlinie zwischen zwei Begriffen:
+          </p>
+          <ul class="spec-list">
+            <li class="spec-item">
+              <div class="spec-term">Der Verlierer</div>
+              <span>Hatte den Mut, die Arena des Lebens zu betreten, Risiken einzugehen und zu kämpfen – und scheiterte. Er verdient Respekt.</span>
+            </li>
+            <li class="spec-item">
+              <div class="spec-term">Der Versager</div>
+              <span>Tritt aus Angst vor dem Scheitern niemals selbst an, sondern lauert unsichtbar knapp unter der Wasserlinie darauf, dass andere stolpern.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE CHIMERA & BESTIARY EXPLORER -->
+      <div class="chimera-stage" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Interaktive Sektion</span>
+            <span class="dossier-meta">Anatomie des Trolligatorterriers · Klicken Sie auf ein Körperteil</span>
+          </div>
+          <span class="dossier-meta" id="chimera-subtitle-meta">Vorne · Mitte · Hinten</span>
+        </div>
+
+        <div class="two-col-wide-right">
+          <div>
+            <div class="seg-group" role="group" aria-label="Spezies auswählen">
+              <button type="button" class="seg-btn" id="btn-species-terrier" aria-pressed="true" onclick="selectSpecies('terrier')">01 · Zwergterrier</button>
+              <button type="button" class="seg-btn" id="btn-species-alligator" aria-pressed="false" onclick="selectSpecies('alligator')">02 · Sumpf-Alligator</button>
+              <button type="button" class="seg-btn" id="btn-species-shark" aria-pressed="false" onclick="selectSpecies('shark')">03 · Pfützen-Hai</button>
+              <button type="button" class="seg-btn" id="btn-species-chimera" aria-pressed="false" onclick="selectSpecies('chimera')">04 · Gesamt-Chimäre</button>
+            </div>
+
+            <div class="chimera-svg-wrap">
+              <svg class="chimera-svg" viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interaktive Anatomie des Trolligatorterriers aus Terrierkopf, Alligatorkörper und Haiflosse">
+                <!-- Waterline / Swamp horizon -->
+                <line x1="24" y1="215" x2="616" y2="215" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6 4"/>
+                <text x="32" y="238" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="11">SUMPF-WASSERLINIE // FLACHWASSER &amp; VORGARTEN-TEICH</text>
+
+                <!-- ZONE 3: SHARK TAIL (Hinten) -->
+                <g id="zone-shark" class="anatomy-zone" onclick="selectSpecies('shark')" tabindex="0" role="button" aria-label="Hinten: Pfützen-Hai auswählen">
+                  <path d="M 430 160 C 480 155, 518 148, 550 132 L 598 78 C 584 126, 582 152, 594 202 L 548 175 C 514 182, 476 184, 430 182 Z" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <path d="M 480 160 L 492 122 L 516 154 Z" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2"/>
+                  <!-- Paper crown tilted on tail -->
+                  <path d="M 484 114 L 490 95 L 500 108 L 510 93 L 516 116 Z" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+                  <text x="505" y="258" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">HINTEN: PFÜTZEN-HAI</text>
+                </g>
+
+                <!-- ZONE 2: ALLIGATOR TORSO (Mitte) -->
+                <g id="zone-alligator" class="anatomy-zone" onclick="selectSpecies('alligator')" tabindex="0" role="button" aria-label="Mitte: Vorstands-Alligator auswählen">
+                  <path d="M 218 144 C 268 128, 380 128, 440 156 L 435 190 C 370 198, 272 198, 218 186 Z" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2.5"/>
+                  <!-- Armored ridges -->
+                  <path d="M 248 138 L 260 123 L 274 136 L 288 120 L 302 135 L 318 121 L 332 135 L 348 122 L 362 137 L 378 125 L 392 141" fill="none" stroke="var(--outline)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Scales -->
+                  <rect x="255" y="156" width="22" height="12" rx="2" fill="var(--background)" opacity="0.25"/>
+                  <rect x="290" y="154" width="24" height="12" rx="2" fill="var(--background)" opacity="0.25"/>
+                  <rect x="328" y="156" width="24" height="12" rx="2" fill="var(--background)" opacity="0.25"/>
+                  <rect x="366" y="158" width="22" height="12" rx="2" fill="var(--background)" opacity="0.25"/>
+                  <!-- Short legs -->
+                  <path d="M 252 188 L 242 214 L 262 214 Z" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2"/>
+                  <path d="M 382 188 L 376 214 L 396 214 Z" fill="var(--data-3)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="330" y="258" fill="var(--positive)" font-family="Geist Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">MITTE: SUMPF-ALLIGATOR</text>
+                </g>
+
+                <!-- ZONE 1: TERRIER HEAD (Vorne) -->
+                <g id="zone-terrier" class="anatomy-zone" onclick="selectSpecies('terrier')" tabindex="0" role="button" aria-label="Vorne: Foren-Terrier auswählen">
+                  <!-- Shaggy head & jaw -->
+                  <path d="M 226 142 L 204 114 L 182 126 L 164 102 L 154 128 L 118 128 L 96 144 L 114 156 L 146 156 L 118 172 L 138 186 L 178 178 L 222 186 Z" fill="var(--data-2)" stroke="var(--outline)" stroke-width="2.5" stroke-linejoin="round"/>
+                  <!-- Glowing cyber blue eye -->
+                  <circle cx="164" cy="140" r="7" fill="var(--outline)"/>
+                  <circle cx="164" cy="140" r="4" fill="var(--secondary)"/>
+                  <circle cx="165" cy="139" r="1.5" fill="var(--surface-container-low)"/>
+                  <!-- Teeth -->
+                  <path d="M 118 156 L 124 164 L 130 156 L 136 164 L 142 156" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                  <text x="155" y="258" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">VORNE: FOREN-TERRIER</text>
+                </g>
+
+                <!-- Soundwaves (Kläffen) -->
+                <g id="chimera-waves" class="soundwave-group">
+                  <path d="M 80 132 Q 66 152 80 172" fill="none" stroke="var(--error)" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M 64 122 Q 44 152 64 182" fill="none" stroke="var(--error)" stroke-width="2.2" stroke-linecap="round"/>
+                  <text x="46" y="108" fill="var(--error)" font-family="Geist Mono, monospace" font-size="11" font-weight="700">KLÄFF! PLAGIAT!</text>
+                </g>
+
+                <!-- GREEN CLOTHESPIN (Grüne Wäscheklammer) -->
+                <g id="chimera-clip" class="clothespin-group clothespin-open" aria-hidden="true">
+                  <rect x="116" y="88" width="16" height="96" rx="3" fill="var(--positive)" stroke="var(--outline)" stroke-width="2.2"/>
+                  <circle cx="124" cy="126" r="5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.8"/>
+                  <rect x="108" y="68" width="32" height="22" rx="2" fill="var(--positive)" stroke="var(--outline)" stroke-width="2"/>
+                  <text x="124" y="58" fill="var(--positive)" font-family="Geist Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">KLACK!</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="chimera-status" class="status-readout">
+              <span id="chimera-status-text">STATUS: AKTIV IM KOMMENTARBEREICH — SUCHT EIN ZERRSPIEL</span>
+              <button type="button" class="btn btn-clip" id="btn-toggle-clip" aria-pressed="false" onclick="toggleClothespin()">
+                Grüne Wäscheklammer setzen
+              </button>
+            </div>
+          </div>
+
+          <div class="figure-card" id="species-detail-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <span class="tag" id="species-tag">Kapitel I · Das Hosenbein-Dilemma</span>
+              <span class="index-num" id="species-code">SPEZIES 01</span>
+            </div>
+            <h3 id="species-title">Der Zwergterrier (Foren-Terrier)</h3>
+            <p class="prose" id="species-summary">
+              Zwanzig Zentimeter groß, chronisch unterfordert, mit einem Geltungsdrang bis in die Stratosphäre. Seine Lebensaufgabe: die Knöchel unbescholtener Passanten einer rigorosen Gesinnungsprüfung unterziehen.
+            </p>
+            <ul class="spec-list" id="species-specs">
+              <li class="spec-item">
+                <div class="spec-term">Doktrin</div>
+                <div>„Was sich in meinem Revier bewegt, ohne vorher um Erlaubnis gekläfft zu haben, wird standrechtlich zernichtet!“</div>
+              </li>
+              <li class="spec-item">
+                <div class="spec-term">Wahres Motiv</div>
+                <div>Angst um die „geistige Friedhofsruhe“ – wer glänzt oder Erfolg hat, stört seine Komfortzone.</div>
+              </li>
+              <li class="spec-item">
+                <div class="spec-term">Auflösung</div>
+                <div>Nicht hektisch zappeln (das liefert das gesuchte Zerrspiel), sondern ruhig die Zeitung weiterblättern.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAPITEL 02: DIE GRÜNE WÄSCHEKLAMMER & REAKTIONSLABOR -->
+    <section id="kapitel-2" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--pine">Kapitel 02</span>
+          <span class="dossier-meta">Epilog: Das Stummlegen der Bestie · Taktik der grünen Wäscheklammer</span>
+        </div>
+        <span class="dossier-meta">Gegenstrategie</span>
+      </div>
+
+      <h2>Die wirksamste Waffe passt auf eine einzige grüne Wäscheklammer</h2>
+      <p class="section-deck">
+        Der Trolligatorterrier giert nach Wut und langen Rechtfertigungen. Wer ihm jede Silbe verweigert, entzieht ihm den einzigen Treibstoff seiner Existenz.
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Reaktions-Labor</span>
+            <span class="dossier-meta">Testen Sie verschiedene Antworten auf typische Sumpf-Angriffe</span>
+          </div>
+          <span class="dossier-meta" id="sim-scenario-label">Szenario 1 / 3</span>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Szenario wählen">
+          <button type="button" class="seg-btn" id="sim-scen-0" aria-pressed="true" onclick="setScenario(0)">Szenario A: Hosenbein-Kläffer</button>
+          <button type="button" class="seg-btn" id="sim-scen-1" aria-pressed="false" onclick="setScenario(1)">Szenario B: Alligator-Reflex</button>
+          <button type="button" class="seg-btn" id="sim-scen-2" aria-pressed="false" onclick="setScenario(2)">Szenario C: Pfützen-König</button>
+        </div>
+
+        <div class="sim-comment-box">
+          <div class="sim-author" id="sim-author">@vorstadt_blockwart · Kommentarspalte</div>
+          <p class="sim-quote" id="sim-quote">„Wer hat Ihnen erlaubt, hier plötzlich neue Geschichten zu posten?! Niemand hat Sie gefragt! Typisch Wichtigtuerei!“</p>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="Reaktion wählen">
+          <button type="button" class="btn btn-secondary" id="resp-btn-argue" aria-pressed="true" onclick="chooseResponse('argue')">1. Hektisch rechtfertigen (Zerrspiel)</button>
+          <button type="button" class="btn btn-secondary" id="resp-btn-snark" aria-pressed="false" onclick="chooseResponse('snark')">2. Ironisch zurückschießen</button>
+          <button type="button" class="btn btn-clip" id="resp-btn-clip" aria-pressed="false" onclick="chooseResponse('clip')">3. Grüne Wäscheklammer (Kommentarlos)</button>
+        </div>
+
+        <div class="meter-grid">
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="figure-label">Sauerstoff für den Troll</div>
+            <div style="font-family: var(--font-label); font-weight: 600;" id="meter-fuel-val">Hoch (75 %)</div>
+            <div class="meter-track"><div class="meter-fill meter-fill--danger" id="meter-fuel-bar" style="width: 75%;"></div></div>
+          </div>
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="figure-label">Eigene Nerven &amp; Schreibzeit</div>
+            <div style="font-family: var(--font-label); font-weight: 600;" id="meter-calm-val">Gefährdet (35 %)</div>
+            <div class="meter-track"><div class="meter-fill meter-fill--gold" id="meter-calm-bar" style="width: 35%;"></div></div>
+          </div>
+          <div class="aside-box" style="padding: var(--space-md);">
+            <div class="figure-label">Bühnenwirkung</div>
+            <div style="font-family: var(--font-label); font-weight: 600;" id="meter-stage-val">Zerrspiel läuft</div>
+            <div class="meter-track"><div class="meter-fill meter-fill--gold" id="meter-stage-bar" style="width: 65%;"></div></div>
+          </div>
+        </div>
+
+        <p class="prose" id="sim-outcome" style="margin-top: var(--space-sm);">
+          Wählen Sie eine Reaktion oben, um zu beobachten, ob sich der Troll festbeißt oder sprachlos im Vorgarten zurückbleibt.
+        </p>
+      </div>
+
+      <!-- DREI GOLDENE REGELN -->
+      <div class="rules-grid">
+        <article class="figure-card">
+          <span class="index-num">REGEL 01</span>
+          <h3 style="margin-top: var(--space-xs);">Keine Stöckchen werfen</h3>
+          <p class="prose">Öffentliche Rechtfertigungen sind Sauerstoff für Internet-Haie. Antworte nicht mit Worten – in der Fabel genügt das kommentarlose Porträt als virtuelle Wäscheklammer, um dem Bellen mit einem lauten <em>Klack</em> die Bühne zu entziehen.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">REGEL 02</span>
+          <h3 style="margin-top: var(--space-xs);">Erst dokumentieren, dann löschen</h3>
+          <p class="prose">Kommentarlos bleiben bedeutet nicht, Beweise zu vernichten. Bei Beleidigungen, Drohungen oder Cyberstalking zuerst rechtssichere Vollbild-Screenshots anfertigen – danach konsequent blockieren und löschen lassen.</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">REGEL 03</span>
+          <h3 style="margin-top: var(--space-xs);">Vorsicht vor „Gratis-Ködern“</h3>
+          <p class="prose">Nicht jeder Angriff kommt als lautes Gebell: Getarnte Schad-Links, unbekannte PDF-Tools oder Downloader aus Werbeanzeigen meiden. Software stets direkt beim Hersteller laden.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KAPITEL 03: WISSENSCHAFTLICHER BLICK & KI-MODERATION -->
+    <section id="kapitel-3" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kapitel 03</span>
+          <span class="dossier-meta">Forschung &amp; Praxis · Benchmark-Studie Abusaqer et al. (2025)</span>
+        </div>
+        <span class="dossier-meta">38 KI-Modellkonfigurationen</span>
+      </div>
+
+      <h2>Der KI-Mythos bröckelt: Warum Text-Bereinigung Detektoren bremst</h2>
+      <p class="section-deck">
+        Ironie, Subtext und feiner Humor – genau jene Nuancen, aus denen Satire wie der „Trolligatorterrier“ besteht – werden von Algorithmen oft missverstanden. Klassische Datenbereinigung verschärft das Problem messbar.
+      </p>
+
+      <div class="two-col-asymmetric">
+        <div>
+          <p class="prose">
+            In der Tech-Branche hält sich der Glaube, dass riesige Datenbanken und gründliche Vorverarbeitung (Preprocessing) – also das Entfernen von Stoppwörtern, Sonderzeichen, Satzzeichen oder URLs – die automatische Hassrede-Erkennung automatisch verbessern. Die Benchmark-Studie von <strong>Abusaqer et al. (2025)</strong> über 38 Modellkonfigurationen beweist das Gegenteil: Werden Texte vorverarbeitet, bricht die Erkennungsleistung moderner Transformer-Modelle spürbar ein.
+          </p>
+          <p class="prose">
+            Der Grund liegt in der Architektur von Modellen wie <strong>RoBERTa</strong> und <strong>BERT</strong>: Sie wurden auf vollständiger natürlicher Sprache vortrainiert und nutzen Positions-Embeddings sowie Multi-Head-Self-Attention, um Wortbeziehungen im Gesamtzusammenhang zu erfassen. Entfernt man Satzzeichen oder Stoppwörter, zerstört man genau die kontextuellen Signale, die implizite Hassrede und Ironie entlarven.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <div class="aside-kicker">Erkenntnis 02 · Schlank schlägt Gigantisch</div>
+          <h3>Qualität und Balance vor Datenvolumen</h3>
+          <p class="prose">
+            Ein moderat großer, ausbalancierter Rohdaten-Datensatz (<strong>267.388 Einträge</strong>, LBR) erreicht mit RoBERTa <strong>91,89 %</strong> Genauigkeit und F1-Score – und schlägt damit einen deutlich größeren, unausgewogenen Datensatz mit <strong>451.709 Einträgen</strong> (<strong>90,72 %</strong> Accuracy / <strong>90,54 %</strong> F1).
+          </p>
+          <p class="prose" style="margin-top: var(--space-sm);">
+            Zudem erreichen schlanke klassische Verfahren wie <strong>CatBoost</strong> (88,60 % Acc / 89,60 % F1) und <strong>SVM RBF</strong> (88,50 % Acc / 89,50 % F1) bei einem Bruchteil des Rechenaufwands wettbewerbsfähige Werte.
+          </p>
+        </aside>
+      </div>
+
+      <!-- INTERACTIVE BENCHMARK CHART -->
+      <div class="figure-card" style="margin-top: var(--space-xl);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Empirische Daten</span>
+            <span class="dossier-meta">Rohdaten vs. Vorverarbeitete Texte · Abusaqer et al. (2025)</span>
+          </div>
+          <span class="dossier-meta" id="chart-active-meta">Metrik: Genauigkeit (Accuracy %)</span>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <div class="seg-group" role="group" aria-label="Metrik umschalten" style="margin-bottom: 0;">
+            <button type="button" class="seg-btn" id="metric-acc" aria-pressed="true" onclick="setMetric('accuracy')">Genauigkeit (Accuracy %)</button>
+            <button type="button" class="seg-btn" id="metric-f1" aria-pressed="false" onclick="setMetric('f1')">F1-Score (%)</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Datensatz-Fokus" style="margin-bottom: 0;">
+            <button type="button" class="seg-btn" id="scope-all" aria-pressed="true" onclick="setChartScope('comparison')">Roh vs. Bereinigt</button>
+            <button type="button" class="seg-btn" id="scope-lean" aria-pressed="false" onclick="setChartScope('efficiency')">Schlanke Modelle (Combined Mid)</button>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="benchmarkChart" aria-label="Balkendiagramm zur Erkennungsleistung von KI-Modellen auf Rohdaten versus bereinigten Texten"></canvas>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Modell</th>
+                <th>Datensatz-Konfiguration</th>
+                <th class="num">Roh: Accuracy</th>
+                <th class="num">Roh: F1-Score</th>
+                <th class="num">Bereinigt: Accuracy</th>
+                <th class="num">Bereinigt: F1-Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RoBERTa</strong></td>
+                <td>Combined Mid (48.049 Einträge)</td>
+                <td class="num delta-good">91,48 %</td>
+                <td class="num delta-good">92,62 %</td>
+                <td class="num">89,40 %</td>
+                <td class="num">90,79 %</td>
+              </tr>
+              <tr>
+                <td><strong>BERT</strong></td>
+                <td>Combined Mid (48.049 Einträge)</td>
+                <td class="num">91,40 %</td>
+                <td class="num">92,55 %</td>
+                <td class="num">89,74 %</td>
+                <td class="num">90,85 %</td>
+              </tr>
+              <tr>
+                <td><strong>LSTM (Word2Vec)</strong></td>
+                <td>Combined Mid (48.049 Einträge)</td>
+                <td class="num">86,17 %</td>
+                <td class="num">87,75 %</td>
+                <td class="num delta-drop">82,77 %</td>
+                <td class="num delta-drop">84,27 %</td>
+              </tr>
+              <tr>
+                <td><strong>RoBERTa (Groß)</strong></td>
+                <td>LBR 267.388 Roh vs. LBP 160.500 Prep.</td>
+                <td class="num delta-good">91,89 %</td>
+                <td class="num delta-good">91,89 %</td>
+                <td class="num delta-drop">86,46 %</td>
+                <td class="num delta-drop">86,45 %</td>
+              </tr>
+              <tr>
+                <td><strong>CatBoost / SVM RBF</strong></td>
+                <td>Combined Mid (Klassik-ML, nur Roh/Baseline)</td>
+                <td class="num">88,60 % / 88,50 %</td>
+                <td class="num">89,60 % / 89,50 %</td>
+                <td class="num">–</td>
+                <td class="num">–</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE PREPROCESSING TOKEN INSPECTOR -->
+      <div class="figure-card" style="margin-top: var(--space-lg);">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Kontext-Labor</span>
+            <span class="dossier-meta">Was klassisches Preprocessing für Transformer-Attention zerstört</span>
+          </div>
+          <span class="dossier-meta" id="prep-mode-label">Modus: Unverarbeitete Rohdaten</span>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between;">
+          <div class="seg-group" role="group" aria-label="Textbeispiel">
+            <button type="button" class="seg-btn" id="prep-ex-0" aria-pressed="true" onclick="setPrepExample(0)">Satirischer Kommentar (Ironie)</button>
+            <button type="button" class="seg-btn" id="prep-ex-1" aria-pressed="false" onclick="setPrepExample(1)">Subtile Nahbereichs-Drohung</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-prep-toggle" aria-pressed="false" onclick="togglePreprocessing()">
+            Preprocessing anwenden (Stoppwörter &amp; Satzzeichen entfernen)
+          </button>
+        </div>
+
+        <div class="token-stream" id="token-stream" aria-live="polite"></div>
+
+        <p class="prose" id="prep-explanation">
+          In den Rohdaten bleiben Satzzeichen, Anführungszeichen, Großschreibung und Stoppwörter erhalten. Multi-Head-Self-Attention erkennt die ironische Brechung und das Ausrufezeichen-Muster.
+        </p>
+      </div>
+    </section>
+
+    <!-- KAPITEL 04: DIE ERMITTLUNGS-ILLUSION (BKA / ZMI / RECHTSWEG) -->
+    <section id="kapitel-4" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Kapitel 04</span>
+          <span class="dossier-meta">Die Ermittlungs-Illusion · ZMI beim BKA, Föderalismus &amp; Meinungsfreiheit</span>
+        </div>
+        <span class="dossier-meta">Rechtsstaatlicher Ablauf</span>
+      </div>
+
+      <h2>Das BKA entscheidet nicht per Knopfdruck, wer bestraft wird</h2>
+      <p class="section-deck">
+        Die 2022 eingerichtete Zentrale Meldestelle (ZMI) beim Bundeskriminalamt wird oft als Internet-Polizeieinheit missverstanden. Tatsächlich folgt jede Anzeige dem Gewaltenteilungs- und Föderalismusprinzip.
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Instanzenweg</span>
+            <span class="dossier-meta">Klicken Sie durch die vier Stationen einer Meldung</span>
+          </div>
+          <span class="dossier-meta">Seit DDG Mai 2024 ohne automatische NetzDG-Pflicht</span>
+        </div>
+
+        <div class="chain-steps" role="group" aria-label="Stationen der Strafverfolgung">
+          <button type="button" class="chain-step-btn" id="chain-btn-0" aria-pressed="true" onclick="selectChainStep(0)">
+            <span class="index-num">01 · ZULIEFERUNG</span>
+            <span class="chain-step-title">Zivilgesellschaft &amp; Meldestellen</span>
+          </button>
+          <button type="button" class="chain-step-btn" id="chain-btn-1" aria-pressed="false" onclick="selectChainStep(1)">
+            <span class="index-num">02 · KOORDINATION</span>
+            <span class="chain-step-title">ZMI beim BKA (§ 2 BKAG)</span>
+          </button>
+          <button type="button" class="chain-step-btn" id="chain-btn-2" aria-pressed="false" onclick="selectChainStep(2)">
+            <span class="index-num">03 · ERMITTLUNG</span>
+            <span class="chain-step-title">Landespolizei vor Ort</span>
+          </button>
+          <button type="button" class="chain-step-btn" id="chain-btn-3" aria-pressed="false" onclick="selectChainStep(3)">
+            <span class="index-num">04 · ENTSCHEIDUNG</span>
+            <span class="chain-step-title">Staatsanwaltschaft &amp; Gericht</span>
+          </button>
+        </div>
+
+        <div class="aside-box" id="chain-detail-box">
+          <div class="aside-kicker" id="chain-detail-kicker">Stufe 01 · Systemischer Wandel durch das Digitale-Dienste-Gesetz (DDG)</div>
+          <h3 id="chain-detail-title">Warum zivilgesellschaftliche Meldestellen heute entscheidend sind</h3>
+          <p class="prose" id="chain-detail-text">
+            Mit dem Inkrafttreten des Digitale-Dienste-Gesetzes (DDG) im Mai 2024 wurden die früheren automatischen Meldepflichten der Plattformen an das BKA aus dem NetzDG aufgehoben. Dadurch ist die ZMI strukturell stark auf Hinweise von zivilgesellschaftlichen und regionalen Partnern angewiesen – etwa <strong>REspect!</strong>, den <strong>medienanstalten</strong>, <strong>HateAid</strong> oder Portalen wie <strong>hassanzeigen.de</strong> (ZHIN Niedersachsen).
+          </p>
+        </div>
+      </div>
+
+      <details class="dossier-details">
+        <summary>Rechtlicher Rahmen: Grenze der Meinungsfreiheit (Art. 5 GG) vs. Straf- &amp; Zivilrecht</summary>
+        <div class="two-col-asymmetric" style="margin-top: var(--space-md);">
+          <div>
+            <div class="spec-term">Geschützt durch Art. 5 GG</div>
+            <p class="prose">
+              Der verfassungsrechtliche Schutz der Meinungsfreiheit zieht enge Grenzen für Strafverfolgung: Polemische, überspitzte oder unbequeme Meinungen – auch geschmacklose Kritik unterhalb der Strafbarkeitsschwelle – sind ausdrücklich geschützt.
+            </p>
+          </div>
+          <div>
+            <div class="spec-term">Strafbare Tatbestände &amp; Zivilrecht</div>
+            <p class="prose">
+              Strafrechtlich verfolgt werden unter anderem <strong>Beleidigung (§ 185 StGB)</strong>, <strong>Bedrohung (§ 241 StGB)</strong>, <strong>Nötigung (§ 240 StGB)</strong>, <strong>Volksverhetzung (§ 130 StGB)</strong> und Nachstellung. Zivilrechtlich lassen sich Löschung, strafbewehrte Unterlassungserklärung (<strong>§ 1004 BGB</strong>) sowie bei schweren Verletzungen Geldentschädigung (<strong>§ 823 BGB</strong>) durchsetzen.
+            </p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- KAPITEL 05: DIE ROTE NOTBREMSE (CYBERSTALKING & SELBSTREFLEXION) -->
+    <section id="kapitel-5" class="dossier-section reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill--alert">Kapitel 05 · Notbremse</span>
+          <span class="dossier-meta">Wenn aus Gebell Cyberstalking wird · Digital ist real</span>
+        </div>
+        <span class="dossier-meta">Handlungsleitfaden</span>
+      </div>
+
+      <h2>Digital ist real: Die Rote Notbremse bei Cyberstalking</h2>
+      <p class="section-deck">
+        Nach Definition des bff Frauen gegen Gewalt e.V. ersetzt digitale Gewalt bestehende Macht- und Gewaltverhältnisse nicht, sondern verstärkt sie – häufig im sozialen Nahraum durch Codes und Chiffren, bei denen Algorithmen versagen.
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill dossier-pill--alert">Protokoll</span>
+            <span class="dossier-meta">Interaktive Checkliste für den Akutfall</span>
+          </div>
+          <span class="dossier-meta" id="checklist-progress-text">0 von 5 Schritten abgehakt</span>
+        </div>
+
+        <div class="meter-track" style="margin-bottom: var(--space-md);">
+          <div class="meter-fill meter-fill--pine" id="checklist-progress-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="checklist-grid">
+          <label class="check-row" id="check-row-0">
+            <input type="checkbox" class="check-input" onchange="toggleChecklist(0, this.checked)">
+            <div>
+              <span class="check-title">1. Beweise rechtssicher sichern (vor dem Blockieren)</span>
+              <p class="check-desc">Vollbild-Screenshots anfertigen, auf denen Beitrag, User-Name, Kontext, vollständiges Datum (TT.MM.JJJJ) und exakte Uhrzeit klar erkennbar sind. Direkte URLs zu Kommentar und Täter-Profil kopieren.</p>
+            </div>
+          </label>
+          <label class="check-row" id="check-row-1">
+            <input type="checkbox" class="check-input" onchange="toggleChecklist(1, this.checked)">
+            <div>
+              <span class="check-title">2. Accounts &amp; Privatsphäre absichern</span>
+              <p class="check-desc">Eigene starke Passwörter (mind. 8 Zeichen, Groß-/Kleinschreibung, Zahlen, Sonderzeichen), AirDrop auf „Nur für Kontakte“ / „Empfangen aus“ stellen, private Adressen entfernen und bei Bedrohung Auskunftssperre beim Einwohnermeldeamt beantragen.</p>
+            </div>
+          </label>
+          <label class="check-row" id="check-row-2">
+            <input type="checkbox" class="check-input" onchange="toggleChecklist(2, this.checked)">
+            <div>
+              <span class="check-title">3. Blockieren, Auszeit nehmen &amp; Inhalte melden</span>
+              <p class="check-desc">Nicht diskutieren; bei Shitstorms (flauen oft nach 3–4 Tagen ab) bewusste Pause einlegen. Angreifende Profile überall blockieren und rechtswidrige Beiträge bei der Plattform oder per MeldeHelden-App einreichen.</p>
+            </div>
+          </label>
+          <label class="check-row" id="check-row-3">
+            <input type="checkbox" class="check-input" onchange="toggleChecklist(3, this.checked)">
+            <div>
+              <span class="check-title">4. Rechtliche Schritte einleiten (Notruf 110 bei Gefahr)</span>
+              <p class="check-desc">Strafanzeige persönlich bei der Polizei oder über die Online-Strafanzeige des Bundeslandes stellen (§§ 185, 240, 241, 130 StGB); zivilrechtlich Löschung, Unterlassung (§ 1004 BGB) oder Geldentschädigung (§ 823 BGB) prüfen.</p>
+            </div>
+          </label>
+          <label class="check-row" id="check-row-4">
+            <input type="checkbox" class="check-input" onchange="toggleChecklist(4, this.checked)">
+            <div>
+              <span class="check-title">5. Hilfe holen &amp; soziales Umfeld einbinden</span>
+              <p class="check-desc">Spezialisierte Stellen wie HateAid (Beratung &amp; mögliche Prozesskostenübernahme), den bff oder SupportCompass (VBRG) kontaktieren. Vertrauenspersonen bitten, Accounts vorübergehend zu sichten oder Beweise zu sichern.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- HATEAID SELBSTREFLEXION -->
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <div class="aside-kicker">HateAid-Konzept · Emotionale Stabilität zurückgewinnen</div>
+        <h3>Vier Fragen zur Selbstreflexion im Krisenmoment</h3>
+        <p class="prose">
+          Digitale Übergriffe zielen auf Verunsicherung und Ohnmacht. Klicken Sie auf eine Frage, um in der Akutsituation einen ruhigen Fokus zu setzen:
+        </p>
+
+        <div class="reflection-grid">
+          <button type="button" class="reflection-btn" aria-expanded="false" onclick="toggleReflection(this)">
+            <span class="reflection-q">01 · Was macht die Situation mit mir?</span>
+            <span class="reflection-a">Körperliche und emotionale Reaktionen (Herzrasen, Wut, Ohnmacht) benennen, ohne sie zu bewerten – so entsteht erster innerer Abstand zum Bildschirm.</span>
+          </button>
+          <button type="button" class="reflection-btn" aria-expanded="false" onclick="toggleReflection(this)">
+            <span class="reflection-q">02 · Was brauche ich jetzt?</span>
+            <span class="reflection-a">Konkrete Sofortbedürfnisse klären: Handy weglegen, ein Glas Wasser, ein Gespräch mit einer vertrauten Person oder strukturierte Beweissicherung mit Unterstützung.</span>
+          </button>
+          <button type="button" class="reflection-btn" aria-expanded="false" onclick="toggleReflection(this)">
+            <span class="reflection-q">03 · Welcher Teil von mir ist verletzt?</span>
+            <span class="reflection-a">Trennen zwischen sachlicher Kritik und gezieltem Angriff auf Identität, Kreativität oder Sicherheitsgefühl – die Verantwortung liegt beim Angreifer.</span>
+          </button>
+          <button type="button" class="reflection-btn" aria-expanded="false" onclick="toggleReflection(this)">
+            <span class="reflection-q">04 · Welche Situation würde mir jetzt ein gutes Gefühl bringen?</span>
+            <span class="reflection-a">Bewusst aus dem Kommentar-Sumpf aussteigen und in einen geschützten analogen oder kreativen Raum zurückkehren.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUELLEN & NACHWEISE -->
+    <footer class="dossier-section" style="border-top: var(--section-rule); padding-top: var(--space-lg);">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Quellen &amp; Kontext</span>
+          <span class="dossier-meta">Nachweise der verarbeiteten Materialien</span>
+        </div>
+      </div>
+      <p class="prose" style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+        <strong>Literarische Fabel &amp; Illustrationen:</strong> Auszüge aus <em>„Der Trolligatorterrier – Die Digitale Sumpf-Akte | Edition KMB“</em> sowie <em>„Ein Schutzschild gegen Cyber-Mobbing &amp; Trolligatorterriers“</em> (VOG ±³ HUB Team Autoren-Multiversum / Joanna Elisabeth Beck, 2026) einschließlich der Figuren- und Gegenstrategien (Hosenbein-Dilemma, Sumpf-Diplomatie, Flachwasser-Syndrom, Gipfel der Majestäten, Taktik der grünen Wäscheklammer, Rote Notbremse).<br>
+        <strong>Empirische KI-Daten &amp; Rechtsrahmen:</strong> Auszüge aus <em>„Hass im Netz und KI-Moderation: 4 überraschende Erkenntnisse aus Forschung und Praxis“</em> auf Basis der Benchmark-Studie von Abusaqer et al. (2025, 38 KI-Modellkonfigurationen), § 2 BKAG (ZMI beim BKA), Digitale-Dienste-Gesetz (DDG, Mai 2024), Art. 5 GG, StGB (§§ 130, 185, 240, 241), BGB (§§ 823, 1004) sowie Handlungs- und Reflexionskonzepten von bff Frauen gegen Gewalt e.V., HateAid, REspect!, hassanzeigen.de (ZHIN Niedersachsen), VBRG SupportCompass und MeldeHelden.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. BESTIARY / CHIMERA DATA & HANDLERS
+       ========================================================================= */
+    const speciesData = {
+      terrier: {
+        tag: `Kapitel I · Das Hosenbein-Dilemma`,
+        code: `SPEZIES 01`,
+        title: `Der Zwergterrier (Foren-Terrier)`,
+        summary: `Zwanzig Zentimeter groß, chronisch unterfordert, mit einem Geltungsdrang bis in die Stratosphäre. Seine Lebensaufgabe: die Knöchel unbescholtener Passanten einer rigorosen Gesinnungsprüfung unterziehen.`,
+        specs: [
+          { term: `Doktrin`, text: `„Was sich in meinem Revier bewegt, ohne vorher um Erlaubnis gekläfft zu haben, wird standrechtlich zernichtet!“` },
+          { term: `Wahres Motiv`, text: `Angst um die „geistige Friedhofsruhe“ – wer glänzt, sich bewegt oder Erfolg hat, stört seine Komfortzone.` },
+          { term: `Auflösung`, text: `Nicht hektisch zappeln (das liefert ihm genau das gesuchte Zerrspiel), sondern ruhig bleiben und die Zeitung weiterblättern.` }
+        ]
+      },
+      alligator: {
+        tag: `Kapitel II · Die Sumpf-Diplomatie`,
+        code: `SPEZIES 02`,
+        title: `Der Alligator im Vorgarten-Teich`,
+        summary: `Ein Meister der Mimikry: Er vergräbt sich so tief im moralischen Schlamm, dass nur zwei eifersüchtige Äuglein herausschauen – lauernd darauf, dass am Ufer jemand stolpert.`,
+        specs: [
+          { term: `Auslöser`, text: `Ein schillernder Karpfen schwimmt vorbei. Nach arroganter Stille brüllt die Echse reflexartig: „KI-Generat! Plagiat! Raus aus meinem Revier!“` },
+          { term: `Warum der Vorwurf?`, text: `Das pauschale „KI-generiert!“-Label spart das Lesen, ersetzt das Denken und tarnt eigenen Neid als vermeintlichen Verbraucherschutz.` },
+          { term: `Ergebnis`, text: `Während er weiter Gift sprüht, versinkt der Alligator eigentlich nur selbst immer tiefer im eigenen Sumpf.` }
+        ]
+      },
+      shark: {
+        tag: `Kapitel III · Das Flachwasser-Syndrom`,
+        code: `SPEZIES 03`,
+        title: `Der König der Pfütze (Internet-Hai)`,
+        summary: `Dreht sich mit schiefer Pappkrone in einer Vogeltränke oder im knietiefen Zierteich im Kreis und inszeniert sich als Schrecken der Weltmeere.`,
+        specs: [
+          { term: `Devise`, text: `„Je lauter das Planschen, desto flacher das Gewässer.“ Er hält alles andere pauschal für minderwertige Amateure.` },
+          { term: `Konfrontation`, text: `Als die Fisch-Majestät an das gemeinsame Ökosystem erinnert, spuckt er Galle: „Nur was ich produziere, ist wahre Kunst!“` },
+          { term: `Ende`, text: `Entzieht man ihm per kommentarlosem Bild den Sauerstoff, flüchtet der Hai-Teil tief traumatisiert in die Schlammschichten des Vergessens.` }
+        ]
+      },
+      chimera: {
+        tag: `Kapitel IV · Gipfel der Majestäten`,
+        code: `CHIMÄRE 3-IN-1`,
+        title: `Der Trolligatorterrier (Kurz: Trolligator)`,
+        summary: `Verschmolzen durch das salomonische Urteil der Hunde-Majestät und der versammelten Tier-Herrscher: ein „optischer Totalschaden“ mit leuchtend blauen Cyber-Augen – das Spiegelbild ihrer Seelen.`,
+        specs: [
+          { term: `Anatomie`, text: `Vorne das kläffende, verbissene Antlitz des Terriers; in der Mitte der gepanzerte Sumpfkörper des Alligators; hinten die unruhig schlagende Flosse des Möchtegern-Hais.` },
+          { term: `Kurzform für Feeds`, text: `Weil sieben Silben scrollende Daumen ermüden, genügt auch die gekürzte Dosis: „Der Trolligator“ – im Morast getarnt als totes Treibholz.` },
+          { term: `Waffe dagegen`, text: `Keine einzige Silbe verschwenden: Die grüne Wäscheklammer setzt ihn mit einem lauten Klack im Vorgarten matt.` }
+        ]
+      }
+    };
+
+    let currentSpecies = `terrier`;
+    let clipClamped = false;
+
+    function selectSpecies(key) {
+      if (!speciesData[key]) return;
+      currentSpecies = key;
+      const d = speciesData[key];
+
+      const buttons = {
+        terrier: document.getElementById(`btn-species-terrier`),
+        alligator: document.getElementById(`btn-species-alligator`),
+        shark: document.getElementById(`btn-species-shark`),
+        chimera: document.getElementById(`btn-species-chimera`)
+      };
+      Object.keys(buttons).forEach(function (k) {
+        if (buttons[k]) buttons[k].setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      const zones = {
+        terrier: document.getElementById(`zone-terrier`),
+        alligator: document.getElementById(`zone-alligator`),
+        shark: document.getElementById(`zone-shark`)
+      };
+      Object.keys(zones).forEach(function (z) {
+        if (!zones[z]) return;
+        if (key === `chimera` || key === z) {
+          zones[z].classList.remove(`anatomy-zone-dim`);
+        } else {
+          zones[z].classList.add(`anatomy-zone-dim`);
+        }
+      });
+
+      const tagEl = document.getElementById(`species-tag`);
+      const codeEl = document.getElementById(`species-code`);
+      const titleEl = document.getElementById(`species-title`);
+      const summaryEl = document.getElementById(`species-summary`);
+      const specsEl = document.getElementById(`species-specs`);
+
+      if (tagEl) tagEl.textContent = d.tag;
+      if (codeEl) codeEl.textContent = d.code;
+      if (titleEl) titleEl.textContent = d.title;
+      if (summaryEl) summaryEl.textContent = d.summary;
+      if (specsEl) {
+        specsEl.innerHTML = d.specs.map(function (item) {
+          return `<li class="spec-item"><div class="spec-term">${item.term}</div><div>${item.text}</div></li>`;
+        }).join(``);
+      }
+    }
+
+    function toggleClothespin() {
+      clipClamped = !clipClamped;
+      const clip = document.getElementById(`chimera-clip`);
+      const waves = document.getElementById(`chimera-waves`);
+      const statusBox = document.getElementById(`chimera-status`);
+      const statusText = document.getElementById(`chimera-status-text`);
+      const btn = document.getElementById(`btn-toggle-clip`);
+
+      if (clip) {
+        clip.classList.toggle(`clothespin-clamped`, clipClamped);
+        clip.classList.toggle(`clothespin-open`, !clipClamped);
+      }
+      if (waves) {
+        waves.classList.toggle(`soundwave-muted`, clipClamped);
+      }
+      if (statusBox) {
+        statusBox.classList.toggle(`status-readout--muted`, clipClamped);
+      }
+      if (statusText) {
+        statusText.textContent = clipClamped
+          ? `STATUS: KLACK! STUMMGESCHALTET IM VORGARTEN (0 SILBEN VERSCHWENDET)`
+          : `STATUS: AKTIV IM KOMMENTARBEREICH — SUCHT EIN ZERRSPIEL`;
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, clipClamped ? `true` : `false`);
+        btn.textContent = clipClamped
+          ? `Wäscheklammer lösen`
+          : `Grüne Wäscheklammer setzen`;
+      }
+    }
+
+    /* =========================================================================
+       2. REAKTIONSLABOR (GRÜNE WÄSCHEKLAMMER SIMULATOR)
+       ========================================================================= */
+    const scenarios = [
+      {
+        label: `Szenario 1 / 3`,
+        author: `@zwergterrier_20cm · Kommentarspalte`,
+        quote: `„Wer hat Ihnen erlaubt, hier plötzlich neue Geschichten zu posten?! Niemand hat Sie gefragt! Typisch Wichtigtuerei!“`,
+        outcomes: {
+          argue: {
+            fuel: 95, calm: 15, stage: 92,
+            fuelLabel: `Maximal (95 %)`, calmLabel: `Erschöpft (15 %)`, stageLabel: `Zerrspiel eskaliert`,
+            text: `Wer jetzt hektisch zappelt und sich lang rechtfertigt, liefert dem Terrier genau das Zerrspiel, nach dem er giert. Seine „geistige Friedhofsruhe“ ist gerettet – deine Schreibzeit ist verloren.`
+          },
+          snark: {
+            fuel: 72, calm: 40, stage: 75,
+            fuelLabel: `Hoch (72 %)`, calmLabel: `Angespannt (40 %)`, stageLabel: `Kläff-Kaskade`,
+            text: `Eine spitze Antwort füttert den Thread mit weiterem Treibstoff. Der Angreifer bekommt Publikum und beißt sich nur noch fester im Hosenbein fest.`
+          },
+          clip: {
+            fuel: 0, calm: 98, stage: 5,
+            fuelLabel: `Erstickt (0 %)`, calmLabel: `Geschützt (98 %)`, stageLabel: `Bühne entzogen`,
+            text: `Klack! Keine einzige Silbe verschwendet – gegebenenfalls nur kommentarlos blockieren und bei Regelverstoß dokumentiert melden. Die Bestie bleibt sprachlos im Vorgarten zurück.`
+          }
+        }
+      },
+      {
+        label: `Szenario 2 / 3`,
+        author: `@schlamm_alligator · Dorfteich-Forum`,
+        quote: `„KI-Generat! Plagiat! Raus aus meinem Revier! Wer sowas veröffentlicht, betrügt doch die Leser!“`,
+        outcomes: {
+          argue: {
+            fuel: 90, calm: 20, stage: 88,
+            fuelLabel: `Hoch (90 %)`, calmLabel: `Aufgerieben (20 %)`, stageLabel: `Verteidigungsfalle`,
+            text: `Der Alligator spart sich das Lesen absichtlich. Jede detaillierte Beweisführung über deine Schreibarbeit wird von ihm als „Rechtfertigung“ gegen dich gedreht.`
+          },
+          snark: {
+            fuel: 68, calm: 45, stage: 66,
+            fuelLabel: `Mittel-Hoch (68 %)`, calmLabel: `Unruhig (45 %)`, stageLabel: `Schlamm-Schlacht`,
+            text: `Auf Augenhöhe in den trüben Dorfteich zu steigen, gibt der Mimikry genau die Bewegung am Ufer, auf die sie gewartet hat.`
+          },
+          clip: {
+            fuel: 0, calm: 96, stage: 5,
+            fuelLabel: `Erstickt (0 %)`, calmLabel: `Geschützt (96 %)`, stageLabel: `Sumpf ausgetrocknet`,
+            text: `Kommentarlos bleiben, Screenshot für eventuelle üble Nachrede sichern, blockieren und die Zeit weiter für echte Geschichten nutzen. Der Alligator merkt, dass er im seichten Wasser nicht mehr unsichtbar zuschnappen kann.`
+          }
+        }
+      },
+      {
+        label: `Szenario 3 / 3`,
+        author: `@pfützen_monarch · Zierteich`,
+        quote: `„Diese ganzen Amateure hier können nichts und taugen nichts! Nur was ich produziere, ist wahre Kunst!“`,
+        outcomes: {
+          argue: {
+            fuel: 88, calm: 25, stage: 85,
+            fuelLabel: `Hoch (88 %)`, calmLabel: `Belastet (25 %)`, stageLabel: `Pappkrone poliert`,
+            text: `Eine Grundsatzdiskussion über Kunstwert adelt die Vogeltränke zum Ozean – genau die Inszenierung, die der Pfützen-König braucht.`
+          },
+          snark: {
+            fuel: 60, calm: 50, stage: 60,
+            fuelLabel: `Mittel (60 %)`, calmLabel: `Abgelenkt (50 %)`, stageLabel: `Weiteres Planschen`,
+            text: `Je lauter das Planschen, desto flacher das Gewässer – aber wer mitplanscht, verlängert das Spektakel.`
+          },
+          clip: {
+            fuel: 0, calm: 98, stage: 5,
+            fuelLabel: `Erstickt (0 %)`, calmLabel: `Geschützt (98 %)`, stageLabel: `Karawane zieht weiter`,
+            text: `Ohne Publikum verliert der Hai-Teil sofort den Sauerstoff und flüchtet in die Schlammschichten des Vergessens. Das eigene Projekt läuft ruhig weiter.`
+          }
+        }
+      }
+    ];
+
+    let activeScenarioIdx = 0;
+    let activeResponseType = `argue`;
+
+    function setScenario(idx) {
+      if (!scenarios[idx]) return;
+      activeScenarioIdx = idx;
+      for (let i = 0; i < scenarios.length; i++) {
+        const b = document.getElementById(`sim-scen-` + i);
+        if (b) b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const s = scenarios[idx];
+      const lbl = document.getElementById(`sim-scenario-label`);
+      const auth = document.getElementById(`sim-author`);
+      const quo = document.getElementById(`sim-quote`);
+      if (lbl) lbl.textContent = s.label;
+      if (auth) auth.textContent = s.author;
+      if (quo) quo.textContent = s.quote;
+      chooseResponse(activeResponseType);
+    }
+
+    function chooseResponse(type) {
+      const s = scenarios[activeScenarioIdx];
+      if (!s || !s.outcomes[type]) return;
+      activeResponseType = type;
+      const out = s.outcomes[type];
+
+      [`argue`, `snark`, `clip`].forEach(function (t) {
+        const btn = document.getElementById(`resp-btn-` + t);
+        if (btn) btn.setAttribute(`aria-pressed`, t === type ? `true` : `false`);
+      });
+
+      const fuelVal = document.getElementById(`meter-fuel-val`);
+      const fuelBar = document.getElementById(`meter-fuel-bar`);
+      const calmVal = document.getElementById(`meter-calm-val`);
+      const calmBar = document.getElementById(`meter-calm-bar`);
+      const stageVal = document.getElementById(`meter-stage-val`);
+      const stageBar = document.getElementById(`meter-stage-bar`);
+      const outcomeEl = document.getElementById(`sim-outcome`);
+
+      if (fuelVal) fuelVal.textContent = out.fuelLabel;
+      if (fuelBar) {
+        fuelBar.style.width = out.fuel + `%`;
+        fuelBar.className = `meter-fill ` + (out.fuel === 0 ? `meter-fill--pine` : `meter-fill--danger`);
+      }
+      if (calmVal) calmVal.textContent = out.calmLabel;
+      if (calmBar) {
+        calmBar.style.width = out.calm + `%`;
+        calmBar.className = `meter-fill ` + (out.calm >= 80 ? `meter-fill--pine` : (out.calm >= 40 ? `meter-fill--gold` : `meter-fill--danger`));
+      }
+      if (stageVal) stageVal.textContent = out.stageLabel;
+      if (stageBar) {
+        stageBar.style.width = out.stage + `%`;
+        stageBar.className = `meter-fill ` + (out.stage <= 15 ? `meter-fill--pine` : `meter-fill--gold`);
+      }
+      if (outcomeEl) outcomeEl.textContent = out.text;
+    }
+
+    /* =========================================================================
+       3. BENCHMARK CHART (ABUSAQER ET AL., 2025) & TOKEN INSPECTOR
+       ========================================================================= */
+    let currentMetric = `accuracy`;
+    let currentScope = `comparison`;
+    let benchmarkChartInstance = null;
+
+    function getTokenColor(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function renderBenchmarkChart() {
+      const canvas = document.getElementById(`benchmarkChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getTokenColor(`--data-1`);
+      const cGold = getTokenColor(`--data-2`);
+      const cPine = getTokenColor(`--data-3`);
+      const cInk = getTokenColor(`--on-surface`);
+      const cMuted = getTokenColor(`--on-surface-variant`);
+      const cGrid = getTokenColor(`--outline-variant`);
+
+      const isAcc = currentMetric === `accuracy`;
+      let labels, datasets;
+
+      if (currentScope === `comparison`) {
+        labels = [
+          `RoBERTa (Combined Mid)`,
+          `BERT (Combined Mid)`,
+          `LSTM Word2Vec (Mid)`,
+          `RoBERTa (LBR 267K vs LBP 160K)`
+        ];
+        datasets = [
+          {
+            label: `Rohdaten (unverarbeitet)`,
+            data: isAcc ? [91.48, 91.40, 86.17, 91.89] : [92.62, 92.55, 87.75, 91.89],
+            backgroundColor: cPrimary,
+            borderRadius: 3
+          },
+          {
+            label: `Vorverarbeitet (Textbereinigung)`,
+            data: isAcc ? [89.40, 89.74, 82.77, 86.46] : [90.79, 90.85, 84.27, 86.45],
+            backgroundColor: cGold,
+            borderRadius: 3
+          }
+        ];
+      } else {
+        labels = [
+          `RoBERTa (Roh, 48K)`,
+          `BERT (Roh, 48K)`,
+          `CatBoost (Schlankes ML)`,
+          `SVM RBF (Schlankes ML)`,
+          `LSTM Word2Vec (Roh, 48K)`
+        ];
+        datasets = [
+          {
+            label: isAcc ? `Genauigkeit (Accuracy %)` : `F1-Score (%)`,
+            data: isAcc ? [91.48, 91.40, 88.60, 88.50, 86.17] : [92.62, 92.55, 89.60, 89.50, 87.75],
+            backgroundColor: [cPrimary, cPrimary, cPine, cPine, cGold],
+            borderRadius: 3
+          }
+        ];
+      }
+
+      if (benchmarkChartInstance) {
+        benchmarkChartInstance.destroy();
+      }
+
+      benchmarkChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: { labels: labels, datasets: datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                color: cInk,
+                font: { family: `'Plus Jakarta Sans', sans-serif`, weight: `600`, size: 13 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + `: ` + ctx.parsed.y.toFixed(2).replace(`.`, `,`) + ` %`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 78,
+              max: 95,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `'Geist Mono', monospace`, size: 12 },
+                callback: function (val) { return val + ` %`; }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `'Plus Jakarta Sans', sans-serif`, weight: `500`, size: 12 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setMetric(metric) {
+      currentMetric = metric;
+      const btnAcc = document.getElementById(`metric-acc`);
+      const btnF1 = document.getElementById(`metric-f1`);
+      const meta = document.getElementById(`chart-active-meta`);
+      if (btnAcc) btnAcc.setAttribute(`aria-pressed`, metric === `accuracy` ? `true` : `false`);
+      if (btnF1) btnF1.setAttribute(`aria-pressed`, metric === `f1` ? `true` : `false`);
+      if (meta) meta.textContent = metric === `accuracy` ? `Metrik: Genauigkeit (Accuracy %)` : `Metrik: F1-Score (%)`;
+      renderBenchmarkChart();
+    }
+
+    function setChartScope(scope) {
+      currentScope = scope;
+      const btnAll = document.getElementById(`scope-all`);
+      const btnLean = document.getElementById(`scope-lean`);
+      if (btnAll) btnAll.setAttribute(`aria-pressed`, scope === `comparison` ? `true` : `false`);
+      if (btnLean) btnLean.setAttribute(`aria-pressed`, scope === `efficiency` ? `true` : `false`);
+      renderBenchmarkChart();
+    }
+
+    /* Preprocessing Token Inspector */
+    const prepExamples = [
+      {
+        tokens: [
+          { t: `„`, role: `punct` },
+          { t: `Ja`, role: `stop` },
+          { t: `klar`, role: `word` },
+          { t: `,`, role: `punct` },
+          { t: `unser`, role: `stop` },
+          { t: `König`, role: `word` },
+          { t: `der`, role: `stop` },
+          { t: `Pfütze`, role: `word` },
+          { t: `rettet`, role: `word` },
+          { t: `bestimmt`, role: `stop` },
+          { t: `das`, role: `stop` },
+          { t: `Abendland`, role: `word` },
+          { t: `...`, role: `punct` },
+          { t: `NICHT`, role: `signal` },
+          { t: `!`, role: `punct` },
+          { t: `“`, role: `punct` }
+        ],
+        rawDesc: `In den Rohdaten bleiben Anführungszeichen, Auslassungspunkte, Großschreibung („NICHT“) und Stoppwörter erhalten. Positions-Embeddings und Multi-Head-Self-Attention erkennen die ironische Brechung zuverlässig.`,
+        prepDesc: `Nach Stoppwort- und Satzzeichen-Entfernung bleibt nur ein Torso („klar könig pfütze rettet abendland nicht“) – ironische Signale, Negations-Bezug und Satzstruktur sind zerstört.`
+      },
+      {
+        tokens: [
+          { t: `Wir`, role: `stop` },
+          { t: `wissen`, role: `word` },
+          { t: `genau`, role: `stop` },
+          { t: `,`, role: `punct` },
+          { t: `wo`, role: `stop` },
+          { t: `dein`, role: `stop` },
+          { t: `Vorgarten`, role: `word` },
+          { t: `liegt`, role: `word` },
+          { t: `–`, role: `punct` },
+          { t: `ruhig`, role: `word` },
+          { t: `schlafen`, role: `word` },
+          { t: `?`, role: `punct` },
+          { t: `Viel`, role: `stop` },
+          { t: `Glück`, role: `word` },
+          { t: `.`, role: `punct` }
+        ],
+        rawDesc: `Ohne klassische Hasswörter nutzt der Täter im Nahraum eine kontextualisierte Chiffre. Satzzeichen („–“, „?“) und Possessivbezüge („dein“) zeigen erst im Gesamtkontext die subtile Bedrohung.`,
+        prepDesc: `Ohne „dein“, „wo“ und die rhetorische Fragezeichen-Konstruktion verliert das Modell den personalisierten Droh-Kontext. Hier stoßen automatisierte Filter an soziotechnische Grenzen – menschliche Beratung bleibt unverzichtbar.`
+      }
+    ];
+
+    let activePrepIdx = 0;
+    let prepApplied = false;
+
+    function renderPrepInspector() {
+      const ex = prepExamples[activePrepIdx];
+      const stream = document.getElementById(`token-stream`);
+      const desc = document.getElementById(`prep-explanation`);
+      const lbl = document.getElementById(`prep-mode-label`);
+      const btn = document.getElementById(`btn-prep-toggle`);
+
+      if (stream && ex) {
+        stream.innerHTML = ex.tokens.map(function (tok) {
+          let cls = `tok`;
+          if (prepApplied && (tok.role === `stop` || tok.role === `punct`)) {
+            cls += ` tok--stripped`;
+          } else if (tok.role === `signal` || (!prepApplied && tok.role === `punct`)) {
+            cls += ` tok--signal`;
+          }
+          const display = prepApplied && tok.role === `signal` ? tok.t.toLowerCase() : tok.t;
+          return `<span class="${cls}">${display}</span>`;
+        }).join(``);
+      }
+      if (desc && ex) {
+        desc.textContent = prepApplied ? ex.prepDesc : ex.rawDesc;
+      }
+      if (lbl) {
+        lbl.textContent = prepApplied ? `Modus: Standard-Preprocessing (bereinigt)` : `Modus: Unverarbeitete Rohdaten`;
+      }
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, prepApplied ? `true` : `false`);
+        btn.textContent = prepApplied ? `Rohdaten wiederherstellen` : `Preprocessing anwenden (Stoppwörter & Satzzeichen entfernen)`;
+      }
+    }
+
+    function setPrepExample(idx) {
+      if (!prepExamples[idx]) return;
+      activePrepIdx = idx;
+      const b0 = document.getElementById(`prep-ex-0`);
+      const b1 = document.getElementById(`prep-ex-1`);
+      if (b0) b0.setAttribute(`aria-pressed`, idx === 0 ? `true` : `false`);
+      if (b1) b1.setAttribute(`aria-pressed`, idx === 1 ? `true` : `false`);
+      renderPrepInspector();
+    }
+
+    function togglePreprocessing() {
+      prepApplied = !prepApplied;
+      renderPrepInspector();
+    }
+
+    /* =========================================================================
+       4. INSTANZENWEG (BKA / ZMI / LANDESPOLIZEI / STAATSANWALTSCHAFT)
+       ========================================================================= */
+    const chainSteps = [
+      {
+        kicker: `Stufe 01 · Systemischer Wandel durch das Digitale-Dienste-Gesetz (DDG)`,
+        title: `Warum zivilgesellschaftliche Meldestellen heute entscheidend sind`,
+        text: `Mit dem Inkrafttreten des Digitale-Dienste-Gesetzes (DDG) im Mai 2024 wurden die früheren automatischen Meldepflichten der Plattformen an das BKA aus dem NetzDG aufgehoben. Dadurch ist die ZMI strukturell stark auf Hinweise von zivilgesellschaftlichen und regionalen Partnern angewiesen – etwa REspect!, den medienanstalten, HateAid oder Portalen wie hassanzeigen.de (ZHIN Niedersachsen).`
+      },
+      {
+        kicker: `Stufe 02 · Zentrale Koordinierungsstelle seit 1. Februar 2022`,
+        title: `ZMI beim BKA (§ 2 BKAG): Sichten statt selbst ermitteln`,
+        text: `Die Zentrale Meldestelle für strafbare Inhalte im Internet (ZMI) beim Bundeskriminalamt nimmt eine reine Zentralstellen- und Koordinierungsfunktion wahr. Sie führt keine eigenen operativen Ermittlungen durch, recherchiert nicht eigenständig nach Verdächtigen und entscheidet nicht über Strafen. Sie sichtet Hinweise auf strafrechtliche Relevanz, bestimmt die örtliche Zuständigkeit und verhindert Doppelarbeit.`
+      },
+      {
+        kicker: `Stufe 03 · Föderalismusprinzip der deutschen Strafverfolgung`,
+        title: `Landespolizei: Operative Ermittlungen vor Ort`,
+        text: `Nach Weiterleitung durch die ZMI übernehmen die Polizeibehörden der jeweiligen Bundesländer. Sie führen die operativen Ermittlungen, sichern Beweise vor Ort und identifizieren konkrete Tatverdächtige.`
+      },
+      {
+        kicker: `Stufe 04 · Gewaltenteilung & Verfassungsrahmen (Art. 5 GG)`,
+        title: `Staatsanwaltschaft & Unabhängige Gerichte entscheiden`,
+        text: `Die zuständige Staatsanwaltschaft leitet das Verfahren und entscheidet über Einstellung, Strafbefehl oder Anklage; das letzte Wort hat ein unabhängiges Gericht. Dabei schützt Art. 5 GG selbst polemische oder überspitzte Meinungen – geahndet werden echte Straftatbestände wie Volksverhetzung (§ 130 StGB), Bedrohung (§ 241 StGB), Beleidigung (§ 185 StGB) oder Nötigung (§ 240 StGB).`
+      }
+    ];
+
+    function selectChainStep(idx) {
+      if (!chainSteps[idx]) return;
+      for (let i = 0; i < chainSteps.length; i++) {
+        const b = document.getElementById(`chain-btn-` + i);
+        if (b) b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+      const s = chainSteps[idx];
+      const kicker = document.getElementById(`chain-detail-kicker`);
+      const title = document.getElementById(`chain-detail-title`);
+      const text = document.getElementById(`chain-detail-text`);
+      if (kicker) kicker.textContent = s.kicker;
+      if (title) title.textContent = s.title;
+      if (text) text.textContent = s.text;
+    }
+
+    /* =========================================================================
+       5. NOTBREMSE CHECKLISTE & HATEAID REFLEXION
+       ========================================================================= */
+    const checkState = [false, false, false, false, false];
+
+    function toggleChecklist(idx, checked) {
+      checkState[idx] = !!checked;
+      const row = document.getElementById(`check-row-` + idx);
+      if (row) row.classList.toggle(`check-row--done`, !!checked);
+
+      const doneCount = checkState.filter(Boolean).length;
+      const pct = Math.round((doneCount / checkState.length) * 100);
+      const txt = document.getElementById(`checklist-progress-text`);
+      const bar = document.getElementById(`checklist-progress-bar`);
+      if (txt) txt.textContent = doneCount + ` von ` + checkState.length + ` Schritten abgehakt`;
+      if (bar) bar.style.width = pct + `%`;
+    }
+
+    function toggleReflection(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+    }
+
+    /* =========================================================================
+       INIT & SCROLL REVEAL
+       ========================================================================= */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectSpecies(`terrier`);
+      chooseResponse(`argue`);
+      renderPrepInspector();
+      renderBenchmarkChart();
+
+      /* Keyboard activation for SVG anatomy zones */
+      [`zone-terrier`, `zone-alligator`, `zone-shark`].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectSpecies(id.replace(`zone-`, ``));
+          }
+        });
+      });
+
+      /* Subtle IntersectionObserver reveal (once per element) */
+      if (`IntersectionObserver` in window) {
+        const sections = document.querySelectorAll(`.reveal-section`);
+        sections.forEach(function (sec) { sec.classList.add(`reveal-pending`); });
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove(`reveal-pending`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function (sec) { obs.observe(sec); });
+      }
+    });
+  </script>
+</body>
+</html>

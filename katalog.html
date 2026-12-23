@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesamtkatalog &amp; Neuerscheinungen | Edition KMB</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { background:#050505 radial-gradient(circle at 50% 50%,#1a1a1a 0%,#050505 100%) fixed; color:#fff; font-family:'Georgia',serif; display:flex; flex-direction:column; align-items:center; min-height:100vh; margin:0; padding:0 20px 60px; box-sizing:border-box; overflow-x:hidden; }
+    .top-bar { background:#111; border-bottom:1px solid #c5a059; padding:12px 20px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:100vw; box-sizing:border-box; z-index:10; }
+    .nav-btn { color:#e5c158; border:1px solid rgba(197,160,89,.45); padding:7px 15px; border-radius:3px; font-size:13px; text-decoration:none; }
+    .nav-btn:hover { background:rgba(197,160,89,.2); color:#fff; }
+    h1 { font-family:'UnifrakturMaguntia',serif; font-size:3.2em; margin:40px 0 10px; background:linear-gradient(to bottom,#f9f295,#e3c07d,#b38b4d); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-align:center; }
+    .untertitel { color:#b38b4d; font-family:'Cinzel',serif; font-size:.95rem; letter-spacing:3px; text-transform:uppercase; margin-bottom:30px; text-align:center; }
+    .promo-banner { width:100%; max-width:1050px; background:rgba(18,15,10,.92); border:1px solid #e3c07d; border-left:4px solid #cd7f32; padding:20px 25px; margin-bottom:35px; box-sizing:border-box; color:#e6d5b8; line-height:1.65; }
+    .promo-banner strong { color:#f9f295; font-family:'Cinzel',serif; }
+    .katalog-grid { width:100%; max-width:1050px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+    .buch-card { cursor:pointer; background:rgba(12,12,12,.88); border:1px solid #b38b4d; padding:18px; display:flex; flex-direction:column; align-items:center; text-align:center; transition:all .3s ease; }
+    .buch-card:hover, .buch-card.aktiv { border-color:#f9f295; background:rgba(227,192,125,.1); transform:translateY(-3px); }
+    .cover-rahmen { width:165px; aspect-ratio:2/3; background:#141414; border:1px solid rgba(197,160,89,.5); margin-bottom:14px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+    .cover-rahmen img { width:100%; height:100%; object-fit:cover; display:block; }
+    .cover-platzhalter { color:#8c7853; font-family:'Cinzel',serif; font-size:.82rem; padding:10px; }
+    .status-tag { font-family:'Cinzel',serif; font-size:.72rem; letter-spacing:1.5px; text-transform:uppercase; color:#cd7f32; margin-bottom:4px; }
+    .buch-card h3 { color:#e3c07d; font-size:1.15rem; margin:0 0 6px; }
+    .buch-card p { color:#999; font-size:.82rem; margin:0; }
+    .info-box { display:none; grid-column:1/-1; background:#0d0d0d; border:1px solid #e3c07d; padding:25px; text-align:left; color:#d8c8b0; line-height:1.7; }
+    .info-box.offen { display:block; }
+    .info-box h4 { font-family:'Cinzel',serif; color:#f9f295; margin:0 0 10px; font-size:1.25rem; }
+    .btn-gold { display:inline-block; margin-top:14px; color:#111; background:#e3c07d; font-family:'Cinzel',serif; font-size:.82rem; font-weight:bold; padding:10px 20px; text-decoration:none; border-radius:3px; }
+    footer { width:100%; max-width:1050px; border-top:1px solid rgba(197,160,89,.35); margin-top:50px; padding-top:20px; text-align:center; font-size:.85rem; color:#a89878; }
+ .kmb-nav { background:#111; border-bottom:1px solid #c5a059; padding:12px 20px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; font-family:Georgia,serif; font-size:13px; letter-spacing:.6px; width:100vw; box-sizing:border-box; position:relative; z-index:1000; }
+.kmb-dropdown { position:relative; display:inline-block; }
+.kmb-btn { color:#e5c158; background:rgba(255,255,255,.02); border:1px solid rgba(197,160,89,.45); padding:7px 14px; border-radius:3px; font-family:Georgia,serif; font-size:13px; cursor:pointer; text-decoration:none; display:inline-block; transition:all .25s ease; }
+.kmb-btn:hover, .kmb-btn.kmb-highlight { background:rgba(197,160,89,.18); border-color:#e5c158; color:#fff; }
+.kmb-menu { display:none; position:absolute; top:100%; left:0; background:#141414; border:1px solid #c5a059; min-width:210px; box-shadow:0 8px 25px rgba(0,0,0,.9); border-radius:4px; padding:5px 0; margin-top:4px; z-index:1001; text-align:left; }
+.kmb-menu a { color:#e6d5b8; padding:9px 15px; text-decoration:none; display:block; font-size:12.5px; border-bottom:1px solid rgba(197,160,89,.15); transition:background .2s ease; }
+.kmb-menu a:last-child { border-bottom:none; }
+.kmb-menu a:hover { background:#c5a059; color:#111; }
+.kmb-dropdown:hover .kmb-menu { display:block; }
+
+
+ </style>
+</head>
+<body>
+
+<!-- Schlankes Hauptmenü mit Aufklapp-Funktion -->
+<nav class="kmb-nav">
+  <a href="index.html" class="kmb-btn kmb-highlight">✦ Start</a>
+
+  <div class="kmb-dropdown">
+    <button class="kmb-btn">Autoren ▾</button>
+    <div class="kmb-menu">
+      <a href="https://autorenmultiversum.com" target="_blank">Anna Mitrowska-Varsovia</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Danielle Krachtpantherbarre</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Hellmuth R. Becker</a>
+    </div>
+  </div>
+
+  <div class="kmb-dropdown">
+    <button class="kmb-btn">Kinderwelten ▾</button>
+    <div class="kmb-menu">
+      <a href="katalog.html">Kinderbuch-Übersicht (Band 1–9)</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Der Funkelfloh</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Der Albkönig</a>
+    </div>
+  </div>
+
+  <div class="kmb-dropdown">
+    <button class="kmb-btn">Bücher &amp; Archiv ▾</button>
+    <div class="kmb-menu">
+      <a href="katalog.html">Gesamtkatalog &amp; Neuerscheinungen</a>
+      <a href="https://amazon.de" target="_blank">Einbruch im Lovecube ↗</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Verlagsarchiv</a>
+      <a href="https://autorenmultiversum.com" target="_blank">VNL</a>
+    </div>
+  </div>
+
+  <div class="kmb-dropdown">
+    <button class="kmb-btn">Projekte ▾</button>
+    <div class="kmb-menu">
+      <a href="Dedek.html">Dedek &amp; Eleonore</a>
+      <a href="trolligatorterrier.html">Sumpf-Akte (Notbremse)</a>
+      <a href="https://autorenmultiversum.com" target="_blank">Fahrrad-Werkstatt</a>
+    </div>
+  </div>
+
+  <a href="https://autorenmultiversum.com" target="_blank" class="kmb-btn">International ↗</a>
+</nav>
+
+
+  <nav class="top-bar">
+    <a href="index.html" class="nav-btn">← Zurück zum Kompass</a>
+    <a href="https://autorenmultiversum.com" target="_blank" class="nav-btn">Funkelfloh-Welt ↗</a>
+    <a href="Dedek.html" class="nav-btn">Dedek &amp; Eleonore</a>
+    <a href="trolligatorterrier.html" class="nav-btn">Sumpf-Akte</a>
+  </nav>
+
+  <h1>Gesamtkatalog</h1>
+  <div class="untertitel">Neuerscheinungen, Lektorat &amp; Vorlesewelten • Edition KMB</div>
+
+  <!-- WEIHNACHTSGESCHENK-UMTAUSCH AKTION -->
+  <div class="promo-banner">
+    <strong>Kein gutes Weihnachtsgeschenk erhalten? Umtausch geplant!</strong><br>
+    Nach einigen turbulenten Wochen im Herbst startet jetzt unsere große Veröffentlichungs-Offensive: Klicke auf eines der 9 Buchcover, um eine kurze Vorschau zu öffnen.
+  </div>
+
+  <!-- 9 AUFKLAPPBARE KACHELN -->
+  <main class="katalog-grid" id="katalog">
+
+    <!-- BAND 1 -->
+    <div class="buch-card" onclick="zeigeBand(1, this)">
+      <div class="cover-rahmen"><img src="cover-band1.jpg" alt="Band 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 1<br>Cover</span></div>
+      <div class="status-tag">Erschienen</div>
+      <h3>Band 1: Das Sofa-Abenteuer</h3>
+      <p>Vorlesereihe ab 5 Jahren</p>
+    </div>
+    <div class="info-box" id="info-1">
+      <h4>Band 1 – Auftakt im Antiquitätenladen</h4>
+      <p>Sobald abends der Ladenschlüssel klappert, erwacht eine winzige Gesellschaft auf den alten Polstermöbeln zum Leben – liebevoll illustriert mit Feder, Tusche und Aquarell.</p>
+      <a href="https://autorenmultiversum.com" target="_blank" class="btn-gold">Zur Reihen-Übersicht →</a>
+    </div>
+
+    <!-- BAND 2 -->
+    <div class="buch-card" onclick="zeigeBand(2, this)">
+      <div class="cover-rahmen"><img src="cover-band2.jpg" alt="Band 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 2<br>Cover</span></div>
+      <div class="status-tag">Erschienen</div>
+      <h3>Band 2: Teppich-Geheimnisse</h3>
+      <p>Vorlesereihe ab 5 Jahren</p>
+    </div>
+    <div class="info-box" id="info-2">
+      <h4>Band 2 – Winterhof &amp; Zaubercreme</h4>
+      <p>Ein turbulentes Winter-Abenteuer rund um eingerollte Teppiche, Schneegestöber im Innenhof und fantasievolle Rezepte zum Mitmachen.</p>
+      <a href="https://autorenmultiversum.com" target="_blank" class="btn-gold">Zur Reihen-Übersicht →</a>
+    </div>
+
+    <!-- BAND 3 -->
+    <div class="buch-card" onclick="zeigeBand(3, this)">
+      <div class="cover-rahmen"><img src="cover-band3.jpg" alt="Band 3" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 3<br>Cover</span></div>
+      <div class="status-tag">Erschienen</div>
+      <h3>Band 3: Die alte Taschenuhr</h3>
+      <p>Für Geschwister (5, 8 &amp; 12 Jahre)</p>
+    </div>
+    <div class="info-box" id="info-3">
+      <h4>Band 3 – Drei Altersstufen in einem Buch</h4>
+      <p>Hinter der Glasvitrine tickt ein Geheimnis aus dem Jahr 1899 – aufgebaut in drei Erzählebenen für jüngere und ältere Geschwisterkinder.</p>
+      <a href="https://autorenmultiversum.com" target="_blank" class="btn-gold">Zur Reihen-Übersicht →</a>
+    </div>
+
+    <!-- BAND 4 -->
+    <div class="buch-card" onclick="zeigeBand(4, this)">
+      <div class="cover-rahmen"><img src="cover-band4.jpg" alt="Band 4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 4<br>Cover</span></div>
+      <div class="status-tag">Erschienen</div>
+      <h3>Band 4: Porzellan &amp; Buddelschiff</h3>
+      <p>Vorlesereihe ab 5 Jahren</p>
+    </div>
+    <div class="info-box" id="info-4">
+      <h4>Band 4 – Schätze im Samtregal</h4>
+      <p>Eine Entdeckungsreise zwischen feinem Porzellan, einem geheimnisvollen Schiff in der Flasche und einer klappernden Rüstung.</p>
+      <a href="https://autorenmultiversum.com" target="_blank" class="btn-gold">Zur Reihen-Übersicht →</a>
+    </div>
+
+    <!-- BAND 5 -->
+    <div class="buch-card" onclick="zeigeBand(5, this)">
+      <div class="cover-rahmen"><img src="cover-band5.jpg" alt="Band 5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 5<br>Cover</span></div>
+      <div class="status-tag">Erschienen</div>
+      <h3>Band 5: Verstecke &amp; Schatzkarte</h3>
+      <p>Mit lustigen Rätsel-Reimen</p>
+    </div>
+    <div class="info-box" id="info-5">
+      <h4>Band 5 – Geheimfächer &amp; Rätselspaß</h4>
+      <p>Hohle Tischbeine, Rubinsiegel und bunte Bauernschränke führen die kleinen Entdecker auf die Spur einer geheimen Schatzkarte.</p>
+      <a href="https://autorenmultiversum.com" target="_blank" class="btn-gold">Zur Reihen-Übersicht →</a>
+    </div>
+
+    <!-- BAND 6 -->
+    <div class="buch-card" onclick="zeigeBand(6, this)">
+      <div class="cover-rahmen"><img src="cover-band6.jpg" alt="Band 6" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 6<br>Im Lektorat</span></div>
+      <div class="status-tag">Im Lektorat • Kürze</div>
+      <h3>Band 6: Verwunschene Spiegel</h3>
+      <p>Neuerscheinung in Vorbereitung</p>
+    </div>
+    <div class="info-box" id="info-6">
+      <h4>Band 6 – Kuriositäten &amp; Erstausgaben</h4>
+      <p>Alte Barockspiegel, Blecheisenbahnen und geheime Sekretärfächer sorgen für neue Überraschungen – erscheint in Kürze!</p>
+    </div>
+
+    <!-- BAND 7 -->
+    <div class="buch-card" onclick="zeigeBand(7, this)">
+      <div class="cover-rahmen"><img src="cover-band7.jpg" alt="Band 7" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 7<br>Im Lektorat</span></div>
+      <div class="status-tag">Im Lektorat • Kürze</div>
+      <h3>Band 7: Über den Wolken</h3>
+      <p>Neuerscheinung in Vorbereitung</p>
+    </div>
+    <div class="info-box" id="info-7">
+      <h4>Band 7 – Flugabenteuer bei Nacht</h4>
+      <p>Mit sechs Segelfliegern geht es hoch hinaus über die Stadt bis zur geheimen Landebahn der Glühwürmchen.</p>
+    </div>
+
+    <!-- BAND 8 -->
+    <div class="buch-card" onclick="zeigeBand(8, this)">
+      <div class="cover-rahmen"><img src="cover-band8.jpg" alt="Band 8" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 8<br>Im Lektorat</span></div>
+      <div class="status-tag">Im Lektorat • Kürze</div>
+      <h3>Band 8: Abenteuer im Garten</h3>
+      <p>Mit Zungenbrecher-Challenge</p>
+    </div>
+    <div class="info-box" id="info-8">
+      <h4>Band 8 – Zwischen Pusteblumen &amp; Beeren</h4>
+      <p>Ein fröhlicher Ausflug ins Grüne mit fleißigen Regenwürmern und lustigen Sprachspielen zum Mitsprechen.</p>
+    </div>
+
+    <!-- BAND 9 -->
+    <div class="buch-card" onclick="zeigeBand(9, this)">
+      <div class="cover-rahmen"><img src="cover-band9.jpg" alt="Band 9" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="cover-platzhalter" style="display:none">Band 9<br>Vorschau</span></div>
+      <div class="status-tag">In Vorbereitung</div>
+      <h3>Band 9: Zwischen hohen Regalen</h3>
+      <p>Neuerscheinung in Vorbereitung</p>
+    </div>
+    <div class="info-box" id="info-9">
+      <h4>Band 9 – Geheimnisse der Bibliothek</h4>
+      <p>Zwischen flüsternden Buchseiten und bunten Lesezeichen warten neue Rätsel auf die kleine Floh-Gesellschaft.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Joanna Elisabeth Beck • Edition ✦ KMB • Weltzienstr. 9, 76135 Karlsruhe • post@autorenmultiversum.com
+  </footer>
+
+  <script>
+    function zeigeBand(nr, karte) {
+      const box = document.getElementById('info-' + nr);
+      const warOffen = box.classList.contains('offen');
+      document.querySelectorAll('.info-box').forEach(el => el.classList.remove('offen'));
+      document.querySelectorAll('.buch-card').forEach(el => el.classList.remove('aktiv'));
+      if (!warOffen) {
+        box.classList.add('offen');
+        karte.classList.add('aktiv');
+      }
+    }
+  </script>
+
+</body>
+</html>
