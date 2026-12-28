@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stille & Om-Meditation</title>
+<style>body{font-family:Arial,sans-serif;background:#0d1110;color:#d8e2dc;margin:0;padding:20px;text-align:center;line-height:1.6;font-size:1.15rem}.box{max-width:750px;margin:0 auto;background:#161d1b;padding:28px;border-radius:16px;border:1px solid #2c3a35;box-shadow:0 8px 24px rgba(0,0,0,.6)}h1{color:#d4af37;margin-top:0;font-size:1.9rem;font-weight:normal}.circle-wrap{height:210px;display:flex;align-items:center;justify-content:center;margin:20px 0}.breath-circle{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#d4af37 0%,#2d5a4c 70%,#161d1b 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:1.05rem;box-shadow:0 0 30px rgba(212,175,55,.25);transition:transform 4s ease-in-out}.inhale{transform:scale(1.65);transition:transform 4s ease-in-out}.exhale{transform:scale(1);transition:transform 6s ease-in-out}button{background:#2d5a4c;color:#fff;border:1px solid #4a7c6b;padding:14px 20px;font-size:1.1rem;border-radius:10px;cursor:pointer;margin:6px;font-weight:bold;transition:.3s}button:hover{background:#3b7361}button.gold{background:#8c6d1f;border-color:#d4af37}button.active{background:#d4af37;color:#0d1110}button.stop{background:#5c2626;border-color:#8a3b3b}.text-box{background:#111715;border-left:4px solid #d4af37;padding:18px;border-radius:8px;text-align:left;margin-top:25px;color:#b8c7c1;font-size:1.05rem}</style>
+</head>
+<body>
+<div class="box">
+  <h1>✨ Ort der Stille &amp; Entspannung</h1>
+  <p style="color:#9eb0a8;">Lehn dich zurück. Du musst jetzt nichts tun, nichts schreiben und nichts leisten.</p>
+
+  <div class="circle-wrap">
+    <div id="circle" class="breath-circle">Atmen</div>
+  </div>
+  <div id="breath-text" style="color:#d4af37;font-size:1.2rem;min-height:1.8em;">Starte den Atem-Kreis oder den Om-Klang</div>
+
+  <div style="margin:20px 0;">
+    <button id="om-btn" class="gold" onclick="toggleOm()">🕉️ Om-Klangteppich ein / aus</button>
+    <button onclick="playGong()">🔔 Einzel-Gong</button>
+    <button id="breath-btn" onclick="toggleBreath()">🌬️ Atem-Kreis starten</button>
+  </div>
+
+  <div>
+    <button onclick="startJourney()">🎧 Wald-Traumreise vorlesen</button>
+    <button class="stop" onclick="stopAll()">⏹️ Alles stoppen</button>
+  </div>
+
+  <div class="text-box" id="journey-text">
+    <strong>🌲 Kleine Wald-Meditation (zum Lesen oder Vorlesen lassen):</strong><br><br>
+    Schließe sanft deine Augen oder lass den Blick ganz weich werden. Spüre, wie der Stuhl dich sicher trägt. Du darfst dein ganzes Gewicht abgeben.<br><br>
+    Stell dir vor, du bist auf einer warmen, sonnendurchfluteten Lichtung im tiefen Wald. Ein sanfter Wind streicht durch die Baumkronen. Mit jedem Ausatmen sinken deine Schultern ein kleines Stück tiefer. Alle Schwere in deinen Knien und Gelenken wird von der weichen Walderde aufgenommen.<br><br>
+    Hier gibt es keine Eile. Du bist beschützt, ruhig und frei. Atme die frische, klare Waldluft ein – und atme alle Anspannung langsam wieder aus.
+  </div>
+</div>
+
+<script>
+let audioCtx,omNodes=[],omActive=false,breathTimer,breathActive=false;
+
+function initAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();}
+
+function playGong(){
+  initAudio();
+  const n=audioCtx.currentTime;
+  [136.1,272.2,408.3].forEach((f,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,n);
+    g.gain.setValueAtTime(.001,n);
+    g.gain.exponentialRampToValueAtTime(.25/(i+1),n+.08);
+    g.gain.exponentialRampToValueAtTime(.0001,n+4.5);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(n);o.stop(n+4.6);
+  });
+}
+
+function toggleOm(){
+  const btn=document.getElementById('om-btn');
+  if(omActive){
+    omNodes.forEach(item=>{try{item.g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.5);setTimeout(()=>item.o.stop(),1600);}catch(e){}});
+    omNodes=[];omActive=false;btn.classList.remove('active');
+    return;
+  }
+  initAudio();
+  const n=audioCtx.currentTime;
+  [68.05,136.1,204.15].forEach((f,i)=>{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='sine';o.frequency.setValueAtTime(f,n);
+    g.gain.setValueAtTime(.0001,n);
+    g.gain.exponentialRampToValueAtTime(.09/(i+1),n+2.5);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(n);
+    omNodes.push({o,g});
+  });
+  omActive=true;btn.classList.add('active');
+}
+
+function toggleBreath(){
+  const btn=document.getElementById('breath-btn'),c=document.getElementById('circle'),t=document.getElementById('breath-text');
+  if(breathActive){
+    clearInterval(breathTimer);breathActive=false;btn.classList.remove('active');
+    c.className='breath-circle';c.textContent='Atmen';t.textContent='Pausiert';
+    return;
+  }
+  breathActive=true;btn.classList.add('active');
+  function cycle(){
+    c.className='breath-circle inhale';c.textContent='Einatmen';t.textContent='Ruhig einatmen (4 Sek.) ...';
+    setTimeout(()=>{
+      if(!breathActive)return;
+      c.className='breath-circle exhale';c.textContent='Ausatmen';t.textContent='Langsam ausatmen (6 Sek.) ...';
+    },4000);
+  }
+  cycle();
+  breathTimer=setInterval(cycle,10000);
+}
+
+function startJourney(){
+  window.speechSynthesis.cancel();
+  const txt=document.getElementById('journey-text').innerText;
+  const u=new SpeechSynthesisUtterance(txt);
+  u.lang='de-DE';u.rate=0.82;u.pitch=0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function stopAll(){
+  if(omActive)toggleOm();
+  if(breathActive)toggleBreath();
+  window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
