@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rollstuhl-Tai-Chi – Tag 1 & Tag 2</title>
+<style>:root{--bg:#f4f7f6;--card:#fff;--text:#1a1a1a;--accent:#1b5e20;--box:#e8f5e9;--warn:#fff3cd;--border:#ccc}body.dark{--bg:#121212;--card:#1e1e1e;--text:#e0e0e0;--accent:#81c784;--box:#1b3320;--warn:#332b00;--border:#444}body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;margin:0;padding:15px;font-size:1.15rem;transition:.3s}.container{max-width:950px;margin:0 auto;background:var(--card);padding:25px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}.top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px}h1{color:var(--accent);margin:0;font-size:1.85rem}h2{color:var(--accent);margin-top:0;font-size:1.45rem}.safety{background:var(--warn);border-left:6px solid #ffa000;padding:15px;margin-bottom:20px;border-radius:6px}.control-panel{background:var(--box);border:2px solid var(--accent);padding:18px;text-align:center;border-radius:10px;margin-bottom:25px;position:sticky;top:10px;z-index:100}#timer{font-size:2.6rem;font-weight:bold;color:var(--accent);margin:8px 0}button{background:#2e7d32;color:#fff;border:none;padding:12px 18px;font-size:1.1rem;border-radius:6px;cursor:pointer;margin:4px;font-weight:bold}button:hover{opacity:.9}button.stop{background:#c62828}button.mode{background:#455a64}button.tab{background:#555;font-size:1.15rem;padding:12px 24px}button.tab.active{background:#2e7d32;border:2px solid #fff}.day-tabs{text-align:center;margin-bottom:20px}.card{border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:20px}.badge{display:inline-block;background:var(--accent);color:var(--bg);padding:4px 12px;border-radius:20px;font-size:.95rem;font-weight:bold;margin-bottom:10px}.tip{background:var(--box);padding:10px 14px;border-radius:6px;margin-top:10px;font-size:1.05rem}audio{width:100%;max-width:350px;margin-top:10px;height:40px}.hidden{display:none}</style>
+</head>
+<body class="dark">
+<div class="container">
+  <div class="top-bar">
+    <h1>🌿 Rollstuhl-Tai-Chi &amp; Durchblutung</h1>
+    <div>
+      <button class="mode" onclick="playGong()">🔔 Gong testen</button>
+      <button class="mode" onclick="toggleTheme()">☀️ / 🌙 Hell / Dunkel</button>
+    </div>
+  </div>
+  <div class="safety">
+    <strong>⚠️ Gruppen-Regeln vor dem Start:</strong>
+    <ul>
+      <li><strong>Feststellbremsen zu!</strong> Sicherheit geht vor.</li>
+      <li><strong>Schulter- &amp; Knieschutz:</strong> Nichts erzwingen! Wer Schulterschmerzen hat, lässt die Arme unter Schulterhöhe. Bei Knieproblemen/Zysten <strong>keinen Druck</strong> ausüben – nur locker in der Luft bewegen.</li>
+    </ul>
+  </div>
+  <div class="control-panel">
+    <div><strong>⏱️ Gemeinsamer Timer (mit sanftem Gong am Ende)</strong></div>
+    <div id="timer">Bereit</div>
+    <button onclick="startTimer(20)">20 Sek.</button>
+    <button onclick="startTimer(30)">30 Sek.</button>
+    <button onclick="startTimer(60)">60 Sek.</button>
+    <button class="stop" onclick="stopTimer()">Stopp</button>
+    <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+      <div><strong>🎷 Hintergrundmusik: Radio Swiss Jazz (Sanfter Jazz, Swing &amp; Blues)</strong></div>
+     <audio controls preload="none">
+  <source src="https://stream.srg-ssr.ch/srgssr/rsj/mp3/128" type="audio/mpeg">
+</audio>
+
+    </div>
+  </div>
+  <div class="day-tabs">
+    <button id="btn-day1" class="tab active" onclick="showDay(1)">📅 Übungstag 1: Basis &amp; Öffnung</button>
+    <button id="btn-day2" class="tab" onclick="showDay(2)">📅 Übungstag 2: Fluss &amp; Energie</button>
+  </div>
+  <div id="day1">
+    <div class="card"><span class="badge">Tag 1 • 30 Sek. | Aufwärmen</span><h2>1. Sanfter Sonnen-Gruß</h2><p><strong>Für fitte Schultern:</strong> Arme beim Einatmen weit über die Seite nach oben führen, beim Ausatmen langsam senken.</p><div class="tip"><strong>💡 Schulter-Schonvariante:</strong> Hebt die Arme nur bis auf Brust- oder Bauchnabelhöhe an und öffnet die Hände weit. Das dehnt die Brust ohne die Schultergelenke einzuklemmen.</div></div>
+    <div class="card"><span class="badge">Tag 1 • 30 Sek. | Nacken &amp; Entlastung</span><h2>2. Schulter-Schmelzen &amp; Nacken-Wiege</h2><p><strong>Ausführung:</strong> Lasst die Arme schwer nach unten hängen. Zieht die Schultern nur minimal hoch (2 cm) und lasst sie beim Ausatmen ganz bewusst fallen. Danach das Kinn sanft zur Brust neigen und den Kopf langsam wie ein Pendel von links nach rechts wiegen.</p></div>
+    <div class="card"><span class="badge">Tag 1 • 30 Sek. | Brustöffnung</span><h2>3. Der tiefe Falke (Hände am Bauch)</h2><p><strong>Ausführung:</strong> Winkelt die Ellbogen locker an den Rippen an (Unterarme zeigen nach vorne). Dreht nun beim Einatmen nur die Unterarme nach außen, bis ihr eine sanfte Öffnung im Brustkorb spürt. Beim Ausatmen wieder schließen.</p><div class="tip"><strong>💡 Vorteil:</strong> Ideal bei überlasteten Schultern durch Abstützen – öffnet die vordere Muskulatur völlig schmerzfrei!</div></div>
+    <div class="card"><span class="badge">Tag 1 • 40 Sek. | Rumpf &amp; Flanke</span><h2>4. Seitliches Neigen &amp; Wirbelsäulen-Drehung</h2><p><strong>Ausführung:</strong> Haltet euch mit einer Hand am Sitzrahmen fest und neigt den Oberkörper sanft zur Seite (20 Sek. rechts, 20 Sek. links). Danach die Hände auf die Oberschenkel legen und den Oberkörper ruhig nach rechts und links drehen.</p></div>
+    <div class="card"><span class="badge">Tag 1 • 60 Sek. | Beine, Füße &amp; Wasserablagerung</span><h2>5. Venenpumpe &amp; Luft-Kreisen (Ohne Kniedruck!)</h2><p><strong>Ausführung:</strong> Lasst die Füße locker auf den Fußstützen/Boden ruhen (oder hebt ein Bein minimal an) und zieht die Zehenspitzen kräftig zum Schienbein hoch, dann streckt ihr den Fuß wie eine Ballerina nach unten (30 Sek.). Danach kreist ihr die Fußgelenke locker (30 Sek.).</p><div class="tip"><strong>⚠️ Wichtig bei Gonarthrose &amp; Zysten:</strong> Bitte <strong>nicht</strong> gegen die Wand drücken! Das erzeugt Druck im Kniegelenk. Das lockere Wippen und Kreisen aktiviert die Wadenmuskelpumpe gegen Wasser komplett ohne Druck auf das Knie.</div></div>
+    <div class="card"><span class="badge">Tag 1 • 30 Sek. | Abschluss</span><h2>6. Ruhe-Atmung</h2><p><strong>Ausführung:</strong> Hände locker auf den Bauch legen. 4 Sekunden ruhig durch die Nase einatmen, 6 Sekunden langsam durch den leicht geöffneten Mund ausatmen.</p></div>
+  </div>
+  <div id="day2" class="hidden">
+    <div class="card"><span class="badge">Tag 2 • 30 Sek. | Handgelenke &amp; Finger</span><h2>1. Wasserwellen mit den Händen</h2><p><strong>Ausführung:</strong> Legt die Unterarme entspannt auf den Oberschenkeln oder Armlehnen ab. Bewegt Hände und Finger in weichen, fließenden Wellenbewegungen auf und ab, als würdet ihr sanft über Wasser streichen. Danach die Handgelenke langsam kreisen.</p><div class="tip"><strong>💡 Vorteil:</strong> Fördert die Durchblutung bis in die Fingerspitzen und entlastet Hände, die viel am Greifreifen oder an Stangen ziehen.</div></div>
+    <div class="card"><span class="badge">Tag 2 • 40 Sek. | Tai-Chi-Klassiker</span><h2>2. Wolkenhände (Tiefe Variante)</h2><p><strong>Ausführung:</strong> Haltet eine Hand auf Brusthöhe, die andere auf Bauchhöhe (Handflächen zeigen zum Körper). Dreht den Oberkörper sanft nach rechts, wechselt dann die Position der Hände (obere nach unten, untere nach oben) und dreht euch ruhig nach links – wie ziehende Wolken.</p><div class="tip"><strong>💡 Schulter-Tipp:</strong> Die Ellbogen bleiben dabei schwer und tief – das entspannt den gesamten Schultergürtel.</div></div>
+    <div class="card"><span class="badge">Tag 2 • 30 Sek. | Rücken &amp; Haltung</span><h2>3. Katze &amp; Kuh im Sitzen</h2><p><strong>Ausführung:</strong> Hände auf die Oberschenkel legen. Beim Einatmen das Brustbein sanft nach vorne schieben und den Rücken leicht strecken (Blick geradeaus). Beim Ausatmen den Rücken sanft rund machen und das Kinn leicht zur Brust sinken lassen.</p></div>
+    <div class="card"><span class="badge">Tag 2 • 40 Sek. | Kraft &amp; Koordination</span><h2>4. Den Ball schieben (Sanfter Widerstand)</h2><p><strong>Ausführung:</strong> Stellt euch vor, ihr haltet einen großen Wasserball vor dem Bauch. Schiebt beim Ausatmen die rechte Handfläche sanft nach vorne, während die linke zurückzieht. Beim Einatmen wechseln. Bewegt euch so geschmeidig, als würdet ihr durch warmes Wasser gleiten.</p></div>
+    <div class="card"><span class="badge">Tag 2 • 60 Sek. | Durchblutung &amp; Lymphe</span><h2>5. Fersen-Zehen-Wippe &amp; Sanftes Ausstreichen</h2><p><strong>Ausführung:</strong> Setzt die Füße flach auf die Fußstützen oder den Boden (ohne Druck!). Hebt abwechselnd nur die Fersen an (Zehen bleiben unten) und dann nur die Zehenspitzen (Fersen bleiben unten) für 30 Sek. Danach streicht ihr mit beiden Händen sanft von den Knöcheln/Schienbeinen aufwärts Richtung Oberschenkel (30 Sek.).</p><div class="tip"><strong>⚠️ Knieschutz:</strong> Beim Ausstreichen der Beine die Kniekehle und die Knie selbst ganz sanft aussparen, damit keine Zyste gereizt wird!</div></div>
+    <div class="card"><span class="badge">Tag 2 • 30 Sek. | Abschluss</span><h2>6. Energie sammeln (Qi speichern)</h2><p><strong>Ausführung:</strong> Reibt eure Handflächen 10 Sekunden lang kräftig aneinander, bis sie schön warm sind. Legt die warmen Hände anschließend auf euren Bauch oder sanft auf eure schmerzenden Schultern und atmet dreimal tief durch.</p></div>
+  </div>
+</div>
+<script>
+let countdown;
+function playGong(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const now=ctx.currentTime;
+    const freqs=new Array(220,440,660);
+    freqs.forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,now);
+      gain.gain.setValueAtTime(0.001,now);
+      gain.gain.exponentialRampToValueAtTime(0.25/(i+1),now+0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+3.5);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now+3.6);
+    });
+  }catch(e){}
+}
+function startTimer(sec){
+  clearInterval(countdown);
+  let rem=sec;
+  const d=document.getElementById('timer');
+  d.textContent=rem+' Sek.';
+  countdown=setInterval(()=>{
+    rem--;
+    if(rem>0){d.textContent=rem+' Sek.';}
+    else{
+      clearInterval(countdown);
+      d.textContent='Geschafft! Kurze Pause 🌿';
+      playGong();
+    }
+  },1000);
+}
+function stopTimer(){
+  clearInterval(countdown);
+  document.getElementById('timer').textContent='Angehalten';
+}
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+}
+function showDay(day){
+  document.getElementById('day1').classList.toggle('hidden',day!==1);
+  document.getElementById('day2').classList.toggle('hidden',day!==2);
+  document.getElementById('btn-day1').classList.toggle('active',day===1);
+  document.getElementById('btn-day2').classList.toggle('active',day===2);
+}
+</script>
+</body>
+</html>
