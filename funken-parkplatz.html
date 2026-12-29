@@ -7,6 +7,762 @@
 <style>body{font-family:Georgia,serif;background:#0b0b0b;color:#e6d5b8;margin:0;padding:20px;line-height:1.6;font-size:1.05rem}.wrap{max-width:850px;margin:0 auto;background:#141414;border:1px solid #c5a059;border-radius:10px;padding:25px;box-shadow:0 8px 25px rgba(0,0,0,.8)}h1,h2{color:#e3c07d;margin-top:0;border-bottom:1px solid rgba(197,160,89,.3);padding-bottom:8px}.box{background:#0f0f0f;border:1px solid rgba(197,160,89,.4);border-radius:8px;padding:18px;margin-bottom:22px}.spark{background:#1a1610;border-left:4px solid #e3c07d;padding:15px;font-style:italic;color:#f9f295;font-size:1.15rem;margin:12px 0;border-radius:4px}input,textarea{width:100%;box-sizing:border-box;background:#080808;border:1px solid #c5a059;color:#fff;padding:10px;border-radius:5px;font-family:Georgia,serif;font-size:1rem;margin:6px 0 12px}button{background:rgba(197,160,89,.18);color:#f3e5ab;border:1px solid #c5a059;padding:10px 18px;border-radius:5px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;font-weight:bold;margin:4px 4px 4px 0}button:hover{background:#c5a059;color:#111}button.del{background:#4a1c1c;border-color:#a33;color:#fcc;padding:5px 10px;font-size:.85rem;float:right}.idea-item{background:#181818;border-left:3px solid #c5a059;padding:12px;margin-top:10px;border-radius:4px}</style>
 </head>
 <body>
+
+<!-- === START: PETER KUMMER SCHREIB-KOMPASS (MIT VORLESEN & BUCH-MODUS) === -->
+<style>
+.pk-box{--pk-bg:#161922;--pk-panel:#1d212d;--pk-mantra:#13161f;--pk-border:#2e3446;--pk-text:#e8eaf0;--pk-muted:#9aa3b8;--pk-accent:#f3c669;--pk-accent-txt:#14171f;--pk-mantra-txt:#f7e3b5;--pk-tab-bg:#1f2432;max-width:860px;margin:0 auto 28px auto;padding:22px;background:var(--pk-bg);border:1px solid var(--pk-border);border-radius:14px;color:var(--pk-text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:all .25s ease}.pk-box.pk-book{--pk-bg:#f4efe6;--pk-panel:#fbf8f1;--pk-mantra:#efe7d6;--pk-border:#d6ccb8;--pk-text:#2b2620;--pk-muted:#6b6154;--pk-accent:#9c6b19;--pk-accent-txt:#fff;--pk-mantra-txt:#3b2e1a;--pk-tab-bg:#e9e1d2;box-shadow:0 6px 18px rgba(60,45,20,.12)}.pk-top{display:flex;justify-content:flex-end;margin-bottom:8px}.pk-theme-btn{background:var(--pk-tab-bg);color:var(--pk-text);border:1px solid var(--pk-border);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;transition:all .2s}.pk-theme-btn:hover{border-color:var(--pk-accent)}.pk-head{text-align:center;margin-bottom:16px}.pk-title{color:var(--pk-accent);font-size:1.25rem;font-weight:700;margin:0 0 6px 0;letter-spacing:.4px}.pk-sub{color:var(--pk-muted);font-size:.9rem;margin:0}.pk-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}.pk-tab{background:var(--pk-tab-bg);color:var(--pk-text);border:1px solid var(--pk-border);border-radius:8px;padding:8px 12px;font-size:.84rem;cursor:pointer;transition:all .2s}.pk-tab:hover{border-color:var(--pk-accent)}.pk-tab.active{background:var(--pk-accent);color:var(--pk-accent-txt);font-weight:700;border-color:var(--pk-accent)}.pk-tab.bonus{border-color:var(--pk-accent);color:var(--pk-accent)}.pk-tab.bonus.active{background:var(--pk-accent);color:var(--pk-accent-txt)}.pk-panel{display:none;background:var(--pk-panel);border:1px solid var(--pk-border);border-radius:10px;padding:18px;animation:pkFade .25s ease}.pk-panel.active{display:block}.pk-phase{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--pk-accent);margin-bottom:6px;font-weight:700}.pk-heading{font-size:1.1rem;font-weight:700;margin:0 0 10px 0;color:var(--pk-text)}.pk-text{font-size:.95rem;line-height:1.6;color:var(--pk-muted);margin:0 0 14px 0}.pk-mantra{background:var(--pk-mantra);border-left:3px solid var(--pk-accent);padding:13px 16px;border-radius:0 8px 8px 0;font-style:italic;color:var(--pk-mantra-txt);line-height:1.55;font-size:.96rem;margin-bottom:12px}.pk-audio{display:flex;gap:8px;align-items:center}.pk-speak-btn{background:var(--pk-tab-bg);color:var(--pk-text);border:1px solid var(--pk-border);border-radius:8px;padding:6px 13px;font-size:.83rem;cursor:pointer;transition:all .2s}.pk-speak-btn:hover{border-color:var(--pk-accent);color:var(--pk-accent)}@keyframes pkFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<section id="pkWidget" class="pk-box" aria-label="Peter Kummer Schreib-Kompass">
+  <div class="pk-top">
+    <button type="button" id="pkThemeToggle" class="pk-theme-btn" onclick="togglePkTheme()">☀️ Buch-Modus (Hell)</button>
+  </div>
+
+  <div class="pk-head">
+    <h2 class="pk-title">✦ Peter Kummer: Mentale Einstimmung vor dem Schreiben ✦</h2>
+    <p class="pk-sub">Wähle deine aktuelle Schreibphase – für Ruhe, Klarheit und Rückenwind auf der Zielgeraden.</p>
+  </div>
+
+  <div class="pk-tabs" role="tablist">
+    <button type="button" class="pk-tab active" onclick="openPkTab(event, 'pk1')">1. Blockade</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk2')">2. Erschöpfung (75%+)</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk3')">3. Zweifel &amp; Fokus</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk4')">4. Schreibfluss</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk5')">5. Hoffnung &amp; Ziel</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk6')">6. Ruhephase</button>
+    <button type="button" class="pk-tab" onclick="openPkTab(event, 'pk7')">7. Dein Rhythmus</button>
+    <button type="button" class="pk-tab bonus" onclick="openPkTab(event, 'pk8')">★ Bonus: Zielgerade</button>
+  </div>
+
+  <div id="pk1" class="pk-panel active">
+    <div class="pk-phase">Phase 1 · Wenn die Blockade zuschlägt</div>
+    <h3 class="pk-heading">Das Unterbewusstsein wertet nicht</h3>
+    <p class="pk-text">Dein Unterbewusstsein unterscheidet nicht zwischen „Ich bin völlig ausgebrannt“ und einer bloßen Kreativpause. Wenn du dir sagst „Ich stecke fest“, nimmt es das als Arbeitsauftrag und blockiert den Fluss weiter.</p>
+    <div class="pk-mantra">„Eine Schreibpause ist keine Blockade, sondern das Auftanken meines inneren Brunnens. Mein Wunderwerk Unterbewusstsein arbeitet im Stillen an den besten Sätzen weiter, während ich mich ausruhe.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk2" class="pk-panel">
+    <div class="pk-phase">Phase 2 · In der Erschöpfungsphase bei 75 %+</div>
+    <h3 class="pk-heading">Gedanken sind Ursachen</h3>
+    <p class="pk-text">Kurz vor der Zielgeraden fühlt sich das Manuskript oft schwer an wie Blei. Deine innere Haltung entscheidet jetzt, ob die letzten 25 % ein zäher Kraftakt werden oder ein ruhiges Heimbringen der Geschichte.</p>
+    <div class="pk-mantra">„Drei Viertel des Weges sind bereits geschafft. Jede Zeile, die ich jetzt schreibe, trägt die Kraft des ganzen Buches in sich – ich bringe diese Geschichte ruhig, sicher und mit Freude nach Hause.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk3" class="pk-panel">
+    <div class="pk-phase">Phase 3 · Wenn Plot-Knoten oder neue Ideen ablenken</div>
+    <h3 class="pk-heading">Konstruktives statt naiv-positives Denken</h3>
+    <p class="pk-text">Konstruktives Denken heißt nicht, Logiklöcher oder Müdigkeit wegzulächeln. Es heißt, den Moment nüchtern anzunehmen und den Fokus sofort auf die nächste kleine Lösung zu richten – während neue Funken sicher auf dem Ideen-Parkplatz warten.</p>
+    <div class="pk-mantra">„Ich akzeptiere diesen zähen Moment ohne Ärger. Ich parke alle fremden Funken sicher ab und konzentriere mich heute nur auf diese eine nächste Szene.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk4" class="pk-panel">
+    <div class="pk-phase">Phase 4 · Für konstanten Schreibfluss</div>
+    <h3 class="pk-heading">Die Macht der Autosuggestion</h3>
+    <p class="pk-text">Sätze wie „Ich darf jetzt nicht aufgeben“ schwächen dich, weil das Unterbewusstsein das Wort „aufgeben“ speichert. Formuliere deine Autorensätze immer in der Gegenwart und rein positiv.</p>
+    <div class="pk-mantra">„Die Worte fließen ruhig und klar aus mir heraus. Ich will dieses Buch vollenden, ich kann es schreiben, und ich werde es Schritt für Schritt fertigstellen.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk5" class="pk-panel">
+    <div class="pk-phase">Phase 5 · Die Hoffnungs- und Zielphase</div>
+    <h3 class="pk-heading">Visualisierung als Beschleuniger</h3>
+    <p class="pk-text">Wenn bei 80 % die Kraft nachlässt, hilft der Blick über die Ziellinie hinaus. Male dir nicht die Arbeit der nächsten Seiten aus, sondern das Gefühl, das fertige Buch in den Händen zu halten und das letzte Wort „Ende“ zu setzen.</p>
+    <div class="pk-mantra">„Ich sehe mein fertiges Buch bereits klar vor mir. Die Freude über das geschaffene Werk füllt meinen Kopf mit neuer Energie und mein Herz mit tiefer Zuversicht.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk6" class="pk-panel">
+    <div class="pk-phase">Phase 6 · Die bewusste Ruhephase</div>
+    <h3 class="pk-heading">Entspannung als Türöffner</h3>
+    <p class="pk-text">Erzwingen funktioniert beim Schreiben nie. Erst wenn du dich zurücklehnst, durchatmest und den kritischen inneren Lektor ausschaltest, öffnet sich die Tür zu deiner kreativen Tiefe.</p>
+    <div class="pk-mantra">„In der Stille kehrt meine Schöpferkraft zurück. Mein kritischer Verstand hat jetzt Pause, und mein Unterbewusstsein schenkt mir im Schlaf und in der Ruhe die perfekten Übergänge.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk7" class="pk-panel">
+    <div class="pk-phase">Phase 7 · Dein Rhythmus, dein Werk</div>
+    <h3 class="pk-heading">Eigenverantwortung übernehmen</h3>
+    <p class="pk-text">Du bist der Kapitän deines Multiversums. Du bestimmst das Tempo, du darfst langsame Tage haben, und du hast die volle Kraft, deine Geschichte genau so zu beenden, wie sie gedacht ist.</p>
+    <div class="pk-mantra">„Ich bin der Schöpfer meiner Geschichten. Ich vertraue meinem eigenen Rhythmus, bleibe mir selbst treu und gehe heute einen kleinen, gelassenen Schritt weiter.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="pk8" class="pk-panel">
+    <div class="pk-phase">★ Hausbibliothek-Spezial · Zielgerade (75 %+)</div>
+    <h3 class="pk-heading">Peter Kummer: Kraft für das Finale</h3>
+    <p class="pk-text">Dein kompakter Anker-Satz für die letzten Kapitel, wenn die Ausdauer nachlässt und das Ende schon in Sichtweite liegt.</p>
+    <div class="pk-mantra">„Ich schalte um auf konstruktives Schaffen. Mein Wunderwerk Unterbewusstsein hat bereits drei Viertel dieses Buches getragen und schenkt mir jetzt die Ruhe und Ausdauer für den letzten Abschnitt. Alle Müdigkeit löst sich wie Schaum auf. Ich will dieses Werk vollenden, ich kann es schreiben, und ich werde es mit Freude nach Hause bringen.“</div>
+    <div class="pk-audio">
+      <button type="button" class="pk-speak-btn" onclick="speakPkMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="pk-speak-btn" onclick="stopPkSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function openPkTab(evt, tabId) {
+  stopPkSpeech();
+  document.querySelectorAll('.pk-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.pk-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function togglePkTheme() {
+  const box = document.getElementById('pkWidget');
+  const btn = document.getElementById('pkThemeToggle');
+  box.classList.toggle('pk-book');
+  btn.textContent = box.classList.contains('pk-book') ? '🌙 Nacht-Modus (Dunkel)' : '☀️ Buch-Modus (Hell)';
+}
+function speakPkMantra(btn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const text = btn.closest('.pk-panel').querySelector('.pk-mantra').textContent;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+function stopPkSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+</script>
+<!-- === ENDE: PETER KUMMER SCHREIB-KOMPASS === -->
+
+<!-- === START: KREATIV-ATELIER & KOPFKINO-COACH (JULIA CAMERON & BIRKENBIHL) === -->
+<style>
+.kc-box{--kc-bg:#161922;--kc-panel:#1d212d;--kc-mantra:#13161f;--kc-border:#2e3446;--kc-text:#e8eaf0;--kc-muted:#9aa3b8;--kc-accent:#7ec8a5;--kc-accent-txt:#101c17;--kc-mantra-txt:#cdeee0;--kc-tab-bg:#1f2432;max-width:860px;margin:0 auto 28px auto;padding:22px;background:var(--kc-bg);border:1px solid var(--kc-border);border-radius:14px;color:var(--kc-text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:all .25s ease}.kc-box.kc-book{--kc-bg:#f4efe6;--kc-panel:#fbf8f1;--kc-mantra:#e3ede7;--kc-border:#d6ccb8;--kc-text:#2b2620;--kc-muted:#6b6154;--kc-accent:#2d6e53;--kc-accent-txt:#fff;--kc-mantra-txt:#1c3d2f;--kc-tab-bg:#e9e1d2;box-shadow:0 6px 18px rgba(60,45,20,.12)}.kc-top{display:flex;justify-content:flex-end;margin-bottom:8px}.kc-theme-btn{background:var(--kc-tab-bg);color:var(--kc-text);border:1px solid var(--kc-border);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;transition:all .2s}.kc-theme-btn:hover{border-color:var(--kc-accent)}.kc-head{text-align:center;margin-bottom:16px}.kc-title{color:var(--kc-accent);font-size:1.25rem;font-weight:700;margin:0 0 6px 0;letter-spacing:.4px}.kc-sub{color:var(--kc-muted);font-size:.9rem;margin:0}.kc-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}.kc-tab{background:var(--kc-tab-bg);color:var(--kc-text);border:1px solid var(--kc-border);border-radius:8px;padding:8px 12px;font-size:.84rem;cursor:pointer;transition:all .2s}.kc-tab:hover{border-color:var(--kc-accent)}.kc-tab.active{background:var(--kc-accent);color:var(--kc-accent-txt);font-weight:700;border-color:var(--kc-accent)}.kc-panel{display:none;background:var(--kc-panel);border:1px solid var(--kc-border);border-radius:10px;padding:18px;animation:kcFade .25s ease}.kc-panel.active{display:block}.kc-phase{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--kc-accent);margin-bottom:6px;font-weight:700}.kc-heading{font-size:1.1rem;font-weight:700;margin:0 0 10px 0;color:var(--kc-text)}.kc-text{font-size:.95rem;line-height:1.6;color:var(--kc-muted);margin:0 0 14px 0}.kc-mantra{background:var(--kc-mantra);border-left:3px solid var(--kc-accent);padding:13px 16px;border-radius:0 8px 8px 0;font-style:italic;color:var(--kc-mantra-txt);line-height:1.55;font-size:.96rem;margin-bottom:12px}.kc-audio{display:flex;gap:8px;align-items:center}.kc-speak-btn{background:var(--kc-tab-bg);color:var(--kc-text);border:1px solid var(--kc-border);border-radius:8px;padding:6px 13px;font-size:.83rem;cursor:pointer;transition:all .2s}.kc-speak-btn:hover{border-color:var(--kc-accent);color:var(--kc-accent)}@keyframes kcFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<section id="kcWidget" class="kc-box" aria-label="Kreativ-Atelier für bildhafte Autoren">
+  <div class="kc-top">
+    <button type="button" id="kcThemeToggle" class="kc-theme-btn" onclick="toggleKcTheme()">☀️ Buch-Modus (Hell)</button>
+  </div>
+
+  <div class="kc-head">
+    <h2 class="kc-title">🎨 Kreativ-Atelier: Vom inneren Gemälde zum flüssigen Text 🎨</h2>
+    <p class="kc-sub">Nach Julia Cameron &amp; Vera F. Birkenbihl – für Autoren, die in Bildern denken und für echte Leser schreiben.</p>
+  </div>
+
+  <div class="kc-tabs" role="tablist">
+    <button type="button" class="kc-tab active" onclick="openKcTab(event, 'kc1')">1. Das innere Gemälde</button>
+    <button type="button" class="kc-tab" onclick="openKcTab(event, 'kc2')">2. Wilde Pinselstriche</button>
+    <button type="button" class="kc-tab" onclick="openKcTab(event, 'kc3')">3. Schubladen-Kritiker</button>
+    <button type="button" class="kc-tab" onclick="openKcTab(event, 'kc4')">4. Den roten Faden weben</button>
+    <button type="button" class="kc-tab" onclick="openKcTab(event, 'kc5')">5. Wann es „jetzt reicht“</button>
+  </div>
+
+  <div id="kc1" class="kc-panel active">
+    <div class="kc-phase">Julia Cameron · Visualisierung als Atelier</div>
+    <h3 class="kc-heading">Dein Kopf ist die Leinwand, Worte sind deine Farben</h3>
+    <p class="kc-text">Auch wenn du heute keine Pinsel in der Hand hältst, ist deine malerische Gabe hellwach. Du trägst jede Szene wie ein Ölgemälde oder Aquarell im Kopf, bis sie stimmig leuchtet – und übersetzt genau dieses innere Bild in lebendige Sätze.</p>
+    <div class="kc-mantra">„Meine Vorstellungskraft ist ein unerschöpfliches Atelier. Ich sehe meine Szenen in leuchtenden Farben vor mir und finde mühelos die Worte, die dieses innere Bild für meine Leser lebendig machen.“</div>
+    <div class="kc-audio">
+      <button type="button" class="kc-speak-btn" onclick="speakKcMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="kc-speak-btn" onclick="stopKcSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="kc2" class="kc-panel">
+    <div class="kc-phase">Vera F. Birkenbihl · Erst sammeln, dann ordnen</div>
+    <h3 class="kc-heading">Spontane Farbkleckse gehören auf die Skizzen-Palette</h3>
+    <p class="kc-text">Ein spontaner Geistesblitz ist wie ein kräftiger Pinselstrich: Er braucht Freiheit, darf aber nicht ungefiltert mitten in ein ruhiges Kapitel platzen. Gib ihm Raum auf deinem Ideen-Parkplatz – dort reift er, bis du ihn harmonisch einwebst.</p>
+    <div class="kc-mantra">„Ich liebe meine wilden, ungezähmten Ideen. Ich fange jeden spontanen Pinselstrich dankbar auf und gebe ihm genau den Platz im Buch, an dem er die Geschichte bereichert.“</div>
+    <div class="kc-audio">
+      <button type="button" class="kc-speak-btn" onclick="speakKcMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="kc-speak-btn" onclick="stopKcSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="kc3" class="kc-panel">
+    <div class="kc-phase">Julia Cameron · Den inneren Zensor entmachten</div>
+    <h3 class="kc-heading">Schreibe für deine Leser, nicht für Schubladen-Kritiker</h3>
+    <p class="kc-text">Strenge Kritiker suchen nach Regeln und Schubladen – doch echte Leser lieben Autoren mit Ecken, Kanten, Humor und eigenem Kopf. Wer beim Lesen schmunzelt „Die Frau ist herrlich verrückt – ich lese weiter!“, ist genau dein Mensch.</p>
+    <div class="kc-mantra">„Schubladen-Kritiker haben in meinem Schreibzimmer keinen Zutritt. Ich schreibe frei, mutig und mit ganzem Herzen für jene Leser, die meine lebendige Stimme lieben.“</div>
+    <div class="kc-audio">
+      <button type="button" class="kc-speak-btn" onclick="speakKcMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="kc-speak-btn" onclick="stopKcSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="kc4" class="kc-panel">
+    <div class="kc-phase">Vera F. Birkenbihl · Gehirn-gerechter Textfluss</div>
+    <h3 class="kc-heading">Aus einzelnen Bildern wird ein sanfter Fluss</h3>
+    <p class="kc-text">Beim Rohschreiben darfst du malen und skizzieren. Erst beim späteren Glätten verbindest du deine Szenen wie sanfte Aquarell-Übergänge, sodass der Text für den Leser mühelos dahinfließt.</p>
+    <div class="kc-mantra">„Erst lasse ich die Bilder fließen, danach verbinde ich sie in aller Ruhe zu einem harmonischen Ganzen. Jeder Absatz führt den Leser sanft und stimmig zum nächsten.“</div>
+    <div class="kc-audio">
+      <button type="button" class="kc-speak-btn" onclick="speakKcMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="kc-speak-btn" onclick="stopKcSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="kc5" class="kc-panel">
+    <div class="kc-phase">Julia Cameron · Die Kunst des Loslassens</div>
+    <h3 class="kc-heading">Spüren, wann das Werk genug ist</h3>
+    <p class="kc-text">Genau wie beim Malen im Kopf gibt es auch beim Buch diesen kostbaren Moment der inneren Befriedigung: Das Bild ist rund, die Geschichte ist erzählt, und du darfst mit ruhigem Stolz sagen: „Jetzt reicht es – es ist gut so.“</p>
+    <div class="kc-mantra">„Ich vertraue meinem inneren Künstler-Gespür. Wenn mein Herz beim Lesen dieser Szene Zufriedenheit spürt, ist das Bild vollendet – und ich lasse es dankbar los.“</div>
+    <div class="kc-audio">
+      <button type="button" class="kc-speak-btn" onclick="speakKcMantra(this)">🔊 Glaubenssatz vorlesen</button>
+      <button type="button" class="kc-speak-btn" onclick="stopKcSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function openKcTab(evt, tabId) {
+  stopKcSpeech();
+  document.querySelectorAll('.kc-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.kc-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function toggleKcTheme() {
+  const box = document.getElementById('kcWidget');
+  const btn = document.getElementById('kcThemeToggle');
+  box.classList.toggle('kc-book');
+  btn.textContent = box.classList.contains('kc-book') ? '🌙 Nacht-Modus (Dunkel)' : '☀️ Buch-Modus (Hell)';
+}
+function speakKcMantra(btn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const text = btn.closest('.kc-panel').querySelector('.kc-mantra').textContent;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+function stopKcSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+</script>
+<!-- === ENDE: KREATIV-ATELIER & KOPFKINO-COACH === -->
+
+<!-- === START: IDEEN-PARKPLATZ TXT-DOWNLOAD BUTTON (SAUBER GEFILTERT) === -->
+<style>
+.ip-export-wrap{max-width:860px;margin:14px auto 28px auto;text-align:center;font-family:system-ui,-apple-system,sans-serif}.ip-export-btn{background:#1f2432;color:#f3c669;border:1px solid #f3c669;border-radius:10px;padding:11px 20px;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s ease;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ip-export-btn:hover{background:#f3c669;color:#14171f}.ip-export-hint{font-size:.8rem;color:#9aa3b8;margin-top:6px}
+</style>
+
+<div class="ip-export-wrap">
+  <button type="button" class="ip-export-btn" onclick="downloadParkedIdeasTxt()">💾 Alle geparkten Ideen als Textdatei (.txt) sichern</button>
+  <div id="ipExportStatus" class="ip-export-hint">Sichert nur deine geparkten Buch-Ideen sauber als lesbare Textdatei.</div>
+</div>
+
+<script>
+function downloadParkedIdeasTxt() {
+  const heute = new Date();
+  const datum = heute.toLocaleDateString('de-DE');
+  const uhrzeit = heute.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  let zeilen = [
+    '====================================================',
+    '✦ IDEEN-PARKPLATZ | EDITION KMB ✦',
+    'Gesichert am: ' + datum + ' um ' + uhrzeit + ' Uhr',
+    '====================================================',
+    ''
+  ];
+
+  let gefunden = 0;
+
+  // Durchsucht nur die echten Ideen-Parkplatz-Einträge (erkennbar an "book", "desc" oder "secret")
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    const val = localStorage.getItem(key);
+    if (!val) continue;
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(item => {
+          if (item && typeof item === 'object' && ('book' in item || 'desc' in item || 'secret' in item)) {
+            gefunden++;
+            zeilen.push(gefunden + '. ' + (item.name || 'Ohne Titel') + (item.cat ? ' [' + item.cat + ']' : ''));
+            if (item.book) zeilen.push('   Buch / Projekt: ' + item.book);
+            if (item.desc) zeilen.push('   Beschreibung:    ' + item.desc);
+            if (item.secret) zeilen.push('   Geheimnis/Notiz: ' + item.secret);
+            zeilen.push('----------------------------------------------------');
+          }
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Falls noch etwas frisch im aktuellen Eingabefeld des Parkplatzes steht, mitnehmen
+  const nameFeld = document.querySelector('#ideaName, input[placeholder*="Name"], input[placeholder*="Titel"]');
+  if (nameFeld && nameFeld.value.trim().length > 1) {
+    gefunden++;
+    zeilen.push(gefunden + '. [Aktueller Entwurf]: ' + nameFeld.value.trim());
+    zeilen.push('----------------------------------------------------');
+  }
+
+  const statusEl = document.getElementById('ipExportStatus');
+  if (gefunden === 0) {
+    statusEl.textContent = 'Hinweis: Aktuell sind noch keine geparkten Ideen im Parkplatz gespeichert.';
+    return;
+  }
+
+  const blob = new Blob([zeilen.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const dateiDatum = heute.toISOString().slice(0, 10);
+
+  link.href = url;
+  link.download = 'Ideen-Parkplatz_' + dateiDatum + '.txt';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  statusEl.textContent = '✔ ' + gefunden + ' geparkte Idee(n) sauber als "Ideen-Parkplatz_' + dateiDatum + '.txt" gesichert!';
+}
+</script>
+<!-- === ENDE: IDEEN-PARKPLATZ TXT-DOWNLOAD BUTTON === -->
+
+<!-- === START: AUTOREN-SCHUTZSCHILD (GEGEN NEID, ABWERTUNG & ZWEIFEL) === -->
+<style>
+.ss-box{--ss-bg:#161922;--ss-panel:#1d212d;--ss-mantra:#13161f;--ss-border:#2e3446;--ss-text:#e8eaf0;--ss-muted:#9aa3b8;--ss-accent:#c49ee8;--ss-accent-txt:#181221;--ss-mantra-txt:#ead9fa;--ss-tab-bg:#1f2432;max-width:860px;margin:0 auto 28px auto;padding:22px;background:var(--ss-bg);border:1px solid var(--ss-border);border-radius:14px;color:var(--ss-text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:all .25s ease}.ss-box.ss-book{--ss-bg:#f4efe6;--ss-panel:#fbf8f1;--ss-mantra:#ede5f5;--ss-border:#d6ccb8;--ss-text:#2b2620;--ss-muted:#6b6154;--ss-accent:#683d91;--ss-accent-txt:#fff;--ss-mantra-txt:#361d4f;--ss-tab-bg:#e9e1d2;box-shadow:0 6px 18px rgba(60,45,20,.12)}.ss-top{display:flex;justify-content:flex-end;margin-bottom:8px}.ss-theme-btn{background:var(--ss-tab-bg);color:var(--ss-text);border:1px solid var(--ss-border);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;transition:all .2s}.ss-theme-btn:hover{border-color:var(--ss-accent)}.ss-head{text-align:center;margin-bottom:16px}.ss-title{color:var(--ss-accent);font-size:1.25rem;font-weight:700;margin:0 0 6px 0;letter-spacing:.4px}.ss-sub{color:var(--ss-muted);font-size:.9rem;margin:0}.ss-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}.ss-tab{background:var(--ss-tab-bg);color:var(--ss-text);border:1px solid var(--ss-border);border-radius:8px;padding:8px 12px;font-size:.84rem;cursor:pointer;transition:all .2s}.ss-tab:hover{border-color:var(--ss-accent)}.ss-tab.active{background:var(--ss-accent);color:var(--ss-accent-txt);font-weight:700;border-color:var(--ss-accent)}.ss-panel{display:none;background:var(--ss-panel);border:1px solid var(--ss-border);border-radius:10px;padding:18px;animation:ssFade .25s ease}.ss-panel.active{display:block}.ss-phase{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--ss-accent);margin-bottom:6px;font-weight:700}.ss-heading{font-size:1.1rem;font-weight:700;margin:0 0 10px 0;color:var(--ss-text)}.ss-text{font-size:.95rem;line-height:1.6;color:var(--ss-muted);margin:0 0 14px 0}.ss-mantra{background:var(--ss-mantra);border-left:3px solid var(--ss-accent);padding:13px 16px;border-radius:0 8px 8px 0;font-style:italic;color:var(--ss-mantra-txt);line-height:1.55;font-size:.96rem;margin-bottom:12px}.ss-audio{display:flex;gap:8px;align-items:center}.ss-speak-btn{background:var(--ss-tab-bg);color:var(--ss-text);border:1px solid var(--ss-border);border-radius:8px;padding:6px 13px;font-size:.83rem;cursor:pointer;transition:all .2s}.ss-speak-btn:hover{border-color:var(--ss-accent);color:var(--ss-accent)}@keyframes ssFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<section id="ssWidget" class="ss-box" aria-label="Autoren-Schutzschild">
+  <div class="ss-top">
+    <button type="button" id="ssThemeToggle" class="ss-theme-btn" onclick="toggleSsTheme()">☀️ Buch-Modus (Hell)</button>
+  </div>
+
+  <div class="ss-head">
+    <h2 class="ss-title">🛡️ Autoren-Schutzschild: Stark, frei und unantastbar 🛡️</h2>
+    <p class="ss-sub">Dein innerer Schutzraum gegen Neid, fremde Urteile und Selbstzweifel – denn deine Geschichten zählen.</p>
+  </div>
+
+  <div class="ss-tabs" role="tablist">
+    <button type="button" class="ss-tab active" onclick="openSsTab(event, 'ss1')">1. Neid &amp; Konkurrenz</button>
+    <button type="button" class="ss-tab" onclick="openSsTab(event, 'ss2')">2. Meine Stimme &amp; Herkunft</button>
+    <button type="button" class="ss-tab" onclick="openSsTab(event, 'ss3')">3. Mein Körper, mein Geist</button>
+    <button type="button" class="ss-tab" onclick="openSsTab(event, 'ss4')">4. Fantasie statt teure Kurse</button>
+    <button type="button" class="ss-tab" onclick="openSsTab(event, 'ss5')">5. Mein Werk spricht für mich</button>
+  </div>
+
+  <div id="ss1" class="ss-panel active">
+    <div class="ss-phase">Schutzschild 1 · Wenn andere neiden oder angreifen</div>
+    <h3 class="ss-heading">Fremder Neid gehört nicht in mein Schreibzimmer</h3>
+    <p class="ss-text">Wenn Menschen wütend werden oder dich öffentlich angreifen, weil du etwas erschaffst, zeigt das nur ihre eigene Unsicherheit. Du darfst freundlich bleiben – aber ihre Gefühle trägst du nicht auf deinen Schultern.</p>
+    <div class="ss-mantra">„Ich lasse fremden Neid und fremde Wut ruhig an mir abperlen. Meine Tür bleibt geschlossen für Missgunst, und mein Herz bleibt weit und friedlich für meine Geschichten.“</div>
+    <div class="ss-audio">
+      <button type="button" class="ss-speak-btn" onclick="speakSsMantra(this)">🔊 Schutzsatz vorlesen</button>
+      <button type="button" class="ss-speak-btn" onclick="stopSsSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="ss2" class="ss-panel">
+    <div class="ss-phase">Schutzschild 2 · Stolz auf die eigene Sprache &amp; Wurzeln</div>
+    <h3 class="ss-heading">Meine Herkunft ist kein Makel, sondern mein Reichtum</h3>
+    <p class="ss-text">Wer zwischen Sprachen und Kulturen lebt, sieht die Welt tiefer, bunter und lebendiger. Niemand kann dir deine einzigartige Erzählstimme absprechen – genau sie berührt die Herzen deiner Leser.</p>
+    <div class="ss-mantra">„Meine Wurzeln, meine Erfahrungen und meine eigene Sprache machen meine Bücher unverwechselbar. Ich brauche mich vor niemandem kleiner zu machen – ich bin genau richtig, so wie ich schreibe.“</div>
+    <div class="ss-audio">
+      <button type="button" class="ss-speak-btn" onclick="speakSsMantra(this)">🔊 Schutzsatz vorlesen</button>
+      <button type="button" class="ss-speak-btn" onclick="stopSsSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="ss3" class="ss-panel">
+    <div class="ss-phase">Schutzschild 3 · Wahre Größe kommt von innen</div>
+    <h3 class="ss-heading">Ein Buch fragt nicht nach Äußerlichkeiten</h3>
+    <p class="ss-text">Leser verlieben sich nicht in ein Foto oder einen Rollstuhl – sie verlieben sich in deine Gedanken, deinen Humor, deine Wärme und deine Fantasie. Deine wahre Schönheit leuchtet in jeder Zeile.</p>
+    <div class="ss-mantra">„Mein Geist ist frei, grenzenlos und voller Leuchtkraft. Meine Bücher tragen meine Seele in die Welt – und meine Leser erkennen und lieben genau dieses Licht.“</div>
+    <div class="ss-audio">
+      <button type="button" class="ss-speak-btn" onclick="speakSsMantra(this)">🔊 Schutzsatz vorlesen</button>
+      <button type="button" class="ss-speak-btn" onclick="stopSsSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="ss4" class="ss-panel">
+    <div class="ss-phase">Schutzschild 4 · Echte Schöpferkraft ist unkäuflich</div>
+    <h3 class="ss-heading">Fantasie lässt sich nicht für Tausende Euro kaufen</h3>
+    <p class="ss-text">Man kann teure Seminare buchen, aber echte Fantasie, Ausdauer und das Herz einer Geschichtenerzählerin trägt man in sich. Deine bereits veröffentlichten Bücher sind dein unumstößlicher Beweis.</p>
+    <div class="ss-mantra">„Meine Schöpferkraft kommt aus meinem eigenen Inneren und kostet keinen Cent. Was ich erschaffen habe, steht fest – und niemand kann mir meine Werke oder meine Begabung nehmen.“</div>
+    <div class="ss-audio">
+      <button type="button" class="ss-speak-btn" onclick="speakSsMantra(this)">🔊 Schutzsatz vorlesen</button>
+      <button type="button" class="ss-speak-btn" onclick="stopSsSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="ss5" class="ss-panel">
+    <div class="ss-phase">Schutzschild 5 · Souveränität &amp; Selbstvertrauen</div>
+    <h3 class="ss-heading">Ich brauche keinen Stellvertreter – mein Wort genügt</h3>
+    <p class="ss-text">In der Welt der Bücher zählt das Manuskript. Du hast die Kraft, deine Geschichten selbstbewusst zu vertreten – ruhig, klar und im Vertrauen auf deinen eigenen Weg.</p>
+    <div class="ss-mantra">„Ich stehe aufrecht hinter meinen Werken. Meine Bücher sprechen für sich selbst, finden ihre Verlage und ihre Leser, und ich gehe meinen Weg in Ruhe und Würde weiter.“</div>
+    <div class="ss-audio">
+      <button type="button" class="ss-speak-btn" onclick="speakSsMantra(this)">🔊 Schutzsatz vorlesen</button>
+      <button type="button" class="ss-speak-btn" onclick="stopSsSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function openSsTab(evt, tabId) {
+  stopSsSpeech();
+  document.querySelectorAll('.ss-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ss-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function toggleSsTheme() {
+  const box = document.getElementById('ssWidget');
+  const btn = document.getElementById('ssThemeToggle');
+  box.classList.toggle('ss-book');
+  btn.textContent = box.classList.contains('ss-book') ? '🌙 Nacht-Modus (Dunkel)' : '☀️ Buch-Modus (Hell)';
+}
+function speakSsMantra(btn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const text = btn.closest('.ss-panel').querySelector('.ss-mantra').textContent;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+function stopSsSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+</script>
+<!-- === ENDE: AUTOREN-SCHUTZSCHILD === -->
+
+<!-- === START: IDEEN-PARKPLATZ TXT-DOWNLOAD BUTTON (OHNE LEERE TESTZEILEN) === -->
+<style>
+.ip-export-wrap{max-width:860px;margin:14px auto 28px auto;text-align:center;font-family:system-ui,-apple-system,sans-serif}.ip-export-btn{background:#1f2432;color:#f3c669;border:1px solid #f3c669;border-radius:10px;padding:11px 20px;font-size:.92rem;font-weight:700;cursor:pointer;transition:all .2s ease;box-shadow:0 4px 12px rgba(0,0,0,.25)}.ip-export-btn:hover{background:#f3c669;color:#14171f}.ip-export-hint{font-size:.8rem;color:#9aa3b8;margin-top:6px}
+</style>
+
+<div class="ip-export-wrap">
+  <button type="button" class="ip-export-btn" onclick="downloadParkedIdeasTxt()">💾 Alle geparkten Ideen als Textdatei (.txt) sichern</button>
+  <div id="ipExportStatus" class="ip-export-hint">Sichert deine echten Buch-Ideen sauber als lesbare Textdatei (ohne leere Testzeilen).</div>
+</div>
+
+<script>
+function downloadParkedIdeasTxt() {
+  const heute = new Date();
+  const datum = heute.toLocaleDateString('de-DE');
+  const uhrzeit = heute.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  let zeilen = [
+    '====================================================',
+    '✦ IDEEN-PARKPLATZ | EDITION KMB ✦',
+    'Gesichert am: ' + datum + ' um ' + uhrzeit + ' Uhr',
+    '====================================================',
+    ''
+  ];
+
+  let gefunden = 0;
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    const val = localStorage.getItem(key);
+    if (!val) continue;
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) {
+        parsed.forEach(item => {
+          if (item && typeof item === 'object' && ('book' in item || 'desc' in item || 'secret' in item)) {
+            const name = (item.name || '').trim();
+            const book = (item.book || '').trim();
+            const desc = (item.desc || '').trim();
+            const secret = (item.secret || '').trim();
+            const gesamtText = name + book + desc + secret;
+
+            // Überspringt komplett leere Einträge und winzige Test-Tipper (unter 4 Zeichen)
+            if (gesamtText.length < 4) return;
+
+            gefunden++;
+            zeilen.push(gefunden + '. ' + (name || 'Ideen-Notiz') + (item.cat ? ' [' + item.cat.trim() + ']' : ''));
+            if (book) zeilen.push('   Buch / Projekt: ' + book);
+            if (desc) zeilen.push('   Beschreibung:    ' + desc);
+            if (secret) zeilen.push('   Geheimnis/Notiz: ' + secret);
+            zeilen.push('----------------------------------------------------');
+          }
+        });
+      }
+    } catch (e) {}
+  }
+
+  const nameFeld = document.querySelector('#ideaName, input[placeholder*="Name"], input[placeholder*="Titel"]');
+  if (nameFeld && nameFeld.value.trim().length >= 4) {
+    gefunden++;
+    zeilen.push(gefunden + '. [Aktueller Entwurf]: ' + nameFeld.value.trim());
+    zeilen.push('----------------------------------------------------');
+  }
+
+  const statusEl = document.getElementById('ipExportStatus');
+  if (gefunden === 0) {
+    statusEl.textContent = 'Hinweis: Aktuell sind noch keine ausgefüllten Ideen im Parkplatz gespeichert.';
+    return;
+  }
+
+  const blob = new Blob([zeilen.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const dateiDatum = heute.toISOString().slice(0, 10);
+
+  link.href = url;
+  link.download = 'Ideen-Parkplatz_' + dateiDatum + '.txt';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  statusEl.textContent = '✔ ' + gefunden + ' ausgefüllte Idee(n) sauber als "Ideen-Parkplatz_' + dateiDatum + '.txt" gesichert!';
+}
+</script>
+<!-- === ENDE: IDEEN-PARKPLATZ TXT-DOWNLOAD BUTTON === -->
+
+<!-- === START: SANFTES SCHREIB-RITUAL & 15-MINUTEN-FOKUS === -->
+<style>
+.sr-box{--sr-bg:#161922;--sr-panel:#1d212d;--sr-mantra:#13161f;--sr-border:#2e3446;--sr-text:#e8eaf0;--sr-muted:#9aa3b8;--sr-accent:#e89b72;--sr-accent-txt:#1f130c;--sr-mantra-txt:#fae0d2;--sr-tab-bg:#1f2432;max-width:860px;margin:0 auto 28px auto;padding:22px;background:var(--sr-bg);border:1px solid var(--sr-border);border-radius:14px;color:var(--sr-text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:all .25s ease}.sr-box.sr-book{--sr-bg:#f4efe6;--sr-panel:#fbf8f1;--sr-mantra:#f5e5dc;--sr-border:#d6ccb8;--sr-text:#2b2620;--sr-muted:#6b6154;--sr-accent:#a84d20;--sr-accent-txt:#fff;--sr-mantra-txt:#4a1f0a;--sr-tab-bg:#e9e1d2;box-shadow:0 6px 18px rgba(60,45,20,.12)}.sr-top{display:flex;justify-content:flex-end;margin-bottom:8px}.sr-theme-btn{background:var(--sr-tab-bg);color:var(--sr-text);border:1px solid var(--sr-border);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;transition:all .2s}.sr-theme-btn:hover{border-color:var(--sr-accent)}.sr-head{text-align:center;margin-bottom:16px}.sr-title{color:var(--sr-accent);font-size:1.25rem;font-weight:700;margin:0 0 6px 0;letter-spacing:.4px}.sr-sub{color:var(--sr-muted);font-size:.9rem;margin:0}.sr-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}.sr-tab{background:var(--sr-tab-bg);color:var(--sr-text);border:1px solid var(--sr-border);border-radius:8px;padding:8px 12px;font-size:.84rem;cursor:pointer;transition:all .2s}.sr-tab:hover{border-color:var(--sr-accent)}.sr-tab.active{background:var(--sr-accent);color:var(--sr-accent-txt);font-weight:700;border-color:var(--sr-accent)}.sr-panel{display:none;background:var(--sr-panel);border:1px solid var(--sr-border);border-radius:10px;padding:18px;animation:srFade .25s ease}.sr-panel.active{display:block}.sr-phase{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--sr-accent);margin-bottom:6px;font-weight:700}.sr-heading{font-size:1.1rem;font-weight:700;margin:0 0 10px 0;color:var(--sr-text)}.sr-text{font-size:.95rem;line-height:1.6;color:var(--sr-muted);margin:0 0 14px 0}.sr-mantra{background:var(--sr-mantra);border-left:3px solid var(--sr-accent);padding:13px 16px;border-radius:0 8px 8px 0;font-style:italic;color:var(--sr-mantra-txt);line-height:1.55;font-size:.96rem;margin-bottom:12px}.sr-audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sr-btn{background:var(--sr-tab-bg);color:var(--sr-text);border:1px solid var(--sr-border);border-radius:8px;padding:6px 13px;font-size:.83rem;cursor:pointer;transition:all .2s}.sr-btn:hover{border-color:var(--sr-accent);color:var(--sr-accent)}.sr-timer-display{font-size:1.6rem;font-weight:700;color:var(--sr-accent);margin:8px 0 12px 0;letter-spacing:2px}.sr-anchor-input{width:100%;box-sizing:border-box;background:var(--sr-mantra);color:var(--sr-text);border:1px solid var(--sr-border);border-radius:8px;padding:10px;font-size:.92rem;margin-bottom:10px}@keyframes srFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<section id="srWidget" class="sr-box" aria-label="Sanftes Schreib-Ritual">
+  <div class="sr-top">
+    <button type="button" id="srThemeToggle" class="sr-theme-btn" onclick="toggleSrTheme()">☀️ Buch-Modus (Hell)</button>
+  </div>
+
+  <div class="sr-head">
+    <h2 class="sr-title">🕯️ Sanftes Schreib-Ritual: Ankommen, Schreiben, Loslassen 🕯️</h2>
+    <p class="sr-sub">Nach Stephen King &amp; Ernest Hemingway – für kleine, druckfreie Schreibfenster im Alltag.</p>
+  </div>
+
+  <div class="sr-tabs" role="tablist">
+    <button type="button" class="sr-tab active" onclick="openSrTab(event, 'sr1')">1. Tür schließen (Stephen King)</button>
+    <button type="button" class="sr-tab" onclick="openSrTab(event, 'sr2')">2. 15-Minuten-Insel</button>
+    <button type="button" class="sr-tab" onclick="openSrTab(event, 'sr3')">3. Der Hemingway-Anker</button>
+  </div>
+
+  <div id="sr1" class="sr-panel active">
+    <div class="sr-phase">Stephen King · Das Leben und das Schreiben</div>
+    <h3 class="sr-heading">Die Tür hinter dem Alltag schließen</h3>
+    <p class="sr-text">Stephen King rät: Schreib mit geschlossener Tür – das heißt, lass Alltagssorgen, Haushalt, Arzttermine und fremde Erwartungen für einen Moment draußen. Du brauchst keine drei Stunden am Stück; schon ein einziger ruhiger Absatz bringt dein Buch voran.</p>
+    <div class="sr-mantra">„Ich schließe jetzt sanft die Tür zum Alltag. Für diese Minuten gehört die Welt allein meiner Geschichte. Ein einziger guter Absatz heute ist ein vollkommener Sieg.“</div>
+    <div class="sr-audio">
+      <button type="button" class="sr-btn" onclick="speakSrMantra(this)">🔊 Ritualsatz vorlesen</button>
+      <button type="button" class="sr-btn" onclick="stopSrSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="sr2" class="sr-panel">
+    <div class="sr-phase">Druckfreier Fokus · Nur 15 Minuten</div>
+    <h3 class="sr-heading">Die kleine Schreib-Insel (ohne Leistungsdruck)</h3>
+    <p class="sr-text">Nimm dir nicht vor, ein ganzes Kapitel zu schaffen. Versprich dir nur 15 ruhige Minuten. Wenn der sanfte Gong ertönt, darfst du aufhören – oder weiterschreiben, weil der Fluss längst läuft.</p>
+    <div id="srTimerDisplay" class="sr-timer-display">15:00</div>
+    <div class="sr-audio">
+      <button type="button" class="sr-btn" onclick="startSrTimer()">▶ 15 Minuten starten</button>
+      <button type="button" class="sr-btn" onclick="resetSrTimer()">↺ Zurücksetzen</button>
+    </div>
+  </div>
+
+  <div id="sr3" class="sr-panel">
+    <div class="sr-phase">Ernest Hemingway · Nie auf dem Trockenen aufhören</div>
+    <h3 class="sr-heading">Dein Satz-Anker für das nächste Mal</h3>
+    <p class="sr-text">Hemingways berühmtester Trick: Hör immer dann auf zu schreiben, wenn du noch genau weißt, was als Nächstes passiert. Notiere dir hier einen kurzen Satz als Brücke für morgen – dann startest du beim nächsten Öffnen ohne leeres Blatt.</p>
+    <input type="text" id="srAnchorField" class="sr-anchor-input" placeholder="Wo geht es morgen weiter? (z. B. Maria öffnet den Brief und erkennt die Handschrift...)" oninput="saveSrAnchor()">
+    <div id="srAnchorStatus" class="sr-sub" style="font-size:.8rem;">Wird automatisch für dein nächstes Schreiben gemerkt.</div>
+  </div>
+</section>
+
+<script>
+let srInterval = null;
+let srSeconds = 900;
+
+function openSrTab(evt, tabId) {
+  stopSrSpeech();
+  document.querySelectorAll('.sr-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sr-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function toggleSrTheme() {
+  const box = document.getElementById('srWidget');
+  const btn = document.getElementById('srThemeToggle');
+  box.classList.toggle('sr-book');
+  btn.textContent = box.classList.contains('sr-book') ? '🌙 Nacht-Modus (Dunkel)' : '☀️ Buch-Modus (Hell)';
+}
+function speakSrMantra(btn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const text = btn.closest('.sr-panel').querySelector('.sr-mantra').textContent;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+function stopSrSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+function updateSrDisplay() {
+  const m = String(Math.floor(srSeconds / 60)).padStart(2, '0');
+  const s = String(srSeconds % 60).padStart(2, '0');
+  document.getElementById('srTimerDisplay').textContent = m + ':' + s;
+}
+function playSrGong() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(432, ctx.currentTime);
+    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 2.5);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 2.5);
+  } catch (e) {}
+}
+function startSrTimer() {
+  if (srInterval) return;
+  srInterval = setInterval(() => {
+    if (srSeconds > 0) {
+      srSeconds--;
+      updateSrDisplay();
+    } else {
+      clearInterval(srInterval);
+      srInterval = null;
+      playSrGong();
+      document.getElementById('srTimerDisplay').textContent = '✨ 15:00 geschafft!';
+    }
+  }, 1000);
+}
+function resetSrTimer() {
+  clearInterval(srInterval);
+  srInterval = null;
+  srSeconds = 900;
+  updateSrDisplay();
+}
+function saveSrAnchor() {
+  const val = document.getElementById('srAnchorField').value;
+  localStorage.setItem('edkmb_hemingway_anchor', val);
+  document.getElementById('srAnchorStatus').textContent = '✔ Brücke für morgen gemerkt.';
+}
+(function loadSrAnchor() {
+  const saved = localStorage.getItem('edkmb_hemingway_anchor');
+  if (saved && document.getElementById('srAnchorField')) {
+    document.getElementById('srAnchorField').value = saved;
+  }
+})();
+</script>
+<!-- === ENDE: SANFTES SCHREIB-RITUAL === -->
+
+<!-- === START: SZENEN-PINSEL & SINNES-KOMPASS (FÜR BILDHAFTES SCHREIBEN) === -->
+<style>
+.sp-box{--sp-bg:#161922;--sp-panel:#1d212d;--sp-mantra:#13161f;--sp-border:#2e3446;--sp-text:#e8eaf0;--sp-muted:#9aa3b8;--sp-accent:#7ab8e8;--sp-accent-txt:#0e1b26;--sp-mantra-txt:#d4ebfc;--sp-tab-bg:#1f2432;max-width:860px;margin:0 auto 28px auto;padding:22px;background:var(--sp-bg);border:1px solid var(--sp-border);border-radius:14px;color:var(--sp-text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:all .25s ease}.sp-box.sp-book{--sp-bg:#f4efe6;--sp-panel:#fbf8f1;--sp-mantra:#e1ecf5;--sp-border:#d6ccb8;--sp-text:#2b2620;--sp-muted:#6b6154;--sp-accent:#246394;--sp-accent-txt:#fff;--sp-mantra-txt:#143652;--sp-tab-bg:#e9e1d2;box-shadow:0 6px 18px rgba(60,45,20,.12)}.sp-top{display:flex;justify-content:flex-end;margin-bottom:8px}.sp-theme-btn{background:var(--sp-tab-bg);color:var(--sp-text);border:1px solid var(--sp-border);border-radius:20px;padding:5px 12px;font-size:.78rem;cursor:pointer;transition:all .2s}.sp-theme-btn:hover{border-color:var(--sp-accent)}.sp-head{text-align:center;margin-bottom:16px}.sp-title{color:var(--sp-accent);font-size:1.25rem;font-weight:700;margin:0 0 6px 0;letter-spacing:.4px}.sp-sub{color:var(--sp-muted);font-size:.9rem;margin:0}.sp-tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}.sp-tab{background:var(--sp-tab-bg);color:var(--sp-text);border:1px solid var(--sp-border);border-radius:8px;padding:8px 12px;font-size:.84rem;cursor:pointer;transition:all .2s}.sp-tab:hover{border-color:var(--sp-accent)}.sp-tab.active{background:var(--sp-accent);color:var(--sp-accent-txt);font-weight:700;border-color:var(--sp-accent)}.sp-panel{display:none;background:var(--sp-panel);border:1px solid var(--sp-border);border-radius:10px;padding:18px;animation:spFade .25s ease}.sp-panel.active{display:block}.sp-phase{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--sp-accent);margin-bottom:6px;font-weight:700}.sp-heading{font-size:1.1rem;font-weight:700;margin:0 0 10px 0;color:var(--sp-text)}.sp-text{font-size:.95rem;line-height:1.6;color:var(--sp-muted);margin:0 0 14px 0}.sp-mantra{background:var(--sp-mantra);border-left:3px solid var(--sp-accent);padding:13px 16px;border-radius:0 8px 8px 0;font-style:italic;color:var(--sp-mantra-txt);line-height:1.55;font-size:.96rem;margin-bottom:12px}.sp-audio{display:flex;gap:8px;align-items:center}.sp-speak-btn{background:var(--sp-tab-bg);color:var(--sp-text);border:1px solid var(--sp-border);border-radius:8px;padding:6px 13px;font-size:.83rem;cursor:pointer;transition:all .2s}.sp-speak-btn:hover{border-color:var(--sp-accent);color:var(--sp-accent)}@keyframes spFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+</style>
+
+<section id="spWidget" class="sp-box" aria-label="Szenen-Pinsel und Sinnes-Kompass">
+  <div class="sp-top">
+    <button type="button" id="spThemeToggle" class="sp-theme-btn" onclick="toggleSpTheme()">☀️ Buch-Modus (Hell)</button>
+  </div>
+
+  <div class="sp-head">
+    <h2 class="sp-title">🖌️ Szenen-Pinsel: Drei Farbtupfer für lebendige Kapitel 🖌️</h2>
+    <p class="sp-sub">Nach Anton Tschechow – damit dein inneres Gemälde beim Leser sofort lebendig wird.</p>
+  </div>
+
+  <div class="sp-tabs" role="tablist">
+    <button type="button" class="sp-tab active" onclick="openSpTab(event, 'sp1')">1. Licht &amp; Schatten</button>
+    <button type="button" class="sp-tab" onclick="openSpTab(event, 'sp2')">2. Geräusche &amp; Stille</button>
+    <button type="button" class="sp-tab" onclick="openSpTab(event, 'sp3')">3. Duft &amp; Erinnerung</button>
+    <button type="button" class="sp-tab" onclick="openSpTab(event, 'sp4')">4. Gefühl ohne Worte</button>
+  </div>
+
+  <div id="sp1" class="sp-panel active">
+    <div class="sp-phase">Maler-Blick 1 · Licht setzt die Stimmung</div>
+    <h3 class="sp-heading">Ein einziger Lichtfleck ersetzt eine ganze Seite</h3>
+    <p class="sp-text">Wie in einem guten Aquarell musst du nicht jeden Stuhl im Zimmer beschreiben. Zeige nur, wie das Licht fällt: Ein schräger Sonnenstrahl auf dem Staub, das kalte Blau einer Straßenlaterne oder das warme Flackern einer Kerze – sofort steht der ganze Raum vor dem Leser.</p>
+    <div class="sp-mantra">„Ich male keine endlosen Inventarlisten. Ein einziger, treffender Lichtfleck genügt, und die Fantasie meines Lesers malt den restlichen Raum von selbst zu Ende.“</div>
+    <div class="sp-audio">
+      <button type="button" class="sp-speak-btn" onclick="speakSpMantra(this)">🔊 Impuls vorlesen</button>
+      <button type="button" class="sp-speak-btn" onclick="stopSpSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="sp2" class="sp-panel">
+    <div class="sp-phase">Maler-Blick 2 · Die Musik einer Szene</div>
+    <h3 class="sp-heading">Was hört man, wenn niemand spricht?</h3>
+    <p class="sp-text">In einer spannenden oder stillen Szene macht ein kleines Geräusch den Moment greifbar: Das Ticken einer Küchenuhr, Regen an der Fensterscheibe, das Knarren einer Diele oder das leise Rascheln von Briefpapier.</p>
+    <div class="sp-mantra">„Ich schenke meiner Szene einen feinen Klang. Ein leises Geräusch im Hintergrund zieht den Leser mitten hinein, als säße er selbst mit am Tisch.“</div>
+    <div class="sp-audio">
+      <button type="button" class="sp-speak-btn" onclick="speakSpMantra(this)">🔊 Impuls vorlesen</button>
+      <button type="button" class="sp-speak-btn" onclick="stopSpSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="sp3" class="sp-panel">
+    <div class="sp-phase">Maler-Blick 3 · Der kürzeste Weg ins Herz</div>
+    <h3 class="sp-heading">Ein Hauch von Duft weckt ganze Welten</h3>
+    <p class="sp-text">Kein Sinn berührt Erinnerungen so direkt wie der Geruch: Kalter Zigarettenrauch, frisch gemahlener Kaffee, nasser Asphalt nach einem Sommerregen oder altes Papier in einem Archiv.</p>
+    <div class="sp-mantra">„Mit einem einzigen Sinnes-Hauch mache ich meine Welt fühlbar. Der Leser riecht, schmeckt und spürt die Geschichte – ganz ohne große Worte.“</div>
+    <div class="sp-audio">
+      <button type="button" class="sp-speak-btn" onclick="speakSpMantra(this)">🔊 Impuls vorlesen</button>
+      <button type="button" class="sp-speak-btn" onclick="stopSpSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+
+  <div id="sp4" class="sp-panel">
+    <div class="sp-phase">Maler-Blick 4 · Anton Tschechows Geheimnis</div>
+    <h3 class="sp-heading">Zeige die Geste, nicht das Etikett</h3>
+    <p class="sp-text">Statt zu schreiben „Sie war nervös“ oder „Er war wütend“, zeige eine kleine Bewegung: Eine Hand, die unruhig am Ehering dreht, eine Tasse, die zu hart abgestellt wird, oder ein Blick, der dem anderen ausweicht.</p>
+    <div class="sp-mantra">„Ich behaupte keine Gefühle – ich mache sie sichtbar. Eine kleine, ehrliche Geste meiner Figur erzählt mehr als zehn erklärende Sätze.“</div>
+    <div class="sp-audio">
+      <button type="button" class="sp-speak-btn" onclick="speakSpMantra(this)">🔊 Impuls vorlesen</button>
+      <button type="button" class="sp-speak-btn" onclick="stopSpSpeech()">⏹ Stopp</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function openSpTab(evt, tabId) {
+  stopSpSpeech();
+  document.querySelectorAll('.sp-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sp-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function toggleSpTheme() {
+  const box = document.getElementById('spWidget');
+  const btn = document.getElementById('spThemeToggle');
+  box.classList.toggle('sp-book');
+  btn.textContent = box.classList.contains('sp-book') ? '🌙 Nacht-Modus (Dunkel)' : '☀️ Buch-Modus (Hell)';
+}
+function speakSpMantra(btn) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const text = btn.closest('.sp-panel').querySelector('.sp-mantra').textContent;
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'de-DE';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+function stopSpSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+</script>
+<!-- === ENDE: SZENEN-PINSEL & SINNES-KOMPASS === -->
+
+
 <div class="wrap">
   <h1>✦ Funken-Generator &amp; Ideen-Parkplatz</h1>
   <p style="color:#b38b4d;">Für Autoren mit Schreibblockade – und für kreative Köpfe, die eine liebevolle Schreib-Bremse brauchen.</p>
