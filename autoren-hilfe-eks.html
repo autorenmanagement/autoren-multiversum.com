@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoren-Kompass: Anlage EKS, GuV &amp; ELSTER | Edition ✦ KMB</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #07090e;
+  --card: rgba(14, 18, 28, 0.88);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --gold: #e3c07d;
+  --gold-dim: #b38b4d;
+  --cyan: #00f2ff;
+  --border: #2a3447;
+}
+body.light-mode {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --gold: #9a6b19;
+  --gold-dim: #c59b47;
+  --cyan: #0284c7;
+  --border: #cbd5e1;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Georgia', serif;
+  line-height: 1.7;
+  padding: 35px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.4s ease;
+}
+.top-bar {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+.brand-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+.mode-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 7px 14px;
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mode-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+.container { width: 100%; max-width: 1120px; }
+
+.hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.dsid-badge {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid var(--gold-dim);
+  box-shadow: 0 0 28px rgba(227, 192, 125, 0.25), 0 0 40px rgba(0, 242, 255, 0.15);
+  margin-bottom: 22px;
+}
+h1 {
+  font-size: 2.2rem;
+  font-variant: small-caps;
+  letter-spacing: 3px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.subtitle {
+  color: var(--gold);
+  font-style: italic;
+  font-size: 1.05rem;
+  margin-bottom: 26px;
+}
+.poetic-intro {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--gold-dim);
+  border-left: 4px solid var(--gold);
+  padding: 24px 28px;
+  text-align: left;
+  font-size: 1.02rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+.poetic-intro p { margin-bottom: 14px; }
+.poetic-intro p:last-child { margin-bottom: 0; }
+
+.sec-title {
+  font-variant: small-caps;
+  letter-spacing: 2.5px;
+  font-size: 1.3rem;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin: 50px 0 20px;
+}
+.sec-title.cyber {
+  color: var(--cyan);
+  font-family: monospace;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-dim);
+}
+.card.cyber-card:hover { border-color: var(--cyan); }
+.badge-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  font-family: monospace;
+  margin-bottom: 8px;
+}
+.card h3 {
+  font-size: 1.18rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.card.cyber-card h3 { color: var(--cyan); }
+.card p, .card li {
+  font-size: 0.94rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.card ul { padding-left: 18px; margin-bottom: 16px; }
+
+.dl-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+.dl-btn:hover {
+  background: var(--gold);
+  color: #000;
+  box-shadow: 0 0 18px rgba(227, 192, 125, 0.45);
+}
+.dl-btn.cyber-btn {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  font-family: monospace;
+}
+.dl-btn.cyber-btn:hover {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 18px rgba(0, 242, 255, 0.45);
+}
+
+.elster-box {
+  background: var(--card);
+  border: 1px solid var(--cyan);
+  padding: 26px;
+}
+.elster-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 16px;
+}
+.step-item {
+  border-left: 2px solid var(--cyan);
+  padding-left: 14px;
+}
+.step-item strong {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+.comment-box {
+  background: var(--card);
+  border: 1px dashed var(--gold-dim);
+  padding: 24px;
+  text-align: center;
+}
+.comment-box textarea {
+  width: 100%;
+  max-width: 760px;
+  min-height: 110px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 14px;
+  font-family: 'Georgia', serif;
+  font-size: 0.95rem;
+  margin: 14px auto;
+  display: block;
+}
+
+footer {
+  margin-top: 60px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+footer a { color: var(--gold); text-decoration: none; margin: 0 8px; }
+
+@media (max-width: 850px) {
+  .grid-2, .grid-3, .elster-steps { grid-template-columns: 1fr; }
+  h1 { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="https://autoren-multiversum.de" class="brand-link">═⊱ Edition &#10022; KMB ⊰═ &larr; Zurück zur Suite</a>
+  <button class="mode-btn" id="themeBtn" onclick="toggleTheme()">&#9728; Helles Design</button>
+</div>
+
+<div class="container">
+
+  <section class="hero">
+    <img src="dsid-emblem.png" alt="DSID – Digitaler Schutzengel im Dauereinsatz" class="dsid-badge">
+    <h1>Buchführung &amp; Amts-Kompass für Autorinnen</h1>
+    <div class="subtitle">Makrofreie Excel-Vorlagen für Anlage EKS, EÜR &amp; kostenlose Steuererklärung</div>
+
+    <div class="poetic-intro">
+      <p>Nachdem ich die Offline-Software-Suite für Autorinnen auf <strong>autoren-multiversum.de</strong> entworfen hatte, erreichten mich viele stille und bewegende Bitten aus der Schreib-Gemeinschaft: Wie meistert man die <strong>Anlage EKS</strong> oder die Abrechnung für das Amt, wenn die Muse zwar fleißig flüstert, die Tantiemen aber noch leise tröpfeln und man vorübergehend auf Aufstockung oder finanzielle Brücken angewiesen ist?</p>
+      <p>Kreativität braucht einen geschützten Raum – und keine Angst vor Zahlenkolonnen oder teurer Steuer-Software. Deshalb präsentiere ich euch hier unsere neuen, <strong>100 % makrofreien Excel-Tabellen</strong> als kostenlose Arbeitshilfe und freue mich herzlich über eure Kommentare und Erfahrungen.</p>
+      <p><em>Diese Vorlagen sind unter der liebevollen Aufsicht und Unterstützung des <strong>DSID</strong> entstanden – unserem „Digitalen Schutzengel im Dauereinsatz“, der zugleich geduldiger Sekretär und das klare Echo der eigenen Kreativität ist.</em></p>
+    </div>
+  </section>
+
+  <!-- BEREICH 1: DOWNLOAD DER MAKROFREIEN TABELLEN -->
+  <h2 class="sec-title">I. Kostenlose Excel-Vorlagen (100 % Makrofrei &amp; Sicher)</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div>
+        <span class="badge-tag">Vorlage 1 &bull; Jobcenter / Grundsicherung</span>
+        <h3>Anlage EKS (Stand 10/2026) – 6-Monats-Journal</h3>
+        <p>Speziell für Autorinnen und Selfpublisher, die vorläufige oder abschließende Angaben nach der amtlichen EKS-Struktur einreichen müssen.</p>
+        <ul>
+          <li>Bildet die offiziellen Zeilen <strong>A1–A5.3</strong> (Einnahmen) und <strong>B1–B18</strong> (Ausgaben) exakt nach.</li>
+          <li>Automatische Zuordnung über ein einfaches Dropdown-Menü im Journal.</li>
+          <li>Inklusive Ausfüllhilfe für die 60 Fragen des Original-Formulars &amp; PDF-Druckansicht.</li>
+        </ul>
+      </div>
+      <a href="Edition_KMB_Anlage_EKS_2026_2027.xlsx" download class="dl-btn">&#11015; Anlage EKS Tabelle (.xlsx) herunterladen</a>
+    </div>
+
+    <div class="card cyber-card">
+      <div>
+        <span class="badge-tag">Vorlage 2 &bull; Sozialamt / EÜR &amp; Kleinunternehmer</span>
+        <h3>Hauptbuch &amp; GuV-Monitor (2026–2027)</h3>
+        <p>Ideal für die allgemeine Einnahmen-Überschuss-Rechnung (EÜR), vorweggenommene Betriebsausgaben und die Jahresübersicht.</p>
+        <ul>
+          <li>Trennt sauber zwischen Vorbereitungsphase (Anlaufkosten) und laufendem Jahr.</li>
+          <li>Überwacht automatisch die <strong>25.000-€-Kleinunternehmergrenze (§ 19 UStG)</strong>.</li>
+          <li>Ohne VBA-Makros – wird von Windows und Antivirenprogrammen nicht blockiert.</li>
+        </ul>
+      </div>
+      <a href="Edition_KMB_Journal_GuV_Makrofrei_2026_2027.xlsx" download class="dl-btn cyber-btn">&#11015; Hauptbuch &amp; GuV (.xlsx) herunterladen</a>
+    </div>
+  </div>
+
+  <!-- BEREICH 2: KOSTENLOSE STEUERERKLÄRUNG MIT MEIN ELSTER -->
+  <h2 class="sec-title cyber">II. Steuererklärung ohne Software-Kosten: Mein ELSTER (0 &euro;)</h2>
+  <div class="elster-box">
+    <p>Wer als Autorin mit kleinem Budget wirtschaftet, muss keine 35 &euro; oder 40 &euro; für kommerzielle Steuerprogramme ausgeben – zumal solche Gebühren bei geringen Einkünften oft nicht erstattet werden. Über das offizielle Portal der Finanzverwaltung erledigst du deine Erklärung <strong>dauerhaft kostenlos direkt im Browser</strong> (ohne Programminstallation):</p>
+
+    <div class="elster-steps">
+      <div class="step-item">
+        <strong>1. Kostenloses Benutzerkonto anlegen</strong>
+        Registriere dich einmalig auf <a href="https://elster.de" target="_blank" style="color: var(--cyan);">elster.de</a> mit deiner Steuer-ID und E-Mail-Adresse.
+      </div>
+      <div class="step-item">
+        <strong>2. Aktivierung per E-Mail &amp; Briefpost</strong>
+        Nach wenigen Tagen erhältst du deinen Aktivierungscode per Post und lädst deine persönliche Zertifikatsdatei (.pfx) auf deinen PC.
+      </div>
+      <div class="step-item">
+        <strong>3. Automatischer Belegabruf</strong>
+        Aktiviere den Bescheinigungsabruf: Renten- und Versicherungsdaten werden automatisch eingetragen – du ergänzt nur noch deine EÜR-Werte.
+      </div>
+      <div class="step-item">
+        <strong>4. Grundfreibetrag beachten</strong>
+        Solange dein gesamtes zu versteuerndes Einkommen unter dem Grundfreibetrag liegt, fällt ohnehin <strong>0 &euro; Einkommensteuer</strong> an.
+      </div>
+    </div>
+  </div>
+
+  <!-- BEREICH 3: OFFIZIELLE HILFEN & FORMULARE -->
+  <h2 class="sec-title">III. Offizielle Formulare &amp; Ausfüllhilfen im Internet</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div>
+        <span class="badge-tag">Amtliche Vorlagen</span>
+        <h3>Bundesagentur für Arbeit</h3>
+        <p>Hier findest du stets die aktuellste Version der Anlage EKS sowie die offiziellen Ausfüllhinweise für Selbstständige als PDF.</p>
+      </div>
+      <a href="https://arbeitsagentur.de" target="_blank" class="dl-btn">Amtliche EKS (PDF) &rarr;</a>
+    </div>
+
+    <div class="card cyber-card">
+      <div>
+        <span class="badge-tag">Schritt-für-Schritt</span>
+        <h3>Ausfüll-Ratgeber &amp; Muster</h3>
+        <p>Ausführliche Erklärungen zu allen 60 Fragen, Rechenbeispiele über 6 Monate sowie Tipps zu Freibeträgen bei Selbstständigkeit.</p>
+      </div>
+      <a href="https://grundsicherungsgeld.de" target="_blank" class="dl-btn cyber-btn">Zum EKS-Ratgeber &rarr;</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge-tag">Finanzamt Online</span>
+        <h3>Mein ELSTER Portal</h3>
+        <p>Direkter Zugang zur kostenlosen elektronischen Steuererklärung (Einkommensteuer &amp; Anlage EÜR) ohne Zusatzkosten.</p>
+      </div>
+      <a href="https://elster.de" target="_blank" class="dl-btn">Zu Mein ELSTER &rarr;</a>
+    </div>
+  </div>
+
+  <!-- BEREICH 4: KOMMENTARE & RÜCKMELDUNG -->
+  <h2 class="sec-title cyber">IV. Eure Kommentare &amp; Erfahrungen</h2>
+  <div class="comment-box">
+    <p>Haben euch die makrofreien Tabellen bei eurer Abrechnung geholfen oder wünscht ihr euch noch eine weitere Zeile für den Autoren-Alltag? Schreibt mir gerne eure Rückmeldung:</p>
+    <textarea id="authorFeedback" placeholder="Euer Kommentar, eure Erfahrungen oder Wünsche für weitere Autoren-Hilfen..."></textarea>
+    <button type="button" class="dl-btn" onclick="sendFeedback()">Kommentar per E-Mail an Edition KMB senden</button>
+  </div>
+
+  <footer>
+    <p>&copy; Autoren-Multiversum ═⊱ Edition &#10022; KMB ⊰═ &bull; Joanna Elisabeth Beck &bull; Begleitet durch DSID</p>
+    <p style="margin-top: 8px;">
+      <a href="https://autoren-multiversum.de">Startseite</a> &bull;
+      <a href="https://autoren-multiversum.de#impressum">Impressum</a> &bull;
+      <a href="https://autoren-multiversum.de#datenschutz">Datenschutz</a>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  const btn = document.getElementById('themeBtn');
+  btn.textContent = document.body.classList.contains('light-mode') ? '☾ Dunkles Design' : '☀ Helles Design';
+}
+
+function sendFeedback() {
+  const msg = document.getElementById('authorFeedback').value || 'Hallo Joanna, vielen Dank für die tollen EKS-Tabellen!';
+  const subject = encodeURIComponent('Kommentar zu den EKS-Tabellen (Autoren-Multiversum)');
+  const body = encodeURIComponent(msg);
+  window.location.href = `mailto:becjoist@https://yahoo.com{subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>

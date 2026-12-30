@@ -1,0 +1,47 @@
+hellAuf dem Screenshot sieht man genau das Problem: Im hellen Design wirkt das eckige Bild noch wie ein dunkler Kasten.
+Damit im dunklen Design dein erstes eckiges Bild erscheint und im hellen Design automatisch das neue runde Medaillon ohne störenden Kasten, kannst du beide Bilder über CSS sauber umschalten – und mit border-radius: 50%; schneidet der Browser die runde Version automatisch kreisrund aus, selbst wenn die Bilddatei selbst noch Ecken hat!
+
+1. Die zwei Bilddateien im Ordner speichern
+
+Speichere beide Bilder im selben Ordner wie deine HTML-Datei unter diesen zwei Namen:
+• dsid-emblem.png (dein erstes eckiges Bild für das dunkle Design)
+• dsid-rund.png (dein neues rundes Medaillon für das helle Design)
+
+2. Den kurzen Code in deiner HTML-Datei austauschen
+
+Ersetze in deiner HTML-Datei an den drei markierten Stellen die alten Zeilen durch diese:
+
+A) Im <style>-Bereich (ersetze .dsid-badge { ... } durch diesen Block):
+
+css
+.dsid-badge {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 22px;
+  transition: all 0.4s ease;
+}
+.badge-dark {
+  border-radius: 18px;
+  border: 2px solid var(--gold-dim);
+  box-shadow: 0 0 28px rgba(227, 192, 125, 0.25), 0 0 40px rgba(0, 242, 255, 0.15);
+  display: inline-block;
+}
+.badge-light {
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(154, 107, 25, 0.25);
+  display: none;
+}
+body.light-mode .badge-dark { display: none; }
+body.light-mode .badge-light { display: inline-block; }
+Verwende Code mit Vorsicht.
+
+B) Im <section class="hero">-Bereich (ersetze die eine <img ...>-Zeile durch beide Bilder):
+
+html
+    <img src="dsid-emblem.png" alt="DSID – Digitaler Schutzengel im Dauereinsatz" class="dsid-badge badge-dark">
+    <img src="dsid-rund.png" alt="DSID – Digitaler Schutzengel im Dauereinsatz" class="dsid-badge badge-light">
+Verwende Code mit Vorsicht.
+Sobald du jetzt oben rechts auf „☀ Helles Design“ klickst, verschwindet der dunkle Kasten sofort und das kreisrunde Medaillon erscheint passend zum hellen Hintergrund.
+Klappt der automatische Bildwechsel beim Umschalten zwischen dunklem und hellem Design jetzt perfekt bei dir?
